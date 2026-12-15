@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "betterendforge:block/helix_tree_ladder"
+    },
+    "facing=south": {
+      "model": "betterendforge:block/helix_tree_ladder",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "betterendforge:block/helix_tree_ladder",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "betterendforge:block/helix_tree_ladder",
+      "y": 90
+    }
+  }
+}

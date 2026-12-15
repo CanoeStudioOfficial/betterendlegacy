@@ -1,0 +1,114 @@
+package mod.beethoven92.betterendforge.common.block;
+
+import mod.beethoven92.betterendforge.common.block.BlockProperties.TripleShape;
+import mod.beethoven92.betterendforge.common.init.ModBlocks;
+import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
+import net.minecraft.block.properties.PropertyDirection;
+import net.minecraft.block.properties.PropertyEnum;
+import net.minecraft.block.state.BlockStateContainer;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Items;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.EnumFacing;
+import net.minecraft.util.Mirror;
+import net.minecraft.util.Rotation;
+import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.RayTraceResult;
+import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.World;
+import net.minecraftforge.common.IShearable;
+
+import javax.annotation.Nullable;
+import java.util.Random;
+
+public class EndLotusLeafBlock extends Block implements IShearable
+{
+	public static final PropertyDirection HORIZONTAL_FACING = PropertyDirection.create("facing", EnumFacing.Plane.HORIZONTAL);
+	public static final PropertyEnum<TripleShape> SHAPE = PropertyEnum.create("shape", TripleShape.class);
+
+	private static final AxisAlignedBB VOXEL_SHAPE = new AxisAlignedBB(0D/16D, 0D/16D, 0D/16D, 16D/16D, 1D/16D, 16D/16D);
+
+	public EndLotusLeafBlock(Material materialIn)
+	{
+		super(materialIn);
+		this.setDefaultState(this.blockState.getBaseState().withProperty(HORIZONTAL_FACING, EnumFacing.NORTH).withProperty(SHAPE, TripleShape.BOTTOM));
+	}
+
+	@Override
+	public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos) {
+		return VOXEL_SHAPE;
+	}
+
+	@Override
+	public boolean canPlaceBlockAt(World worldIn, BlockPos pos)
+	{
+		IBlockState down = worldIn.getBlockState(pos.down());
+		return down.getMaterial() == Material.WATER;
+	}
+
+	@Override
+	public IBlockState withRotation(IBlockState state, Rotation rot)
+	{
+		return state.withProperty(HORIZONTAL_FACING, rot.rotate(state.getValue(HORIZONTAL_FACING)));
+	}
+
+	@Override
+	public IBlockState withMirror(IBlockState state, Mirror mirrorIn)
+	{
+		return state.withRotation(mirrorIn.toRotation(state.getValue(HORIZONTAL_FACING)));
+	}
+
+	@Override
+	protected BlockStateContainer createBlockState()
+	{
+		return new BlockStateContainer(this, HORIZONTAL_FACING, SHAPE);
+	}
+
+	@Override public boolean isShearable(ItemStack item, IBlockAccess world, BlockPos pos) { return true; }
+	@Override
+	public java.util.List<ItemStack> onSheared(ItemStack item, IBlockAccess world, BlockPos pos, int fortune) {
+		return com.google.common.collect.Lists.newArrayList(new ItemStack(Item.getItemFromBlock(this)));
+	}
+
+	public int quantityDropped(Random random)
+	{
+		return 0;
+	}
+
+	public void harvestBlock(World worldIn, EntityPlayer player, BlockPos pos, IBlockState state, @Nullable TileEntity te, ItemStack stack)
+	{
+		if (!worldIn.isRemote && stack.getItem() == Items.SHEARS)
+		{
+			spawnAsEntity(worldIn, pos, new ItemStack(state.getBlock(), 1, 0));
+		}
+		else
+		{
+			super.harvestBlock(worldIn, player, pos, state, te, stack);
+		}
+	}
+
+	/** 水平朝向 4 种 × SHAPE 3 种 = 12 种组合，可以完整放进 4 位 metadata。 */
+	@Override
+	public int getMetaFromState(IBlockState state) {
+		return state.getValue(SHAPE).ordinal() | (state.getValue(HORIZONTAL_FACING).getHorizontalIndex() << 2);
+	}
+
+	@Override
+	public IBlockState getStateFromMeta(int meta) {
+		int shape = meta & 3;
+		return this.getDefaultState()
+				.withProperty(HORIZONTAL_FACING, EnumFacing.byHorizontalIndex(meta >> 2))
+				.withProperty(SHAPE, TripleShape.values()[shape % TripleShape.values().length]);
+	}
+
+	/** 该方块本身没有物品，中键选取回落到种子（与 26.3 的 getCloneItemStack 一致）。 */
+	@Override
+	public ItemStack getPickBlock(IBlockState state, RayTraceResult target, World world, BlockPos pos, EntityPlayer player) {
+		return new ItemStack(ModBlocks.END_LOTUS_SEED);
+	}
+}

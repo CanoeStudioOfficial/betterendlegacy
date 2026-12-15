@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "betterendforge:block/tenanea_ladder"
+    },
+    "facing=south": {
+      "model": "betterendforge:block/tenanea_ladder",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "betterendforge:block/tenanea_ladder",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "betterendforge:block/tenanea_ladder",
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "betterendforge:block/thallasium_bulb_lantern_colored_floor"
+    },
+    "hanging=true": {
+      "model": "betterendforge:block/thallasium_bulb_lantern_colored_ceil"
+    },
+    "hanging=false,waterlogged=true": {
+      "model": "betterendforge:block/thallasium_bulb_lantern_colored_floor"
+    },
+    "hanging=true,waterlogged=true": {
+      "model": "betterendforge:block/thallasium_bulb_lantern_colored_ceil"
+    },
+    "inventory": {
+      "model": "betterendforge:block/thallasium_bulb_lantern_colored_ceil"
+    }
+  }
+}

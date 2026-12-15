@@ -1,0 +1,469 @@
+{
+  "variants": {
+    "activated=false,has_item=false,has_light=false,state=pedestal_top": [
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_1"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_2"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_3"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_4"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_5"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_6"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_7"
+			}
+		],
+    "activated=false,has_item=true,has_light=false,state=pedestal_top": [
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_1"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_2"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_3"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_4"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_5"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_6"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_7"
+			}
+		],
+    "activated=false,has_item=false,has_light=true,state=pedestal_top": [
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_1"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_2"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_3"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_4"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_5"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_6"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_7"
+			}
+		],
+    "activated=false,has_item=true,has_light=true,state=pedestal_top": [
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_1"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_2"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_3"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_4"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_5"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_6"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_7"
+			}
+		],
+    "activated=false,has_item=false,has_light=false,state=column_top": {
+      "model": "betterendforge:block/eternal_pedestal_column_top"
+    },
+    "activated=false,has_item=true,has_light=false,state=column_top": {
+      "model": "betterendforge:block/eternal_pedestal_column_top"
+    },
+    "activated=false,has_item=false,has_light=true,state=column_top": {
+      "model": "betterendforge:block/eternal_pedestal_column_top"
+    },
+    "activated=false,has_item=true,has_light=true,state=column_top": {
+      "model": "betterendforge:block/eternal_pedestal_column_top"
+    },
+    "activated=false,has_item=false,has_light=false,state=bottom": {
+      "model": "betterendforge:block/eternal_pedestal_bottom"
+    },
+    "activated=false,has_item=true,has_light=false,state=bottom": {
+      "model": "betterendforge:block/eternal_pedestal_bottom"
+    },
+    "activated=false,has_item=false,has_light=true,state=bottom": {
+      "model": "betterendforge:block/eternal_pedestal_bottom"
+    },
+    "activated=false,has_item=true,has_light=true,state=bottom": {
+      "model": "betterendforge:block/eternal_pedestal_bottom"
+    },
+    "activated=false,has_item=false,has_light=false,state=pillar": {
+      "model": "betterendforge:block/eternal_pedestal_pillar"
+    },
+    "activated=false,has_item=true,has_light=false,state=pillar": {
+      "model": "betterendforge:block/eternal_pedestal_pillar"
+    },
+    "activated=false,has_item=false,has_light=true,state=pillar": {
+      "model": "betterendforge:block/eternal_pedestal_pillar"
+    },
+    "activated=false,has_item=true,has_light=true,state=pillar": {
+      "model": "betterendforge:block/eternal_pedestal_pillar"
+    },
+    "activated=false,has_item=false,has_light=false,state=column": {
+      "model": "betterendforge:block/eternal_pedestal_column"
+    },
+    "activated=false,has_item=true,has_light=false,state=column": {
+      "model": "betterendforge:block/eternal_pedestal_column"
+    },
+    "activated=false,has_item=false,has_light=true,state=column": {
+      "model": "betterendforge:block/eternal_pedestal_column"
+    },
+    "activated=false,has_item=true,has_light=true,state=column": {
+      "model": "betterendforge:block/eternal_pedestal_column"
+    },
+    "activated=false,has_item=false,has_light=false,state=default": [
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_1"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_2"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_3"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_4"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_5"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_6"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_7"
+			}
+		],
+    "activated=false,has_item=true,has_light=false,state=default": [
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_1"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_2"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_3"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_4"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_5"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_6"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_7"
+			}
+		],
+    "activated=false,has_item=false,has_light=true,state=default": [
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_1"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_2"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_3"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_4"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_5"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_6"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_7"
+			}
+		],
+    "activated=false,has_item=true,has_light=true,state=default": [
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_1"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_2"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_3"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_4"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_5"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_6"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_7"
+			}
+		],
+
+    "activated=true,has_item=false,has_light=false,state=pedestal_top": [
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_1"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_2"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_3"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_4"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_5"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_6"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_7"
+			}
+		],
+    "activated=true,has_item=true,has_light=false,state=pedestal_top": [
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_1"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_2"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_3"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_4"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_5"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_6"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_7"
+			}
+		],
+    "activated=true,has_item=false,has_light=true,state=pedestal_top": [
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_1"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_2"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_3"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_4"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_5"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_6"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_7"
+			}
+		],
+    "activated=true,has_item=true,has_light=true,state=pedestal_top": [
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_1"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_2"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_3"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_4"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_5"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_6"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_top_activated_7"
+			}
+		],
+    "activated=true,has_item=false,has_light=false,state=column_top": {
+      "model": "betterendforge:block/eternal_pedestal_column_top"
+    },
+    "activated=true,has_item=true,has_light=false,state=column_top": {
+      "model": "betterendforge:block/eternal_pedestal_column_top"
+    },
+    "activated=true,has_item=false,has_light=true,state=column_top": {
+      "model": "betterendforge:block/eternal_pedestal_column_top"
+    },
+    "activated=true,has_item=true,has_light=true,state=column_top": {
+      "model": "betterendforge:block/eternal_pedestal_column_top"
+    },
+    "activated=true,has_item=false,has_light=false,state=bottom": {
+      "model": "betterendforge:block/eternal_pedestal_bottom"
+    },
+    "activated=true,has_item=true,has_light=false,state=bottom": {
+      "model": "betterendforge:block/eternal_pedestal_bottom"
+    },
+    "activated=true,has_item=false,has_light=true,state=bottom": {
+      "model": "betterendforge:block/eternal_pedestal_bottom"
+    },
+    "activated=true,has_item=true,has_light=true,state=bottom": {
+      "model": "betterendforge:block/eternal_pedestal_bottom"
+    },
+    "activated=true,has_item=false,has_light=false,state=pillar": {
+      "model": "betterendforge:block/eternal_pedestal_pillar"
+    },
+    "activated=true,has_item=true,has_light=false,state=pillar": {
+      "model": "betterendforge:block/eternal_pedestal_pillar"
+    },
+    "activated=true,has_item=false,has_light=true,state=pillar": {
+      "model": "betterendforge:block/eternal_pedestal_pillar"
+    },
+    "activated=true,has_item=true,has_light=true,state=pillar": {
+      "model": "betterendforge:block/eternal_pedestal_pillar"
+    },
+    "activated=true,has_item=false,has_light=false,state=column": {
+      "model": "betterendforge:block/eternal_pedestal_column"
+    },
+    "activated=true,has_item=true,has_light=false,state=column": {
+      "model": "betterendforge:block/eternal_pedestal_column"
+    },
+    "activated=true,has_item=false,has_light=true,state=column": {
+      "model": "betterendforge:block/eternal_pedestal_column"
+    },
+    "activated=true,has_item=true,has_light=true,state=column": {
+      "model": "betterendforge:block/eternal_pedestal_column"
+    },
+    "activated=true,has_item=false,has_light=false,state=default": [
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_1"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_2"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_3"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_4"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_5"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_6"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_7"
+			}
+		],
+    "activated=true,has_item=true,has_light=false,state=default": [
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_1"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_2"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_3"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_4"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_5"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_6"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_7"
+			}
+		],
+    "activated=true,has_item=false,has_light=true,state=default": [
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_1"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_2"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_3"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_4"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_5"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_6"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_7"
+			}
+		],
+    "activated=true,has_item=true,has_light=true,state=default": [
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_1"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_2"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_3"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_4"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_5"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_6"
+			},
+			{
+				"model": "betterendforge:block/eternal_pedestal_default_activated_7"
+			}
+		]
+  }
+}
