@@ -58,7 +58,7 @@ public abstract class PlantBlockWithAge extends PlantBlock {
 			worldIn.setBlockState(pos, net.minecraft.init.Blocks.AIR.getDefaultState(), 3);
 			return;
 		}
-		if (rand.nextInt(4) == 0) {
+		if (rand.nextInt(8) == 0) {
 			advance(worldIn, rand, pos, state);
 		}
 	}

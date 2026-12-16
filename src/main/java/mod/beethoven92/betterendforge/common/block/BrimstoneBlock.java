@@ -1,6 +1,6 @@
 package mod.beethoven92.betterendforge.common.block;
 
-import mod.beethoven92.betterendforge.common.integration.WaterlogCompat;
+import com.canoestudio.retrofuturecore.waterlog.Waterlogging;
 
 import java.util.Random;
 
@@ -31,7 +31,7 @@ public class BrimstoneBlock extends Block
 		boolean deactivate = true;
 		for (EnumFacing dir : EnumFacing.values())
 		{
-			if (WaterlogCompat.hasWater(worldIn, pos.offset(dir)))
+			if (Waterlogging.hasWater(worldIn, pos.offset(dir)))
 			{
 				deactivate = false;
 				break;
@@ -50,13 +50,13 @@ public class BrimstoneBlock extends Block
 				IBlockState sideState = worldIn.getBlockState(side);
 				if (sideState.getBlock() instanceof SulphurCrystalBlock)
 				{
-					if (sideState.getValue(SulphurCrystalBlock.AGE) < 2 && WaterlogCompat.hasWater(worldIn, side))
+					if (sideState.getValue(SulphurCrystalBlock.AGE) < 2 && Waterlogging.hasWater(worldIn, side))
 					{
 						int age = sideState.getValue(SulphurCrystalBlock.AGE) + 1;
 						worldIn.setBlockState(side, sideState.withProperty(SulphurCrystalBlock.AGE, age));
 					}
 				}
-				else if (WaterlogCompat.hasWater(worldIn, side))
+				else if (Waterlogging.hasWater(worldIn, side))
 				{
 					IBlockState crystal = ModBlocks.SULPHUR_CRYSTAL.getDefaultState()
 							.withProperty(SulphurCrystalBlock.FACING, dir)

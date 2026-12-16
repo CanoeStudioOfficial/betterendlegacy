@@ -57,6 +57,7 @@ public class LucerniaFeature extends WorldGenerator {
 		int count = (int) (size * 0.3F);
 		float var = ModMathHelper.PI2 / (float) (count * 3);
 		float start = ModMathHelper.randRange(0, ModMathHelper.PI2, random);
+		List<BlockPos> outerLeaves = Lists.newArrayList();
 		for (int i = 0; i < count; i++) {
 			float angle = (float) i / (float) count * ModMathHelper.PI2 + ModMathHelper.randRange(0, var, random) + start;
 			List<Vector3f> spline = SplineHelper.copySpline(SPLINE);
@@ -68,16 +69,18 @@ public class LucerniaFeature extends WorldGenerator {
 			float leavesRadius = (size * 0.13F + ModMathHelper.randRange(0.8F, 1.5F, random)) * 1.4F;
 			OpenSimplexNoise noise = new OpenSimplexNoise(random.nextLong());
 			leavesBall(world, pos.add(last.getX(), last.getY(), last.getZ()), leavesRadius, random, noise,
-					true);
+					true, outerLeaves);
 		}
 
 		makeRoots(world, pos.add(0, ModMathHelper.randRange(3, 5, random), 0), size * 0.35F, random);
+		EndTreeHelper.pruneUnsupportedFur(world, outerLeaves);
+		EndTreeHelper.waterlogSubmerged(world, pos, 20);
 
 		return true;
 	}
 
 	private void leavesBall(World world, BlockPos pos, float radius, Random random,
-			OpenSimplexNoise noise, boolean natural) {
+			OpenSimplexNoise noise, boolean natural, List<BlockPos> outerLeaves) {
 		SDF sphere = new SDFSphere().setRadius(radius)
 				.setBlock(ModBlocks.LUCERNIA_LEAVES.getDefaultState());
 		SDF sub = new SDFScale().setScale(5).setSource(sphere);
@@ -125,7 +128,9 @@ public class LucerniaFeature extends WorldGenerator {
 			ModMathHelper.shuffle(EnumFacingS, random);
 			for (EnumFacing d : EnumFacingS) {
 				if (info.getState(d).getBlock()== Blocks.AIR && GeneratorOptions.getGenerateOuterLeaves()) {
-					info.setBlockPos(info.getPos().offset(d), outer.withProperty(FurBlock.FACING, d));
+					BlockPos outerPos = info.getPos().toImmutable().offset(d);
+					info.setBlockPos(outerPos, outer.withProperty(FurBlock.FACING, d));
+					outerLeaves.add(outerPos);
 				}
 			}
 

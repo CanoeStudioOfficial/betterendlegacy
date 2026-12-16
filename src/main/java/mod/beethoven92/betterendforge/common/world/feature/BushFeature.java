@@ -79,6 +79,7 @@ public class BushFeature extends WorldGenerator {
 //				}
 			}
 		}
+		EndTreeHelper.waterlogSubmerged(world, pos, 6);
 		return true;
 	}
 }

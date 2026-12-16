@@ -22,7 +22,13 @@ public class LucerniaSaplingBlock extends EndSaplingBlock
 
 	@Override
 	public boolean canBlockStay(World worldIn, BlockPos pos, IBlockState state) {
-		return worldIn.getBlockState(pos.down()).getBlock() == ModBlocks.RUTISCUS;
+		net.minecraft.block.Block block = worldIn.getBlockState(pos.down()).getBlock();
+		return block == ModBlocks.RUTISCUS
+				|| block == ModBlocks.SANGNUM
+				|| block == ModBlocks.PALLIDIUM_FULL
+				|| block == ModBlocks.PALLIDIUM_HEAVY
+				|| block == ModBlocks.PALLIDIUM_THIN
+				|| block == ModBlocks.PALLIDIUM_TINY;
 	}
 
 	@Override

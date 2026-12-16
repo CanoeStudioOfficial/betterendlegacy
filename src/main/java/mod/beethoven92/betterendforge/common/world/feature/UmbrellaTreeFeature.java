@@ -181,6 +181,7 @@ public class UmbrellaTreeFeature extends WorldGenerator
 				}
 			}
 		}
+		EndTreeHelper.waterlogSubmerged(world, pos, 32);
 		
 		return true;
 	}

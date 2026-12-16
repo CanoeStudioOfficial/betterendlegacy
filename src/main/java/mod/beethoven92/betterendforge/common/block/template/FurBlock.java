@@ -5,7 +5,6 @@ import java.util.Random;
 
 import com.canoestudio.retrofuturecore.waterlog.Waterloggable;
 import com.google.common.collect.Maps;
-import git.jbredwards.fluidlogged_api.api.block.IFluidloggable;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
@@ -27,11 +26,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 import javax.annotation.Nullable;
 
-@net.minecraftforge.fml.common.Optional.InterfaceList({
-		@net.minecraftforge.fml.common.Optional.Interface(iface = "com.canoestudio.retrofuturecore.waterlog.Waterloggable", modid = "retrofuturecore", striprefs = true),
-		@net.minecraftforge.fml.common.Optional.Interface(iface = "git.jbredwards.fluidlogged_api.api.block.IFluidloggable", modid = "fluidlogged_api", striprefs = true)
-})
-public class FurBlock extends AttachedBlock implements IShearable, Waterloggable, IFluidloggable {
+public class FurBlock extends AttachedBlock implements IShearable, Waterloggable {
 	private static final EnumMap<EnumFacing, AxisAlignedBB> BOUNDING_SHAPES = Maps.newEnumMap(EnumFacing.class);
 
 	static {
@@ -66,6 +61,10 @@ public class FurBlock extends AttachedBlock implements IShearable, Waterloggable
 		if (!this.canPlaceBlock(worldIn, pos, state.getValue(FACING))) {
 			worldIn.setBlockState(pos, Blocks.AIR.getDefaultState());
 		}
+	}
+
+	public boolean canStay(World worldIn, BlockPos pos, IBlockState state) {
+		return this.canPlaceBlock(worldIn, pos, state.getValue(FACING));
 	}
 
 	@Override

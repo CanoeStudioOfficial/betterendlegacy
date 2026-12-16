@@ -66,6 +66,7 @@ public class GiganticAmaranitaFeature extends WorldGenerator {
 			SplineHelper.offsetParts(copy, random, 0.2F, 0, 0.2F);
 			SplineHelper.fillSplineForce(copy, world, ModBlocks.AMARANITA_HYPHAE.getDefaultState(), pos, REPLACE);
 		}
+		EndTreeHelper.waterlogSubmerged(world, pos, 14);
 		
 		return true;
 	}

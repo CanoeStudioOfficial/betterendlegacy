@@ -1,6 +1,6 @@
 package mod.beethoven92.betterendforge.common.block;
 
-import mod.beethoven92.betterendforge.common.integration.WaterlogCompat;
+import com.canoestudio.retrofuturecore.waterlog.Waterlogging;
 
 import java.util.Random;
 
@@ -76,7 +76,7 @@ public class TerrainBlock extends Block {
 		IBlockState blockState = world.getBlockState(blockPos);
 		if (blockState.getBlock() == Blocks.SNOW && blockState.getValue(BlockSnow.LAYERS) == 1) {
 			return true;
-		} else if (WaterlogCompat.hasWaterSource(world, blockPos)) {
+		} else if (Waterlogging.hasWaterSource(world, blockPos)) {
 			return false;
 		} else {
 			return true;

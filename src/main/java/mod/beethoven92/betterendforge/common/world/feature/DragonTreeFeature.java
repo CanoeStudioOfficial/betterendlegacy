@@ -136,6 +136,7 @@ public class DragonTreeFeature extends WorldGenerator
 		function.setReplaceFunction(REPLACE);
 		function.addPostProcess(POST);
 		function.fillRecursiveIgnore(world, pos, IGNORE);
+		EndTreeHelper.waterlogSubmerged(world, pos, 24);
 		
 		return true;
 	}

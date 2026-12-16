@@ -60,6 +60,7 @@ public class TenaneaBushFeature extends WorldGenerator
 		sphere = new SDFSubtraction().setSourceA(sphere).setSourceB(new SDFTranslate().setTranslate(0, -radius, 0).setSource(sphere));
 		sphere.setReplaceFunction(REPLACE);
 		List<BlockPos> support = Lists.newArrayList();
+		List<BlockPos> outerLeaves = Lists.newArrayList();
 		sphere.addPostProcess((info) -> {
 			if (info.getState().getBlock() instanceof BlockLeaves)
 			{
@@ -77,7 +78,9 @@ public class TenaneaBushFeature extends WorldGenerator
 					{
 						if (info.getState(d).getBlock()== Blocks.AIR && GeneratorOptions.getGenerateOuterLeaves())
 						{
-							info.setBlockPos(info.getPos().offset(d), ModBlocks.TENANEA_OUTER_LEAVES.getDefaultState().withProperty(FurBlock.FACING, d));
+							BlockPos outerPos = info.getPos().toImmutable().offset(d);
+							info.setBlockPos(outerPos, ModBlocks.TENANEA_OUTER_LEAVES.getDefaultState().withProperty(FurBlock.FACING, d));
+							outerLeaves.add(outerPos);
 						}
 					}
 					
@@ -130,6 +133,8 @@ public class TenaneaBushFeature extends WorldGenerator
 				}
 			}
 		});
+		EndTreeHelper.pruneUnsupportedFur(world, outerLeaves);
+		EndTreeHelper.waterlogSubmerged(world, pos, 12);
 		
 		return true;
 	}	

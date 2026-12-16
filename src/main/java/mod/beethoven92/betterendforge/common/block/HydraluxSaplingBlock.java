@@ -26,8 +26,6 @@ import net.minecraft.world.World;
 import javax.annotation.Nullable;
 
 public class HydraluxSaplingBlock extends UnderwaterPlantBlockWithAge {
-	public static final PropertyEnum<HydraluxShape> SHAPE = PropertyEnum.create("shape", HydraluxShape.class);
-
 	public HydraluxSaplingBlock() {
 		super();
 	}
@@ -39,7 +37,9 @@ public class HydraluxSaplingBlock extends UnderwaterPlantBlockWithAge {
 
 		for (int i = 1; i < h; i++) {
 			mut.setY(pos.getY() + i);
-			if (!world.getBlockState(mut).getBlock().equals(Blocks.WATER)) {
+			net.minecraft.block.Block block = world.getBlockState(mut).getBlock();
+			// 1.12 中流动水是独立方块；26.3 的 state.is(Blocks.WATER) 同时包含水源与流动水。
+			if (block != Blocks.WATER && block != Blocks.FLOWING_WATER) {
 				return;
 			}
 		}
@@ -47,23 +47,31 @@ public class HydraluxSaplingBlock extends UnderwaterPlantBlockWithAge {
 		GrowthPlacer placer = new GrowthPlacer(world);
 		mut.setY(pos.getY());
 		IBlockState state = ModBlocks.HYDRALUX.getDefaultState();
-		placer.set(pos, state.withProperty(SHAPE, HydraluxShape.ROOTS));
+		placer.set(pos, state.withProperty(HydraluxBlock.SHAPE, HydraluxShape.ROOTS));
 		for (int i = 1; i < h - 2; i++) {
 			mut.setY(pos.getY() + i);
-			placer.set(mut, state.withProperty(SHAPE, HydraluxShape.VINE));
+			placer.set(mut, state.withProperty(HydraluxBlock.SHAPE, HydraluxShape.VINE));
 		}
 
 		mut.setY(mut.getY() + 1);
 		boolean big = random.nextBoolean();
-		placer.set(mut, state.withProperty(SHAPE, big ? HydraluxShape.FLOWER_BIG_BOTTOM : HydraluxShape.FLOWER_SMALL_BOTTOM));
+		placer.set(mut, state.withProperty(HydraluxBlock.SHAPE, big ? HydraluxShape.FLOWER_BIG_BOTTOM : HydraluxShape.FLOWER_SMALL_BOTTOM));
 
 		mut.setY(mut.getY() + 1);
-		placer.set(mut, state.withProperty(SHAPE, big ? HydraluxShape.FLOWER_BIG_TOP : HydraluxShape.FLOWER_SMALL_TOP));
+		placer.set(mut, state.withProperty(HydraluxBlock.SHAPE, big ? HydraluxShape.FLOWER_BIG_TOP : HydraluxShape.FLOWER_SMALL_TOP));
 		placer.notifyNeighbours();
 	}
 
 	@Override
 	protected boolean canSustainBush(IBlockState state) {
+		return state.getBlock() == ModBlocks.SULPHURIC_ROCK.stone;
+	}
+
+	/**
+	 * 26.3 的 HydraluxSaplingBlock 通过 SurvivesOnBlockTrait 只允许种在硫磺岩上。
+	 */
+	@Override
+	protected boolean isTerrain(IBlockState state) {
 		return state.getBlock() == ModBlocks.SULPHURIC_ROCK.stone;
 	}
 

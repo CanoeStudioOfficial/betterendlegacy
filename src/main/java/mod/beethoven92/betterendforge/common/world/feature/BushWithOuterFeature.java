@@ -52,6 +52,7 @@ public class BushWithOuterFeature extends WorldGenerator {
 		sphere = new SDFDisplacement().setFunction((vec) -> ModMathHelper.randRange(-2F, 2F, random)).setSource(sphere);
 		sphere = new SDFSubtraction().setSourceA(sphere).setSourceB(new SDFTranslate().setTranslate(0, -radius, 0).setSource(sphere));
 		sphere.setReplaceFunction(REPLACE);
+		java.util.List<BlockPos> outerPlaced = com.google.common.collect.Lists.newArrayList();
 		sphere.addPostProcess((info) -> {
 //			if (info.getState().getBlock() instanceof BlockLeaves) {
 //				int distance = info.getPos().manhattanDistance(pos);
@@ -67,7 +68,9 @@ public class BushWithOuterFeature extends WorldGenerator {
 				ModMathHelper.shuffle(DIRECTIONS, random);
 				for (EnumFacing dir : DIRECTIONS) {
 					if (info.getState(dir).getBlock()== Blocks.AIR && GeneratorOptions.getGenerateOuterLeaves()) {
-						info.setBlockPos(info.getPos().offset(dir), outerLeaves.getDefaultState().withProperty(AttachedBlock.FACING, dir));
+						BlockPos outerPos = info.getPos().toImmutable().offset(dir);
+						info.setBlockPos(outerPos, outerLeaves.getDefaultState().withProperty(AttachedBlock.FACING, dir));
+						outerPlaced.add(outerPos);
 					}
 				}
 			}
@@ -85,6 +88,8 @@ public class BushWithOuterFeature extends WorldGenerator {
 //				}
 			}
 		}
+		EndTreeHelper.pruneUnsupportedFur(world, outerPlaced);
+		EndTreeHelper.waterlogSubmerged(world, pos, 6);
 
 		return true;
 	}

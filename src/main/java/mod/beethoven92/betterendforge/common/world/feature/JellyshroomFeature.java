@@ -104,6 +104,7 @@ public class JellyshroomFeature extends WorldGenerator
 		}).fillRecursive(world, pos);
 		radius = height * 0.5F;
 		makeRoots(world, pos.add(0, 2, 0), radius, rand, bark);
+		EndTreeHelper.waterlogSubmerged(world, pos, 12);
 		
 		return true;
 	}

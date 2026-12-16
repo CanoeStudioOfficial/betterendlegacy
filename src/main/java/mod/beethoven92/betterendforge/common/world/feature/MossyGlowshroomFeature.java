@@ -109,6 +109,25 @@ public class MossyGlowshroomFeature extends WorldGenerator
 		};
 	}
 	
+	/**
+	 * 与 26.3 EndTags.SURVIVES_ON_MOSS_OR_MYCELIUM 一致：末地苔藓/菌丝，以及花岛上的 sangnum / pallidium。
+	 */
+	public static boolean isValidSoil(IBlockState state)
+	{
+		if (state == null) return false;
+		return isFlowerIsletSoil(state) || state.getBlock() == ModBlocks.END_MOSS || state.getBlock() == ModBlocks.END_MYCELIUM;
+	}
+
+	private static boolean isFlowerIsletSoil(IBlockState state)
+	{
+		net.minecraft.block.Block block = state.getBlock();
+		return block == ModBlocks.SANGNUM
+				|| block == ModBlocks.PALLIDIUM_FULL
+				|| block == ModBlocks.PALLIDIUM_HEAVY
+				|| block == ModBlocks.PALLIDIUM_THIN
+				|| block == ModBlocks.PALLIDIUM_TINY;
+	}
+
 	@Override
 	public boolean generate(World world, Random random, BlockPos blockPos) 
 	{
@@ -117,7 +136,24 @@ public class MossyGlowshroomFeature extends WorldGenerator
 		{
 			return false;
 		}
-		
+		return generateInner(world, random, blockPos);
+	}
+
+	/**
+	 * 26.3 里由 GrowableFeature#grow 处理树苗：允许在完整 SURVIVES_ON_MOSS_OR_MYCELIUM 标签上生长，
+	 * 而自然世界生成仍只允许末地苔藓/菌丝。
+	 */
+	public boolean growFromSapling(World world, Random random, BlockPos blockPos)
+	{
+		if (!isValidSoil(world.getBlockState(blockPos.down())))
+		{
+			return false;
+		}
+		return generateInner(world, random, blockPos);
+	}
+
+	private boolean generateInner(World world, Random random, BlockPos blockPos)
+	{
 		CONE1.setBlock(ModBlocks.MOSSY_GLOWSHROOM_CAP);
 		CONE2.setBlock(ModBlocks.MOSSY_GLOWSHROOM_CAP);
 		CONE_GLOW.setBlock(ModBlocks.MOSSY_GLOWSHROOM_HYMENOPHORE);
@@ -137,7 +173,7 @@ public class MossyGlowshroomFeature extends WorldGenerator
 		{
 			return false;
 		}
-		world.setBlockState(blockPos, Blocks.AIR.getDefaultState(), 1 | 2 | 16);
+		world.setBlockState(blockPos, Blocks.AIR.getDefaultState(), 2);
 		
 		CENTER.set(blockPos.getX(), 0, blockPos.getZ());
 		HEAD_POS.setTranslate(pos.getX(), pos.getY(), pos.getZ());
@@ -190,6 +226,7 @@ public class MossyGlowshroomFeature extends WorldGenerator
 					return info.getState();
 				})
 				.fillRecursive(world, blockPos);
+		EndTreeHelper.waterlogSubmerged(world, blockPos, 26);
 		
 		return true;
 	}

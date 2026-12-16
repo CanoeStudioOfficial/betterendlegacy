@@ -155,6 +155,7 @@ public class HelixTreeFeature extends WorldGenerator {
 						}
 			}
 		}
+		EndTreeHelper.waterlogSubmerged(world, pos, 20);
 		
 		return true;
 	}

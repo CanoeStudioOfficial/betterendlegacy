@@ -45,6 +45,9 @@ public abstract class EndSaplingBlock extends BlockBush implements IGrowable {
 		}
 	}
 
+	/** 与 26.3 BCLib FeatureSaplingBlock 一致：骨粉成功率 45%。 */
+	public static final float BONEMEAL_SUCCESS_CHANCE = 0.45F;
+
 	@Override
 	public void updateTick(World worldIn, BlockPos pos, IBlockState state, Random rand) {
 		if (!worldIn.isAreaLoaded(pos, 1)) {
@@ -55,13 +58,50 @@ public abstract class EndSaplingBlock extends BlockBush implements IGrowable {
 			worldIn.setBlockState(pos, Blocks.AIR.getDefaultState(), 3);
 			return;
 		}
-		if (rand.nextInt(7) == 0) {
-			growTree(worldIn, rand, pos);
+		// 26.3 FeatureSaplingBlock#isRandomGrowthSuccess: 每随机刻 1/16 概率
+		if (rand.nextInt(16) == 0) {
+			advanceTree(worldIn, rand, pos, state);
 		}
 	}
 
-	private void growTree(World worldIn, Random rand, BlockPos pos) {
-		getFeature().generate(worldIn, rand, pos);
+	/**
+	 * 26.3 SaplingBlock#advanceTree：STAGE 0 先推进到 STAGE 1，STAGE 1 才真正生成树特征。
+	 */
+	protected void advanceTree(World worldIn, Random rand, BlockPos pos, IBlockState state) {
+		int age = state.getValue(AGE);
+		if (age < 1) {
+			worldIn.setBlockState(pos, state.withProperty(AGE, 1), 3);
+		} else {
+			doGrowFeature(worldIn, rand, pos, state);
+		}
+	}
+
+	/**
+	 * 26.3 FeatureSaplingBlock#doGrowFeature：先把树苗位置清空再生成特征；
+	 * 若特征未能生成，则恢复树苗。
+	 */
+	protected boolean doGrowFeature(World worldIn, Random rand, BlockPos pos, IBlockState state) {
+		worldIn.setBlockState(pos, Blocks.AIR.getDefaultState(), 2);
+		if (growTree(worldIn, rand, pos)) {
+			return true;
+		}
+		worldIn.setBlockState(pos, state, 2);
+		return false;
+	}
+
+	/**
+	 * 26.3 的 BoneMealItemMixin 对创造模式玩家跳过 STAGE 与成功率判定，直接生成树特征。
+	 */
+	public boolean growFeatureNow(World worldIn, BlockPos pos) {
+		IBlockState state = worldIn.getBlockState(pos);
+		if (!(state.getBlock() instanceof EndSaplingBlock)) {
+			return false;
+		}
+		return doGrowFeature(worldIn, worldIn.rand, pos, state);
+	}
+
+	protected boolean growTree(World worldIn, Random rand, BlockPos pos) {
+		return getFeature().generate(worldIn, rand, pos);
 	}
 
 	@Override
@@ -80,14 +120,17 @@ public abstract class EndSaplingBlock extends BlockBush implements IGrowable {
 	}
 
 	/**
-	 * 骨粉：必定长成树，不再掷 1/16 的随机数。
+	 * 骨粉：与 26.3 FeatureSaplingBlock 一致，45% 概率执行一次 advanceTree
+	 * （STAGE 0→1，或 STAGE 1 时生成树特征）。
 	 */
 	@Override
 	public void grow(World worldIn, Random rand, BlockPos pos, IBlockState state) {
 		if (!worldIn.isAreaLoaded(pos, 1)) {
 			return;
 		}
-		growTree(worldIn, rand, pos);
+		if (rand.nextFloat() < BONEMEAL_SUCCESS_CHANCE) {
+			advanceTree(worldIn, rand, pos, state);
+		}
 	}
 
 	@Override

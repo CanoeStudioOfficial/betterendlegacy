@@ -1,41 +1,21 @@
 {
   "variants": {
-    "facing=north,waterlogged=false": [
+    "facing=north": [
       { "model": "betterendforge:block/tube_worm_01", "y": 180 },
       { "model": "betterendforge:block/tube_worm_02", "y": 180 },
       { "model": "betterendforge:block/tube_worm_03", "y": 180 }
     ],
-    "facing=south,waterlogged=false": [
+    "facing=south": [
       { "model": "betterendforge:block/tube_worm_01" },
       { "model": "betterendforge:block/tube_worm_02" },
       { "model": "betterendforge:block/tube_worm_03" }
     ],
-    "facing=east,waterlogged=false": [
+    "facing=east": [
       { "model": "betterendforge:block/tube_worm_01", "y": 270 },
       { "model": "betterendforge:block/tube_worm_02", "y": 270 },
       { "model": "betterendforge:block/tube_worm_03", "y": 270 }
     ],
-    "facing=west,waterlogged=false": [
-      { "model": "betterendforge:block/tube_worm_01", "y": 90 },
-      { "model": "betterendforge:block/tube_worm_02", "y": 90 },
-      { "model": "betterendforge:block/tube_worm_03", "y": 90 }
-    ],
-    "facing=north,waterlogged=true": [
-      { "model": "betterendforge:block/tube_worm_01", "y": 180 },
-      { "model": "betterendforge:block/tube_worm_02", "y": 180 },
-      { "model": "betterendforge:block/tube_worm_03", "y": 180 }
-    ],
-    "facing=south,waterlogged=true": [
-      { "model": "betterendforge:block/tube_worm_01" },
-      { "model": "betterendforge:block/tube_worm_02" },
-      { "model": "betterendforge:block/tube_worm_03" }
-    ],
-    "facing=east,waterlogged=true": [
-      { "model": "betterendforge:block/tube_worm_01", "y": 270 },
-      { "model": "betterendforge:block/tube_worm_02", "y": 270 },
-      { "model": "betterendforge:block/tube_worm_03", "y": 270 }
-    ],
-    "facing=west,waterlogged=true": [
+    "facing=west": [
       { "model": "betterendforge:block/tube_worm_01", "y": 90 },
       { "model": "betterendforge:block/tube_worm_02", "y": 90 },
       { "model": "betterendforge:block/tube_worm_03", "y": 90 }

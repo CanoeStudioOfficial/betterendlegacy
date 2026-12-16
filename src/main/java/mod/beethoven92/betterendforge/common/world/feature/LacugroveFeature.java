@@ -153,6 +153,7 @@ public class LacugroveFeature extends WorldGenerator
 				}
 			}
 		}
+		EndTreeHelper.waterlogSubmerged(world, blockPos, 16);
 		
 		return true;
 	}

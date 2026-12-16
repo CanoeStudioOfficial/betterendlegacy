@@ -21,7 +21,13 @@ import javax.annotation.Nonnull;
 import java.util.List;
 import java.util.Random;
 
-public class CustomBlockLeaves extends BlockLeaves {
+public class CustomBlockLeaves extends BlockLeaves implements com.canoestudio.retrofuturecore.waterlog.Waterloggable {
+
+    @Override
+    public Boolean waterFlowsThrough(IBlockState state, IBlockAccess world, BlockPos pos, EnumFacing side) {
+        // 26.3 树叶为完整方块，含水不会从任意面流出
+        return Boolean.FALSE;
+    }
 
     public CustomBlockLeaves(){
         super();

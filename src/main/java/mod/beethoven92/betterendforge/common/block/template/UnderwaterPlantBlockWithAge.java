@@ -62,16 +62,21 @@ public abstract class UnderwaterPlantBlockWithAge extends UnderwaterPlantBlock
 	}
 
 	/**
-	 * 骨粉：直接推进一个年龄阶段，不再受 1/4 随机数影响。
+	 * 骨粉：与 26.3 的 UnderwaterPlantWithAgeBlock#performBonemeal 一致——
+	 * 每次只有 1/4 概率推进：age < 3 时提升一个年龄阶段，age == 3 时才调用 grow(doGrow) 长成成熟植株。
+	 * （26.3 的骨粉并不是必定长大。）
 	 */
 	@Override
 	public void grow(World worldIn, Random rand, BlockPos pos, IBlockState state)
 	{
-		if (!worldIn.isAreaLoaded(pos, 1) || !validateSurvival(worldIn, pos, state))
+		if (!worldIn.isAreaLoaded(pos, 1))
 		{
 			return;
 		}
-		advance(worldIn, rand, pos, state);
+		if (rand.nextInt(4) == 0)
+		{
+			advance(worldIn, rand, pos, state);
+		}
 	}
 
 	@Override

@@ -1,6 +1,6 @@
 package mod.beethoven92.betterendforge.common.block;
 
-import mod.beethoven92.betterendforge.common.integration.WaterlogCompat;
+import com.canoestudio.retrofuturecore.waterlog.Waterlogging;
 
 import java.util.Random;
 
@@ -31,7 +31,7 @@ public class EndLilySeedBlock extends UnderwaterPlantBlockWithAge
 			GrowthPlacer placer = new GrowthPlacer(world);
 			placer.set(pos, ModBlocks.END_LILY.getDefaultState().withProperty(EndLilyBlock.SHAPE, TripleShape.BOTTOM));
 			BlockPos up = pos.up();
-			while (WaterlogCompat.hasWaterSource(world, up))
+			while (Waterlogging.hasWaterSource(world, up))
 			{
 				placer.set(up, ModBlocks.END_LILY.getDefaultState().withProperty(EndLilyBlock.SHAPE, TripleShape.MIDDLE));
 				up = up.up();
@@ -44,7 +44,7 @@ public class EndLilySeedBlock extends UnderwaterPlantBlockWithAge
 	private boolean searchForAirAbove(World world, BlockPos pos)
 	{
 		BlockPos up = pos.up();
-		while (WaterlogCompat.hasWaterSource(world, up))
+		while (Waterlogging.hasWaterSource(world, up))
 		{
 			up = up.up();
 		}

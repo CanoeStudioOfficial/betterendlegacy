@@ -30,7 +30,7 @@ public class EndLotusLeafFeature extends ScatterFeature
 			for (int z = -1; z < 2; z ++) 
 			{
 				p.setZ(blockPos.getZ() + z);
-				if (world.isAirBlock(p) && world.getBlockState(p.down())==(Blocks.WATER))
+				if (world.isAirBlock(p) && world.getBlockState(p.down()).getBlock() == Blocks.WATER)
 					count ++;
 			}
 		}
@@ -40,7 +40,7 @@ public class EndLotusLeafFeature extends ScatterFeature
 	@Override
 	public boolean canGenerate(World world, Random random, BlockPos center, BlockPos blockPos, float radius) 
 	{
-		return world.isAirBlock(blockPos) && world.getBlockState(blockPos.down())==(Blocks.WATER);
+		return world.isAirBlock(blockPos) && world.getBlockState(blockPos.down()).getBlock() == Blocks.WATER;
 	}
 
 	@Override

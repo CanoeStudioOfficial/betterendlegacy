@@ -22,12 +22,16 @@ public class MossyGlowshroomSaplingBlock extends EndSaplingBlock {
 
 	@Override
 	public boolean canBlockStay(World worldIn, BlockPos pos, IBlockState state) {
-		IBlockState soil = worldIn.getBlockState(pos.down());
-		return soil.getBlock() == ModBlocks.END_MOSS || soil.getBlock() == ModBlocks.END_MYCELIUM;
+		return MossyGlowshroomFeature.isValidSoil(worldIn.getBlockState(pos.down()));
 	}
 
 	@Override
 	protected WorldGenerator getFeature() {
 		return new MossyGlowshroomFeature(true);
+	}
+
+	@Override
+	protected boolean growTree(World worldIn, java.util.Random rand, BlockPos pos) {
+		return new MossyGlowshroomFeature(true).growFromSapling(worldIn, rand, pos);
 	}
 }

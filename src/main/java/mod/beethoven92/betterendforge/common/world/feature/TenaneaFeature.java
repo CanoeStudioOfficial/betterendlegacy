@@ -87,6 +87,7 @@ public class TenaneaFeature extends WorldGenerator
 		int count = (int) (size * 0.45F);
 		float var = ModMathHelper.PI2 /  (float) (count * 3);
 		float start = ModMathHelper.randRange(0, ModMathHelper.PI2, rand);
+		List<BlockPos> outerLeaves = Lists.newArrayList();
 		for (int i = 0; i < count; i++) 
 		{
 			float angle = (float) i / (float) count * ModMathHelper.PI2 + ModMathHelper.randRange(0, var, rand) + start;
@@ -98,13 +99,15 @@ public class TenaneaFeature extends WorldGenerator
 			Vector3f last = spline.get(spline.size() - 1);
 			float leavesRadius = (size * 0.3F + ModMathHelper.randRange(0.8F, 1.5F, rand)) * 1.4F;
 			OpenSimplexNoise noise = new OpenSimplexNoise(rand.nextLong());
-			leavesBall(world, pos.add(last.getX(), last.getY(), last.getZ()), leavesRadius, rand, noise);
+			leavesBall(world, pos.add(last.getX(), last.getY(), last.getZ()), leavesRadius, rand, noise, outerLeaves);
 		}
+		EndTreeHelper.pruneUnsupportedFur(world, outerLeaves);
+		EndTreeHelper.waterlogSubmerged(world, pos, 16);
 		
 		return true;
 	}
 	
-	private void leavesBall(World world, BlockPos pos, float radius, Random random, OpenSimplexNoise noise)
+	private void leavesBall(World world, BlockPos pos, float radius, Random random, OpenSimplexNoise noise, List<BlockPos> outerLeaves)
 	{
 		SDF sphere = new SDFSphere().setRadius(radius).setBlock(ModBlocks.TENANEA_LEAVES.getDefaultState());
 		SDF sub = new SDFScale().setScale(5).setSource(sphere);
@@ -154,7 +157,9 @@ public class TenaneaFeature extends WorldGenerator
 			{
 				if (info.getState(d).getBlock()==Blocks.AIR && GeneratorOptions.getGenerateOuterLeaves())
 				{
-					info.setBlockPos(info.getPos().offset(d), outer.withProperty(FurBlock.FACING, d));
+					BlockPos outerPos = info.getPos().toImmutable().offset(d);
+					info.setBlockPos(outerPos, outer.withProperty(FurBlock.FACING, d));
+					outerLeaves.add(outerPos);
 				}
 			}
 			

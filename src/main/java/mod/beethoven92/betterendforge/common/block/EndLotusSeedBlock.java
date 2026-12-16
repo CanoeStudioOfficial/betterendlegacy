@@ -6,7 +6,7 @@ import mod.beethoven92.betterendforge.common.block.BlockProperties.TripleShape;
 import mod.beethoven92.betterendforge.common.block.template.UnderwaterPlantBlockWithAge;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.init.ModTags;
-import mod.beethoven92.betterendforge.common.integration.WaterlogCompat;
+import com.canoestudio.retrofuturecore.waterlog.Waterlogging;
 import mod.beethoven92.betterendforge.common.util.BlockHelper;
 import mod.beethoven92.betterendforge.common.util.GrowthPlacer;
 import net.minecraft.block.material.Material;
@@ -49,7 +49,7 @@ public class EndLotusSeedBlock extends UnderwaterPlantBlockWithAge
 	public boolean searchForAirAbove(World worldIn, BlockPos pos)
 	{
 		MutableBlockPos bpos = new MutableBlockPos(pos);
-		while (WaterlogCompat.hasWaterSource(worldIn, bpos))
+		while (Waterlogging.hasWaterSource(worldIn, bpos))
 		{
 			bpos.move(EnumFacing.UP);
 		}
@@ -71,7 +71,7 @@ public class EndLotusSeedBlock extends UnderwaterPlantBlockWithAge
 			placer.set(pos, roots);
 			MutableBlockPos bpos = new MutableBlockPos(pos);
 			bpos.move(EnumFacing.UP);
-			while (WaterlogCompat.hasWaterSource(worldIn, bpos))
+			while (Waterlogging.hasWaterSource(worldIn, bpos))
 			{
 				placer.set(bpos, stem);
 				bpos.move(EnumFacing.UP);

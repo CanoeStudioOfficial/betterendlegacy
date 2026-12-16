@@ -28,13 +28,13 @@ public abstract class UnderwaterPlantScatter extends ScatterFeature
 	@Override
 	public boolean canGenerate(World world, Random random, BlockPos center, BlockPos blockPos, float radius) 
 	{
-		return world.getBlockState(blockPos)==(Blocks.WATER);
+		return world.getBlockState(blockPos).getBlock() == Blocks.WATER;
 	}
 	
 	@Override
 	protected boolean canSpawn(World world, BlockPos pos)
 	{
-		return world.getBlockState(pos)==(Blocks.WATER);
+		return world.getBlockState(pos).getBlock() == Blocks.WATER;
 	}
 
 	@Override
@@ -57,9 +57,10 @@ public abstract class UnderwaterPlantScatter extends ScatterFeature
 	private BlockPos getGround(World world, BlockPos.MutableBlockPos pos)
 	{
 		IBlockState state = world.getBlockState(pos);
-		while (pos.getY() < 128 && !(state.getBlock()==Blocks.WATER || state.getBlock()==Blocks.FLOWING_WATER))
+		while (pos.getY() < 128 && !(state.getBlock() == Blocks.WATER || state.getBlock() == Blocks.FLOWING_WATER))
 		{
 			pos.setY(pos.getY() + 1);
+			state = world.getBlockState(pos);
 		}
 		return pos;
 	}

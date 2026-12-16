@@ -41,6 +41,18 @@ public class BoneMealHandler {
         ItemStack itemstack = event.getStack();
 
         if (!world.isRemote) {
+            // 26.3 BCLib BoneMealItemMixin：创造模式玩家对 FeatureSaplingBlock 使用骨粉时
+            // 跳过 STAGE 与成功率判定，直接生成树（一次点击）。
+            if (player != null && player.isCreative()
+                    && world.getBlockState(blockPos).getBlock() instanceof mod.beethoven92.betterendforge.common.block.template.EndSaplingBlock) {
+                mod.beethoven92.betterendforge.common.block.template.EndSaplingBlock sapling =
+                        (mod.beethoven92.betterendforge.common.block.template.EndSaplingBlock) world.getBlockState(blockPos).getBlock();
+                if (sapling.growFeatureNow(world, blockPos)) {
+                    world.playEvent(2005, blockPos, 0);
+                    event.setResult(Event.Result.ALLOW);
+                }
+                return;
+            }
             BlockPos offseted = blockPos.offset(EnumFacing.UP);
             boolean endBiome = world.provider.getDimension() == 1; //world.getBiome(offseted).getCategory() == Category.THEEND;
 
@@ -75,8 +87,11 @@ public class BoneMealHandler {
                     event.setResult(Event.Result.ALLOW);
                 }
             }
-            // Prevents bonemeal generating sea grass underwater in end biomes
-            else if (world.getBlockState(offseted).getBlock() == Blocks.WATER && endBiome) {
+            // Prevents bonemeal generating sea grass underwater in end biomes.
+            // 但如果点击的是可催熟的水下植物/种子（如 Hydralux Sapling、End Lotus Seed），
+            // 必须放行给原版 IGrowable 逻辑，否则它们在水里永远无法用骨粉生长。
+            else if (world.getBlockState(offseted).getBlock() == Blocks.WATER && endBiome
+                    && !(world.getBlockState(blockPos).getBlock() instanceof net.minecraft.block.IGrowable)) {
                 event.setResult(Event.Result.DENY);
             }
         }

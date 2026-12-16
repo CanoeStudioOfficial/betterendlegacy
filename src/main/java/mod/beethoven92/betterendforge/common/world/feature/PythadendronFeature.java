@@ -98,6 +98,7 @@ public class PythadendronFeature extends WorldGenerator
 		function.setReplaceFunction(REPLACE);
 		function.addPostProcess(POST);
 		function.fillRecursive(world, pos);
+		EndTreeHelper.waterlogSubmerged(world, pos, 28);
 		
 		return true;
 	}
