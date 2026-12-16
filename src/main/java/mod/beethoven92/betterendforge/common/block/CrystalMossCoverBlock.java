@@ -17,11 +17,15 @@ import net.minecraft.block.state.BlockFaceShape;
 import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.BlockRenderLayer;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
@@ -29,60 +33,88 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 /**
  * 对应 26.3 的 {@code CrystalMossCoverBlock}（继承 {@code MultifaceSpreadeableBlock} + {@code BonemealableBlock}）。
- * 1.12 没有 MultifaceBlock，这里手写一个六面覆盖层：
+ * 1.12 没有 MultifaceBlock，且方块 metadata 只有 4 位，因此沿用 RetroFuture 的
+ * {@code BlockGlowLichen} 做法：把上下两个面拆成 4 个内部方块变体（none / down / up / up_down），
+ * 每个变体只保留 4 个水平面属性（16 个状态正好放进 4 位 metadata）：
  * <ul>
- *   <li>6 个布尔属性 north/east/south/west/up/down，属性 D 表示覆盖层贴在这一格的 D 面上，
- *       支撑方块位于 {@code pos.offset(D)}；6 位压成 meta 0..63。</li>
- *   <li>无碰撞箱、可穿过，渲染在 {@code CUTOUT_MIPPED}，任意一面为 true 时发 7 级光（同 26.3 的
+ *   <li>掩码为 6 位，位序号与 {@link EnumFacing#getIndex()} 一致；低 2 位（down/up）选择变体方块，
+ *       高 4 位（north/south/west/east）存在方块属性里。</li>
+ *   <li>无碰撞箱、可穿过，渲染在 {@code CUTOUT_MIPPED}，任意一面存在时发 7 级光（同 26.3 的
  *       {@code GlowLichenBlock.emission(7)}）。</li>
  *   <li>含水直接走 RetroFutureCore 的 {@link Waterloggable}/{@link Waterlogging}，不需要额外的方块状态。</li>
  * </ul>
  */
 public class CrystalMossCoverBlock extends Block implements IGrowable, Waterloggable
 {
-	public static final PropertyBool DOWN = PropertyBool.create("down");
-	public static final PropertyBool UP = PropertyBool.create("up");
 	public static final PropertyBool NORTH = PropertyBool.create("north");
 	public static final PropertyBool SOUTH = PropertyBool.create("south");
 	public static final PropertyBool WEST = PropertyBool.create("west");
 	public static final PropertyBool EAST = PropertyBool.create("east");
 
-	private static final PropertyBool[] FACE_BY_INDEX = new PropertyBool[6];
+	private static final PropertyBool[] SIDES = {NORTH, SOUTH, WEST, EAST};
+	private static final EnumFacing[] SIDE_FACES = {EnumFacing.NORTH, EnumFacing.SOUTH, EnumFacing.WEST, EnumFacing.EAST};
 
-	static
-	{
-		FACE_BY_INDEX[EnumFacing.DOWN.getIndex()] = DOWN;
-		FACE_BY_INDEX[EnumFacing.UP.getIndex()] = UP;
-		FACE_BY_INDEX[EnumFacing.NORTH.getIndex()] = NORTH;
-		FACE_BY_INDEX[EnumFacing.SOUTH.getIndex()] = SOUTH;
-		FACE_BY_INDEX[EnumFacing.WEST.getIndex()] = WEST;
-		FACE_BY_INDEX[EnumFacing.EAST.getIndex()] = EAST;
-	}
+	private static final Block[] BLOCKS = new Block[4];
+	public static final String[] NAMES = {"crystal_moss_cover", "crystal_moss_cover_down", "crystal_moss_cover_up", "crystal_moss_cover_up_down"};
 
-	public CrystalMossCoverBlock()
+	/** 0=无上下, 1=down, 2=up, 3=up+down */
+	private final int vertical;
+
+	public CrystalMossCoverBlock(int index)
 	{
 		super(Material.VINE);
+		this.vertical = index & 3;
+		BLOCKS[this.vertical] = this;
 		this.setSoundType(SoundType.PLANT);
-		// 默认状态就是六个面全 false
-		this.setDefaultState(this.blockState.getBaseState());
+		this.setDefaultState(this.blockState.getBaseState().withProperty(NORTH, false).withProperty(SOUTH, false)
+				.withProperty(WEST, false).withProperty(EAST, false));
 		this.setTickRandomly(true);
 	}
 
-	public static PropertyBool getFaceProperty(EnumFacing facing)
+	/* ------------------------------------------------------------------
+	 * 面掩码 <-> 方块状态（掩码位与 EnumFacing#getIndex() 一致，同 RetroFuture BlockGlowLichen）
+	 * ------------------------------------------------------------------ */
+
+	public static IBlockState of(int mask)
 	{
-		return FACE_BY_INDEX[facing.getIndex()];
+		mask &= 0x3F;
+		if (mask == 0)
+		{
+			return Blocks.AIR.getDefaultState();
+		}
+		IBlockState state = BLOCKS[mask & 3].getDefaultState();
+		for (int i = 0; i < 4; i++)
+		{
+			state = state.withProperty(SIDES[i], (mask & (1 << SIDE_FACES[i].getIndex())) != 0);
+		}
+		return state;
+	}
+
+	public static int faces(IBlockState state)
+	{
+		if (!(state.getBlock() instanceof CrystalMossCoverBlock))
+		{
+			return 0;
+		}
+		int mask = ((CrystalMossCoverBlock) state.getBlock()).vertical;
+		for (int i = 0; i < 4; i++)
+		{
+			if (state.getValue(SIDES[i]))
+			{
+				mask |= 1 << SIDE_FACES[i].getIndex();
+			}
+		}
+		return mask;
+	}
+
+	public static boolean has(int mask, EnumFacing face)
+	{
+		return (mask & (1 << face.getIndex())) != 0;
 	}
 
 	public static boolean hasAnyFace(IBlockState state)
 	{
-		for (EnumFacing facing : EnumFacing.values())
-		{
-			if (state.getValue(getFaceProperty(facing)))
-			{
-				return true;
-			}
-		}
-		return false;
+		return faces(state) != 0;
 	}
 
 	public static boolean isAirOrWater(IBlockState state)
@@ -105,7 +137,7 @@ public class CrystalMossCoverBlock extends Block implements IGrowable, Waterlogg
 	public static boolean canAttachTo(IBlockAccess world, BlockPos supportPos, EnumFacing faceTowardCover)
 	{
 		IBlockState support = world.getBlockState(supportPos);
-		return support.getBlock() != ModBlocks.CRYSTAL_MOSS_COVER && support.isSideSolid(world, supportPos, faceTowardCover);
+		return !(support.getBlock() instanceof CrystalMossCoverBlock) && support.isSideSolid(world, supportPos, faceTowardCover);
 	}
 
 	/** 蔓延/地物用：只能附着在 crystal_moss 或 end_stone 的实心面上。 */
@@ -117,7 +149,7 @@ public class CrystalMossCoverBlock extends Block implements IGrowable, Waterlogg
 
 	private boolean canCoverReplace(IBlockAccess world, BlockPos pos, IBlockState state)
 	{
-		if (state.getBlock() == this)
+		if (state.getBlock() instanceof CrystalMossCoverBlock)
 		{
 			return true;
 		}
@@ -128,22 +160,23 @@ public class CrystalMossCoverBlock extends Block implements IGrowable, Waterlogg
 		return state.getMaterial() != Material.LAVA && state.getBlock().isReplaceable(world, pos);
 	}
 
+	/* ------------------------------------------------------------------
+	 * 方块状态
+	 * ------------------------------------------------------------------ */
+
 	@Override
 	protected BlockStateContainer createBlockState()
 	{
-		return new BlockStateContainer(this, DOWN, UP, NORTH, SOUTH, WEST, EAST);
+		return new BlockStateContainer(this, NORTH, SOUTH, WEST, EAST);
 	}
 
 	@Override
 	public IBlockState getStateFromMeta(int meta)
 	{
 		IBlockState state = this.getDefaultState();
-		for (EnumFacing facing : EnumFacing.values())
+		for (int i = 0; i < 4; i++)
 		{
-			if ((meta & (1 << facing.getIndex())) != 0)
-			{
-				state = state.withProperty(getFaceProperty(facing), true);
-			}
+			state = state.withProperty(SIDES[i], (meta & (1 << i)) != 0);
 		}
 		return state;
 	}
@@ -152,11 +185,11 @@ public class CrystalMossCoverBlock extends Block implements IGrowable, Waterlogg
 	public int getMetaFromState(IBlockState state)
 	{
 		int meta = 0;
-		for (EnumFacing facing : EnumFacing.values())
+		for (int i = 0; i < 4; i++)
 		{
-			if (state.getValue(getFaceProperty(facing)))
+			if (state.getValue(SIDES[i]))
 			{
-				meta |= 1 << facing.getIndex();
+				meta |= 1 << i;
 			}
 		}
 		return meta;
@@ -168,11 +201,8 @@ public class CrystalMossCoverBlock extends Block implements IGrowable, Waterlogg
 		// 1.12 里 pos 已经是即将放置的位置，facing 是玩家点击的支撑面朝向，因此覆盖层贴在这一格的反面上。
 		EnumFacing face = facing.getOpposite();
 		IBlockState existing = world.getBlockState(pos);
-		if (existing.getBlock() == this)
-		{
-			return existing.withProperty(getFaceProperty(face), true);
-		}
-		return this.getDefaultState().withProperty(getFaceProperty(face), true);
+		int mask = faces(existing) | (1 << face.getIndex());
+		return of(mask);
 	}
 
 	@Override
@@ -180,9 +210,9 @@ public class CrystalMossCoverBlock extends Block implements IGrowable, Waterlogg
 	{
 		EnumFacing face = side.getOpposite();
 		IBlockState existing = worldIn.getBlockState(pos);
-		if (existing.getBlock() == this)
+		if (existing.getBlock() instanceof CrystalMossCoverBlock)
 		{
-			if (existing.getValue(getFaceProperty(face)))
+			if (has(faces(existing), face))
 			{
 				return false;
 			}
@@ -191,8 +221,13 @@ public class CrystalMossCoverBlock extends Block implements IGrowable, Waterlogg
 		{
 			return false;
 		}
-		BlockPos supportPos = pos.offset(face);
-		return canAttachTo(worldIn, supportPos, side);
+		return canAttachTo(worldIn, pos.offset(face), side);
+	}
+
+	@Override
+	public boolean isReplaceable(IBlockAccess world, BlockPos pos)
+	{
+		return true;
 	}
 
 	@Override
@@ -202,40 +237,47 @@ public class CrystalMossCoverBlock extends Block implements IGrowable, Waterlogg
 		{
 			return;
 		}
-		IBlockState newState = state;
+		int mask = faces(state);
+		int keep = 0;
 		for (EnumFacing facing : EnumFacing.values())
 		{
-			if (newState.getValue(getFaceProperty(facing)))
+			if (has(mask, facing) && canAttachTo(worldIn, pos.offset(facing), facing.getOpposite()))
 			{
-				if (!canAttachTo(worldIn, pos.offset(facing), facing.getOpposite()))
-				{
-					newState = newState.withProperty(getFaceProperty(facing), false);
-				}
+				keep |= 1 << facing.getIndex();
 			}
 		}
-		if (newState != state)
+		if (keep != mask)
 		{
-			if (!hasAnyFace(newState))
-			{
-				worldIn.setBlockState(pos, Blocks.AIR.getDefaultState(), 3);
-			}
-			else
-			{
-				worldIn.setBlockState(pos, newState, 3);
-			}
+			worldIn.setBlockState(pos, of(keep), 3);
 		}
+	}
+
+	/* ------------------------------------------------------------------
+	 * 掉落 / 选取
+	 * ------------------------------------------------------------------ */
+
+	@Override
+	public Item getItemDropped(IBlockState state, Random rand, int fortune)
+	{
+		return Item.getItemFromBlock(ModBlocks.CRYSTAL_MOSS_COVER);
+	}
+
+	@Override
+	public ItemStack getPickBlock(IBlockState state, RayTraceResult target, World world, BlockPos pos, EntityPlayer player)
+	{
+		return new ItemStack(ModBlocks.CRYSTAL_MOSS_COVER);
 	}
 
 	/* ------------------------------------------------------------------
 	 * 扩散（26.3 MultifaceSpreader 的简化规则）
 	 * ------------------------------------------------------------------ */
 
-	private static List<EnumFacing> missingSpreadFaces(IBlockAccess world, BlockPos pos, IBlockState state)
+	private static List<EnumFacing> missingSpreadFaces(IBlockAccess world, BlockPos pos, int mask)
 	{
 		List<EnumFacing> faces = new ArrayList<>();
 		for (EnumFacing facing : EnumFacing.values())
 		{
-			if (!state.getValue(getFaceProperty(facing)) && canSpreadOnto(world, pos.offset(facing), facing.getOpposite()))
+			if (!has(mask, facing) && canSpreadOnto(world, pos.offset(facing), facing.getOpposite()))
 			{
 				faces.add(facing);
 			}
@@ -267,18 +309,19 @@ public class CrystalMossCoverBlock extends Block implements IGrowable, Waterlogg
 	 */
 	public boolean spreadOnce(World world, BlockPos pos, IBlockState state, Random rand)
 	{
-		if (world.isRemote || state.getBlock() != this)
+		if (world.isRemote || !(state.getBlock() instanceof CrystalMossCoverBlock))
 		{
 			return false;
 		}
+		int selfMask = faces(state);
 		// ① 填满自身空缺面
 		if (rand.nextBoolean())
 		{
-			List<EnumFacing> missing = missingSpreadFaces(world, pos, state);
+			List<EnumFacing> missing = missingSpreadFaces(world, pos, selfMask);
 			if (!missing.isEmpty())
 			{
 				EnumFacing face = missing.get(rand.nextInt(missing.size()));
-				Waterlogging.placeKeepingWater(world, pos, state.withProperty(getFaceProperty(face), true), 3);
+				Waterlogging.placeKeepingWater(world, pos, of(selfMask | (1 << face.getIndex())), 3);
 				return true;
 			}
 		}
@@ -289,13 +332,14 @@ public class CrystalMossCoverBlock extends Block implements IGrowable, Waterlogg
 			return false;
 		}
 		IBlockState targetState = world.getBlockState(target);
-		if (targetState.getBlock() == this)
+		if (targetState.getBlock() instanceof CrystalMossCoverBlock)
 		{
-			List<EnumFacing> missing = missingSpreadFaces(world, target, targetState);
+			int targetMask = faces(targetState);
+			List<EnumFacing> missing = missingSpreadFaces(world, target, targetMask);
 			if (!missing.isEmpty())
 			{
 				EnumFacing face = missing.get(rand.nextInt(missing.size()));
-				Waterlogging.placeKeepingWater(world, target, targetState.withProperty(getFaceProperty(face), true), 3);
+				Waterlogging.placeKeepingWater(world, target, of(targetMask | (1 << face.getIndex())), 3);
 				return true;
 			}
 			return false;
@@ -310,8 +354,7 @@ public class CrystalMossCoverBlock extends Block implements IGrowable, Waterlogg
 			return false;
 		}
 		EnumFacing face = faces.get(rand.nextInt(faces.size()));
-		IBlockState newState = this.getDefaultState().withProperty(getFaceProperty(face), true);
-		Waterlogging.placeKeepingWater(world, target, newState, 3);
+		Waterlogging.placeKeepingWater(world, target, of(1 << face.getIndex()), 3);
 		return true;
 	}
 
@@ -323,7 +366,7 @@ public class CrystalMossCoverBlock extends Block implements IGrowable, Waterlogg
 			return;
 		}
 		IBlockState current = worldIn.getBlockState(pos);
-		if (current.getBlock() == this)
+		if (current.getBlock() instanceof CrystalMossCoverBlock)
 		{
 			spreadOnce(worldIn, pos, current, rand);
 		}
@@ -335,7 +378,7 @@ public class CrystalMossCoverBlock extends Block implements IGrowable, Waterlogg
 
 	public boolean canSpread(World world, BlockPos pos, IBlockState state)
 	{
-		if (!missingSpreadFaces(world, pos, state).isEmpty())
+		if (state.getBlock() instanceof CrystalMossCoverBlock && !missingSpreadFaces(world, pos, faces(state)).isEmpty())
 		{
 			return true;
 		}
@@ -347,9 +390,9 @@ public class CrystalMossCoverBlock extends Block implements IGrowable, Waterlogg
 				continue;
 			}
 			IBlockState targetState = world.getBlockState(target);
-			if (targetState.getBlock() == this)
+			if (targetState.getBlock() instanceof CrystalMossCoverBlock)
 			{
-				if (!missingSpreadFaces(world, target, targetState).isEmpty())
+				if (!missingSpreadFaces(world, target, faces(targetState)).isEmpty())
 				{
 					return true;
 				}
@@ -381,7 +424,7 @@ public class CrystalMossCoverBlock extends Block implements IGrowable, Waterlogg
 		for (int i = 0; i < 4; i++)
 		{
 			IBlockState current = worldIn.getBlockState(pos);
-			if (current.getBlock() != this)
+			if (!(current.getBlock() instanceof CrystalMossCoverBlock))
 			{
 				break;
 			}
@@ -443,6 +486,6 @@ public class CrystalMossCoverBlock extends Block implements IGrowable, Waterlogg
 	@Override
 	public int getLightValue(IBlockState state, IBlockAccess world, BlockPos pos)
 	{
-		return hasAnyFace(state) ? 7 : 0;
+		return faces(state) != 0 ? 7 : 0;
 	}
 }

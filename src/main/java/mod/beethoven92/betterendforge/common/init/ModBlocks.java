@@ -60,7 +60,13 @@ public class ModBlocks {
             setHardness(3.0f).setResistance(9.0f).setTickRandomly(true));
 
     public static final Block CRYSTAL_MOSS_COVER = registerBlockWithDefaultItem("crystal_moss_cover",
-            () -> new CrystalMossCoverBlock().setHardness(0.0F).setResistance(0.0F).setTickRandomly(true));
+            () -> new CrystalMossCoverBlock(0).setHardness(0.0F).setResistance(0.0F).setTickRandomly(true));
+    public static final Block CRYSTAL_MOSS_COVER_DOWN = registerBlockWithNoItem("crystal_moss_cover_down",
+            () -> new CrystalMossCoverBlock(1).setHardness(0.0F).setResistance(0.0F).setTickRandomly(true));
+    public static final Block CRYSTAL_MOSS_COVER_UP = registerBlockWithNoItem("crystal_moss_cover_up",
+            () -> new CrystalMossCoverBlock(2).setHardness(0.0F).setResistance(0.0F).setTickRandomly(true));
+    public static final Block CRYSTAL_MOSS_COVER_UP_DOWN = registerBlockWithNoItem("crystal_moss_cover_up_down",
+            () -> new CrystalMossCoverBlock(3).setHardness(0.0F).setResistance(0.0F).setTickRandomly(true));
 
     public static final Block END_MYCELIUM = registerBlockWithDefaultItem("end_mycelium", () -> new TerrainBlock().
 

@@ -145,7 +145,7 @@ public class CrystalMossCoverFeature extends WorldGenerator
 			{
 				continue;
 			}
-			IBlockState state = cover.getDefaultState().withProperty(CrystalMossCoverBlock.getFaceProperty(face), true);
+			IBlockState state = CrystalMossCoverBlock.of(1 << face.getIndex());
 			Waterlogging.placeKeepingWater(world, candidate, state, 3);
 			placed++;
 			if (random.nextFloat() < spreadChance)
