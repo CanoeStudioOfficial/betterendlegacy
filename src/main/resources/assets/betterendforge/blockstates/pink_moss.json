@@ -2,18 +2,18 @@
   "variants": {
     "normal": [
       {
-        "model": "betterendforge:block/pink_moss"
+        "model": "betterendforge:pink_moss"
       },
       {
-        "model": "betterendforge:block/pink_moss",
+        "model": "betterendforge:pink_moss",
         "y": 90
       },
       {
-        "model": "betterendforge:block/pink_moss",
+        "model": "betterendforge:pink_moss",
         "y": 180
       },
       {
-        "model": "betterendforge:block/pink_moss",
+        "model": "betterendforge:pink_moss",
         "y": 270
       }
     ]

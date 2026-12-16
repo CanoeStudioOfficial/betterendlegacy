@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=north": {
-      "model": "betterendforge:block/dragon_tree_ladder"
+      "model": "betterendforge:dragon_tree_ladder"
     },
     "facing=south": {
-      "model": "betterendforge:block/dragon_tree_ladder",
+      "model": "betterendforge:dragon_tree_ladder",
       "y": 180
     },
     "facing=west": {
-      "model": "betterendforge:block/dragon_tree_ladder",
+      "model": "betterendforge:dragon_tree_ladder",
       "y": 270
     },
     "facing=east": {
-      "model": "betterendforge:block/dragon_tree_ladder",
+      "model": "betterendforge:dragon_tree_ladder",
       "y": 90
     }
   }

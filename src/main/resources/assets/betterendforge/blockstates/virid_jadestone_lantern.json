@@ -1,16 +1,16 @@
 {
   "variants": {
     "hanging=false": {
-      "model": "betterendforge:block/virid_jadestone_lantern_floor"
+      "model": "betterendforge:virid_jadestone_lantern_floor"
     },
     "hanging=true": {
-      "model": "betterendforge:block/virid_jadestone_lantern_ceil"
+      "model": "betterendforge:virid_jadestone_lantern_ceil"
     },
     "hanging=false,waterlogged=true": {
-      "model": "betterendforge:block/virid_jadestone_lantern_floor"
+      "model": "betterendforge:virid_jadestone_lantern_floor"
     },
     "hanging=true,waterlogged=true": {
-      "model": "betterendforge:block/virid_jadestone_lantern_ceil"
+      "model": "betterendforge:virid_jadestone_lantern_ceil"
     }
   }
 }

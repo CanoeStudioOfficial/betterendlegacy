@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/thallasium_ore"
+      "model": "betterendforge:thallasium_ore"
     }
   }
 }

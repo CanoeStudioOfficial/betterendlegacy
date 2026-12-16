@@ -1,10 +1,10 @@
 {
   "variants": {
     "powered=false": {
-      "model": "betterendforge:block/terminite_plate_up"
+      "model": "betterendforge:terminite_plate_up"
     },
     "powered=true": {
-      "model": "betterendforge:block/terminite_plate_down"
+      "model": "betterendforge:terminite_plate_down"
     }
   }
 }

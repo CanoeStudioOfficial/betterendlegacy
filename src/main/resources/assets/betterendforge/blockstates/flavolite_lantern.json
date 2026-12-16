@@ -1,16 +1,16 @@
 {
   "variants": {
     "hanging=false": {
-      "model": "betterendforge:block/flavolite_lantern_floor"
+      "model": "betterendforge:flavolite_lantern_floor"
     },
     "hanging=true": {
-      "model": "betterendforge:block/flavolite_lantern_ceil"
+      "model": "betterendforge:flavolite_lantern_ceil"
     },
     "hanging=false,waterlogged=true": {
-      "model": "betterendforge:block/flavolite_lantern_floor"
+      "model": "betterendforge:flavolite_lantern_floor"
     },
     "hanging=true,waterlogged=true": {
-      "model": "betterendforge:block/flavolite_lantern_ceil"
+      "model": "betterendforge:flavolite_lantern_ceil"
     }
   }
 }

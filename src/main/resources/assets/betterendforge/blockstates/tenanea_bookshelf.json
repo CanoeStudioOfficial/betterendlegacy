@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/tenanea_bookshelf"
+      "model": "betterendforge:tenanea_bookshelf"
     }
   }
 }

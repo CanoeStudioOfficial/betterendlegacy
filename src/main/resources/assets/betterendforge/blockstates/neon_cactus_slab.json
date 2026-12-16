@@ -1,10 +1,10 @@
 {
   "variants": {
     "half=bottom": {
-      "model": "betterendforge:block/neon_cactus_slab"
+      "model": "betterendforge:neon_cactus_slab"
     },
     "half=top": {
-      "model": "betterendforge:block/neon_cactus_slab",
+      "model": "betterendforge:neon_cactus_slab",
       "x": 180,
       "uvlock": true
     }

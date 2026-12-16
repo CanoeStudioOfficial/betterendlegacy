@@ -1,10 +1,10 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/ender_ore"
+      "model": "betterendforge:ender_ore"
     },
     "inventory": {
-      "model": "betterendforge:block/ender_ore"
+      "model": "betterendforge:ender_ore"
     }
   }
 }

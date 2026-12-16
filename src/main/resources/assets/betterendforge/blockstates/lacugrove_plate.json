@@ -1,10 +1,10 @@
 {
   "variants": {
     "powered=false": {
-      "model": "betterendforge:block/lacugrove_plate_up"
+      "model": "betterendforge:lacugrove_plate_up"
     },
     "powered=true": {
-      "model": "betterendforge:block/lacugrove_plate_down"
+      "model": "betterendforge:lacugrove_plate_down"
     }
   }
 }

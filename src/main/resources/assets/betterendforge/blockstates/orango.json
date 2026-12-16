@@ -2,16 +2,16 @@
   "variants": {
     "normal": [
       {
-        "model": "betterendforge:block/orango_01"
+        "model": "betterendforge:orango_01"
       },
       {
-        "model": "betterendforge:block/orango_02"
+        "model": "betterendforge:orango_02"
       },
       {
-        "model": "betterendforge:block/orango_03"
+        "model": "betterendforge:orango_03"
       },
       {
-        "model": "betterendforge:block/orango_04"
+        "model": "betterendforge:orango_04"
       }
     ]
   }

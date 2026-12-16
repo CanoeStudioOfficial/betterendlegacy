@@ -1,10 +1,10 @@
 {
   "variants": {
     "powered=false": {
-      "model": "betterendforge:block/sulphuric_rock_plate_up"
+      "model": "betterendforge:sulphuric_rock_plate_up"
     },
     "powered=true": {
-      "model": "betterendforge:block/sulphuric_rock_plate_down"
+      "model": "betterendforge:sulphuric_rock_plate_down"
     }
   }
 }

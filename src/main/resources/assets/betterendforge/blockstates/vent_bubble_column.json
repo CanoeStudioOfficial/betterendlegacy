@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/vent_bubble_column"
+      "model": "betterendforge:vent_bubble_column"
     }
   }
 }

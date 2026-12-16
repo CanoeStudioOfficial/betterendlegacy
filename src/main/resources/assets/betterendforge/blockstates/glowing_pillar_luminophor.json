@@ -1,10 +1,10 @@
 {
   "variants": {
     "natural=true": {
-      "model": "betterendforge:block/glowing_pillar_luminophor"
+      "model": "betterendforge:glowing_pillar_luminophor"
     },
     "natural=false": {
-      "model": "betterendforge:block/glowing_pillar_luminophor"
+      "model": "betterendforge:glowing_pillar_luminophor"
     }
   }
 }

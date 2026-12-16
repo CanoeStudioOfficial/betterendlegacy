@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/sandy_jadestone_tiles"
+      "model": "betterendforge:sandy_jadestone_tiles"
     }
   }
 }

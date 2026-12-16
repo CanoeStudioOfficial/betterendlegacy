@@ -15,7 +15,7 @@
                                     },
                     "frame":  "challenge",
                     "icon":  {
-                                 "item":  "minecraft:grass_block"
+                                 "item":  "minecraft:grass"
                              },
                     "title":  {
                                   "translate":  "advancements.betterend.portal_travel.title"

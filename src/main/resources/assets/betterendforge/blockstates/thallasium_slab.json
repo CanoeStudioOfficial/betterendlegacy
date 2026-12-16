@@ -1,10 +1,10 @@
 {
   "variants": {
     "half=top": {
-      "model": "betterendforge:block/thallasium_slab_top"
+      "model": "betterendforge:thallasium_slab_top"
     },
     "half=bottom": {
-      "model": "betterendforge:block/thallasium_slab"
+      "model": "betterendforge:thallasium_slab"
     }
   }
 }

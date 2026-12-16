@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/jellyshroom_sign"
+      "model": "betterendforge:jellyshroom_sign"
     }
   }
 }

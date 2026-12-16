@@ -1,10 +1,10 @@
 {
   "variants": {
     "powered=false": {
-      "model": "betterendforge:block/violecite_plate_up"
+      "model": "betterendforge:violecite_plate_up"
     },
     "powered=true": {
-      "model": "betterendforge:block/violecite_plate_down"
+      "model": "betterendforge:violecite_plate_down"
     }
   }
 }

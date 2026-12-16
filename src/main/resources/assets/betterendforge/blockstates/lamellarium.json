@@ -2,16 +2,16 @@
   "variants": {
     "normal": [
       {
-        "model": "betterendforge:block/lamellarium_01"
+        "model": "betterendforge:lamellarium_01"
       },
       {
-        "model": "betterendforge:block/lamellarium_02"
+        "model": "betterendforge:lamellarium_02"
       },
       {
-        "model": "betterendforge:block/lamellarium_03"
+        "model": "betterendforge:lamellarium_03"
       },
       {
-        "model": "betterendforge:block/lamellarium_04"
+        "model": "betterendforge:lamellarium_04"
       }
     ]
   }

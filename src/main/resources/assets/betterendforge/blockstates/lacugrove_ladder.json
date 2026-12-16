@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=north": {
-      "model": "betterendforge:block/lacugrove_ladder"
+      "model": "betterendforge:lacugrove_ladder"
     },
     "facing=south": {
-      "model": "betterendforge:block/lacugrove_ladder",
+      "model": "betterendforge:lacugrove_ladder",
       "y": 180
     },
     "facing=west": {
-      "model": "betterendforge:block/lacugrove_ladder",
+      "model": "betterendforge:lacugrove_ladder",
       "y": 270
     },
     "facing=east": {
-      "model": "betterendforge:block/lacugrove_ladder",
+      "model": "betterendforge:lacugrove_ladder",
       "y": 90
     }
   }

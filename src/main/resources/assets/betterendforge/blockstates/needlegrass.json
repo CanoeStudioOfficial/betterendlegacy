@@ -2,28 +2,28 @@
   "variants": {
     "normal": [
       {
-        "model": "betterendforge:block/needlegrass_01"
+        "model": "betterendforge:needlegrass_01"
       },
       {
-        "model": "betterendforge:block/needlegrass_02"
+        "model": "betterendforge:needlegrass_02"
       },
       {
-        "model": "betterendforge:block/needlegrass_03"
+        "model": "betterendforge:needlegrass_03"
       },
       {
-        "model": "betterendforge:block/needlegrass_04"
+        "model": "betterendforge:needlegrass_04"
       },
       {
-        "model": "betterendforge:block/needlegrass_05"
+        "model": "betterendforge:needlegrass_05"
       },
       {
-        "model": "betterendforge:block/needlegrass_06"
+        "model": "betterendforge:needlegrass_06"
       },
       {
-        "model": "betterendforge:block/needlegrass_07"
+        "model": "betterendforge:needlegrass_07"
       },
       {
-        "model": "betterendforge:block/needlegrass_08"
+        "model": "betterendforge:needlegrass_08"
       }
     ]
   }

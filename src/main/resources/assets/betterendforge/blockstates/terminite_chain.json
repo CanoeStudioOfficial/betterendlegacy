@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "betterendforge:block/terminite_chain",
+      "model": "betterendforge:terminite_chain",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "betterendforge:block/terminite_chain"
+      "model": "betterendforge:terminite_chain"
     },
     "axis=z": {
-      "model": "betterendforge:block/terminite_chain",
+      "model": "betterendforge:terminite_chain",
       "x": 90
     }
   }

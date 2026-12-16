@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/missing_tile"
+      "model": "betterendforge:missing_tile"
     }
   }
 }

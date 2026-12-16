@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/thallasium_tile"
+      "model": "betterendforge:thallasium_tile"
     }
   }
 }

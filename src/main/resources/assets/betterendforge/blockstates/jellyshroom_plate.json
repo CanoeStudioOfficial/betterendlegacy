@@ -1,10 +1,10 @@
 {
   "variants": {
     "powered=false": {
-      "model": "betterendforge:block/jellyshroom_plate_up"
+      "model": "betterendforge:jellyshroom_plate_up"
     },
     "powered=true": {
-      "model": "betterendforge:block/jellyshroom_plate_down"
+      "model": "betterendforge:jellyshroom_plate_down"
     }
   }
 }

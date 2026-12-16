@@ -1,8 +1,8 @@
 {
     "variants": {
-        "pot_light=0": { "model": "betterendforge:block/umbralith_flower_pot" },
-        "pot_light=1": { "model": "betterendforge:block/umbralith_flower_pot" },
-        "pot_light=2": { "model": "betterendforge:block/umbralith_flower_pot" },
-        "pot_light=3": { "model": "betterendforge:block/umbralith_flower_pot" }
+        "pot_light=0": { "model": "betterendforge:umbralith_flower_pot" },
+        "pot_light=1": { "model": "betterendforge:umbralith_flower_pot" },
+        "pot_light=2": { "model": "betterendforge:umbralith_flower_pot" },
+        "pot_light=3": { "model": "betterendforge:umbralith_flower_pot" }
     }
 }

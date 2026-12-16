@@ -2,18 +2,18 @@
   "variants": {
     "normal": [
       {
-        "model": "betterendforge:block/sangnum"
+        "model": "betterendforge:sangnum"
       },
       {
-        "model": "betterendforge:block/sangnum",
+        "model": "betterendforge:sangnum",
         "y": 90
       },
       {
-        "model": "betterendforge:block/sangnum",
+        "model": "betterendforge:sangnum",
         "y": 180
       },
       {
-        "model": "betterendforge:block/sangnum",
+        "model": "betterendforge:sangnum",
         "y": 270
       }
     ]

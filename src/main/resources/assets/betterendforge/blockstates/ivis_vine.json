@@ -1,22 +1,22 @@
 {
   "variants": {
     "shape=top": {
-      "model": "betterendforge:block/ivis_vine_top"
+      "model": "betterendforge:ivis_vine_top"
     },
     "shape=middle": [
       {
-        "model": "betterendforge:block/ivis_vine_middle_1"
+        "model": "betterendforge:ivis_vine_middle_1"
       },
       {
-        "model": "betterendforge:block/ivis_vine_middle_2"
+        "model": "betterendforge:ivis_vine_middle_2"
       }
     ],
     "shape=bottom": [
       {
-        "model": "betterendforge:block/ivis_vine_bottom_1"
+        "model": "betterendforge:ivis_vine_bottom_1"
       },
       {
-        "model": "betterendforge:block/ivis_vine_bottom_2"
+        "model": "betterendforge:ivis_vine_bottom_2"
       }
     ]
   }

@@ -5,7 +5,7 @@
         "up": "true"
       },
       "apply": {
-        "model": "betterendforge:block/sulphuric_rock_wall_post"
+        "model": "betterendforge:sulphuric_rock_wall_post"
       }
     },
     {
@@ -13,7 +13,7 @@
         "east": "true"
       },
       "apply": {
-        "model": "betterendforge:block/sulphuric_rock_wall_side",
+        "model": "betterendforge:sulphuric_rock_wall_side",
         "y": 90,
         "uvlock": true
       }
@@ -23,7 +23,7 @@
         "north": "true"
       },
       "apply": {
-        "model": "betterendforge:block/sulphuric_rock_wall_side",
+        "model": "betterendforge:sulphuric_rock_wall_side",
         "uvlock": true
       }
     },
@@ -32,7 +32,7 @@
         "south": "true"
       },
       "apply": {
-        "model": "betterendforge:block/sulphuric_rock_wall_side",
+        "model": "betterendforge:sulphuric_rock_wall_side",
         "y": 180,
         "uvlock": true
       }
@@ -42,7 +42,7 @@
         "west": "true"
       },
       "apply": {
-        "model": "betterendforge:block/sulphuric_rock_wall_side",
+        "model": "betterendforge:sulphuric_rock_wall_side",
         "y": 270,
         "uvlock": true
       }

@@ -2,18 +2,18 @@
   "variants": {
     "normal": [
       {
-        "model": "betterendforge:block/pond_anemone"
+        "model": "betterendforge:pond_anemone"
       },
       {
-        "model": "betterendforge:block/pond_anemone",
+        "model": "betterendforge:pond_anemone",
         "y": 90
       },
       {
-        "model": "betterendforge:block/pond_anemone",
+        "model": "betterendforge:pond_anemone",
         "y": 180
       },
       {
-        "model": "betterendforge:block/pond_anemone",
+        "model": "betterendforge:pond_anemone",
         "y": 270
       }
     ]

@@ -1,10 +1,10 @@
 {
   "variants": {
     "activated=true": {
-      "model": "betterendforge:block/brimstone_active"
+      "model": "betterendforge:brimstone_active"
     },
     "activated=false": {
-      "model": "betterendforge:block/brimstone_normal"
+      "model": "betterendforge:brimstone_normal"
     }
   }
 }

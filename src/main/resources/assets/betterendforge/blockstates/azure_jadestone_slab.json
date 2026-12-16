@@ -1,10 +1,10 @@
 {
   "variants": {
     "half=top": {
-      "model": "betterendforge:block/azure_jadestone_slab_top"
+      "model": "betterendforge:azure_jadestone_slab_top"
     },
     "half=bottom": {
-      "model": "betterendforge:block/azure_jadestone_slab"
+      "model": "betterendforge:azure_jadestone_slab"
     }
   }
 }

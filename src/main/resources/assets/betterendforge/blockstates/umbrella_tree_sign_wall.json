@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "betterendforge:umbrella_tree_sign",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "betterendforge:umbrella_tree_sign",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "betterendforge:umbrella_tree_sign",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "betterendforge:umbrella_tree_sign",
+      "y": 270
+    }
+  }
+}

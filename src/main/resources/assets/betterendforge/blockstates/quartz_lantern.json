@@ -1,16 +1,16 @@
 {
   "variants": {
     "hanging=false": {
-      "model": "betterendforge:block/quartz_lantern_floor"
+      "model": "betterendforge:quartz_lantern_floor"
     },
     "hanging=true": {
-      "model": "betterendforge:block/quartz_lantern_ceil"
+      "model": "betterendforge:quartz_lantern_ceil"
     },
     "hanging=false,waterlogged=true": {
-      "model": "betterendforge:block/quartz_lantern_floor"
+      "model": "betterendforge:quartz_lantern_floor"
     },
     "hanging=true,waterlogged=true": {
-      "model": "betterendforge:block/quartz_lantern_ceil"
+      "model": "betterendforge:quartz_lantern_ceil"
     }
   }
 }

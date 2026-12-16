@@ -2,16 +2,16 @@
   "variants": {
     "normal": [
       {
-        "model": "betterendforge:block/fracturn_01"
+        "model": "betterendforge:fracturn_01"
       },
       {
-        "model": "betterendforge:block/fracturn_02"
+        "model": "betterendforge:fracturn_02"
       },
       {
-        "model": "betterendforge:block/fracturn_03"
+        "model": "betterendforge:fracturn_03"
       },
       {
-        "model": "betterendforge:block/fracturn_04"
+        "model": "betterendforge:fracturn_04"
       }
     ]
   }

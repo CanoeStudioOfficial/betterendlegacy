@@ -1,26 +1,26 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/pythadendron_leaves"
+      "model": "betterendforge:pythadendron_leaves"
     },
     "check_decay=true,decayable=true": [
       {
-        "model": "betterendforge:block/pythadendron_leaves"
+        "model": "betterendforge:pythadendron_leaves"
       }
     ],
     "check_decay=true,decayable=false": [
       {
-        "model": "betterendforge:block/pythadendron_leaves"
+        "model": "betterendforge:pythadendron_leaves"
       }
     ],
     "check_decay=false,decayable=true": [
       {
-        "model": "betterendforge:block/pythadendron_leaves"
+        "model": "betterendforge:pythadendron_leaves"
       }
     ],
-    "check_decay=false,decayable=true": [
+    "check_decay=false,decayable=false": [
       {
-        "model": "betterendforge:block/pythadendron_leaves"
+        "model": "betterendforge:pythadendron_leaves"
       }
     ]
   }

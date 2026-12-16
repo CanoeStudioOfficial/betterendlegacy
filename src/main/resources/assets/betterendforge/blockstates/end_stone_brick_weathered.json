@@ -1,5 +1,5 @@
 {
   "variants": {
-    "normal": { "model": "betterendforge:block/end_stone_brick_weathered" }
+    "normal": { "model": "betterendforge:end_stone_brick_weathered" }
   }
 }

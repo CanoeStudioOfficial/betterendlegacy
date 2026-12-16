@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/smaragdant_crystal_bricks"
+      "model": "betterendforge:smaragdant_crystal_bricks"
     }
   }
 }

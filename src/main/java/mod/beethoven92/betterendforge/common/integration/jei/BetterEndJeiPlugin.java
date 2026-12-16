@@ -46,6 +46,9 @@ public class BetterEndJeiPlugin implements IModPlugin {
         registry.addRecipeCatalyst(new ItemStack(ModBlocks.END_STONE_FURNACE), VanillaRecipeCategoryUid.FUEL);
 
         for (StoneMaterial material : ModBlocks.getStoneMaterials()) {
+            if (material.furnace == null) {
+                continue;
+            }
             registry.addRecipeCatalyst(new ItemStack(material.furnace), VanillaRecipeCategoryUid.FUEL);
             registry.addRecipeCatalyst(new ItemStack(material.furnace), VanillaRecipeCategoryUid.SMELTING);
         }

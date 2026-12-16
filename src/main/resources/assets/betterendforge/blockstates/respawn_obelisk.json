@@ -1,13 +1,13 @@
 {
   "variants": {
     "shape=top": {
-      "model": "betterendforge:block/respawn_obelisk_top"
+      "model": "betterendforge:respawn_obelisk_top"
     },
     "shape=middle": {
-      "model": "betterendforge:block/respawn_obelisk_middle"
+      "model": "betterendforge:respawn_obelisk_middle"
     },
     "shape=bottom": {
-      "model": "betterendforge:block/respawn_obelisk_bottom"
+      "model": "betterendforge:respawn_obelisk_bottom"
     }
   }
 }

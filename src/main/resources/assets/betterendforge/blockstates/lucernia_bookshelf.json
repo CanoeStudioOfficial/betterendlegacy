@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/lucernia_bookshelf"
+      "model": "betterendforge:lucernia_bookshelf"
     }
   }
 }

@@ -3,6 +3,7 @@ package mod.beethoven92.betterendforge.data;
 import mod.beethoven92.betterendforge.BetterEnd;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.init.ModItems;
+import mod.beethoven92.betterendforge.common.integration.BackportCompat;
 import mod.beethoven92.betterendforge.common.recipes.AlloyingRecipe;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -52,8 +53,8 @@ public class AlloyingRecipes {
     public static void registerRecipes(Consumer<AlloyingRecipe> consumer) {
         java.util.List<ItemStack> goldInputs = new ArrayList<>();
         goldInputs.add(new ItemStack(Blocks.GOLD_ORE));
-        addRetroStack(goldInputs, "retrofuturelushcave", "deepslate_gold_ore", true);
-        addRetroStack(goldInputs, "retrofuturelushcave", "raw_gold", false);
+        addCompatStack(goldInputs, BackportCompat.item("deepslate_gold_ore"));
+        addCompatStack(goldInputs, BackportCompat.item("raw_gold"));
         Ingredient goldIngredient = Ingredient.fromStacks(goldInputs.toArray(new ItemStack[0]));
         consumer.accept(
                 new AlloyingRecipe(
@@ -67,8 +68,8 @@ public class AlloyingRecipes {
 
         java.util.List<ItemStack> ironInputs = new ArrayList<>();
         ironInputs.add(new ItemStack(Blocks.IRON_ORE));
-        addRetroStack(ironInputs, "retrofuturelushcave", "deepslate_iron_ore", true);
-        addRetroStack(ironInputs, "retrofuturelushcave", "raw_iron", false);
+        addCompatStack(ironInputs, BackportCompat.item("deepslate_iron_ore"));
+        addCompatStack(ironInputs, BackportCompat.item("raw_iron"));
         Ingredient ironIngredient = Ingredient.fromStacks(ironInputs.toArray(new ItemStack[0]));
         consumer.accept(
                 new AlloyingRecipe(
@@ -106,10 +107,10 @@ public class AlloyingRecipes {
                         4.5f, 600
                 )
         );
-        Item copperIngot = retroItem("retrofuturelushcave", "copper_ingot");
-        Item rawCopper = retroItem("retrofuturelushcave", "raw_copper");
-        Item copperOre = retroItem("retrofuturelushcave", "copper_ore");
-        Item deepslateCopperOre = retroItem("retrofuturelushcave", "deepslate_copper_ore");
+        Item copperIngot = BackportCompat.item("copper_ingot");
+        Item rawCopper = BackportCompat.item("raw_copper");
+        Item copperOre = BackportCompat.item("copper_ore");
+        Item deepslateCopperOre = BackportCompat.item("deepslate_copper_ore");
         if (copperIngot != null)
         {
             java.util.List<ItemStack> copperInputs = new ArrayList<>();
@@ -131,8 +132,8 @@ public class AlloyingRecipes {
             }
         }
 
-        Item netheriteScrap = retroItem("retrofuturenetherupdate", "netherite_scrap");
-        Item ancientDebris = retroItem("retrofuturenetherupdate", "ancient_debris");
+        Item netheriteScrap = BackportCompat.item("netherite_scrap");
+        Item ancientDebris = BackportCompat.item("ancient_debris");
         if (netheriteScrap != null && ancientDebris != null)
         {
             Ingredient debrisIngredient = Ingredient.fromItem(ancientDebris);
@@ -147,7 +148,7 @@ public class AlloyingRecipes {
             );
         }
 
-        Item netheriteIngot = retroItem("retrofuturenetherupdate", "netherite_ingot");
+        Item netheriteIngot = BackportCompat.item("netherite_ingot");
         Item aeterniumSecond = netheriteIngot != null ? netheriteIngot : Items.DIAMOND;
         consumer.accept(
                 new AlloyingRecipe(
@@ -175,19 +176,7 @@ public class AlloyingRecipes {
         return recipes;
     }
 
-    private static Item retroItem(String namespace, String path) {
-        Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(namespace, path));
-        return item == null ? null : item;
-    }
-
-    private static void addRetroStack(java.util.List<ItemStack> list, String namespace, String path, boolean block) {
-        Item item;
-        if (block) {
-            net.minecraft.block.Block b = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(namespace, path));
-            item = b == null ? null : Item.getItemFromBlock(b);
-        } else {
-            item = retroItem(namespace, path);
-        }
+    private static void addCompatStack(java.util.List<ItemStack> list, Item item) {
         if (item != null && item != Items.AIR) {
             list.add(new ItemStack(item));
         }

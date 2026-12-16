@@ -2,69 +2,69 @@
   "variants": {
     "activated=false,waterlogged=false": [
       {
-        "model": "betterendforge:block/hydrothermal_vent"
+        "model": "betterendforge:hydrothermal_vent"
       },
       {
-        "model": "betterendforge:block/hydrothermal_vent",
+        "model": "betterendforge:hydrothermal_vent",
         "y": 90
       },
       {
-        "model": "betterendforge:block/hydrothermal_vent",
+        "model": "betterendforge:hydrothermal_vent",
         "y": 180
       },
       {
-        "model": "betterendforge:block/hydrothermal_vent",
+        "model": "betterendforge:hydrothermal_vent",
         "y": 270
       }
     ],
     "activated=false,waterlogged=true": [
       {
-        "model": "betterendforge:block/hydrothermal_vent"
+        "model": "betterendforge:hydrothermal_vent"
       },
       {
-        "model": "betterendforge:block/hydrothermal_vent",
+        "model": "betterendforge:hydrothermal_vent",
         "y": 90
       },
       {
-        "model": "betterendforge:block/hydrothermal_vent",
+        "model": "betterendforge:hydrothermal_vent",
         "y": 180
       },
       {
-        "model": "betterendforge:block/hydrothermal_vent",
+        "model": "betterendforge:hydrothermal_vent",
         "y": 270
       }
     ],
     "activated=true,waterlogged=false": [
       {
-        "model": "betterendforge:block/hydrothermal_vent"
+        "model": "betterendforge:hydrothermal_vent"
       },
       {
-        "model": "betterendforge:block/hydrothermal_vent",
+        "model": "betterendforge:hydrothermal_vent",
         "y": 90
       },
       {
-        "model": "betterendforge:block/hydrothermal_vent",
+        "model": "betterendforge:hydrothermal_vent",
         "y": 180
       },
       {
-        "model": "betterendforge:block/hydrothermal_vent",
+        "model": "betterendforge:hydrothermal_vent",
         "y": 270
       }
     ],
     "activated=true,waterlogged=true": [
       {
-        "model": "betterendforge:block/hydrothermal_vent"
+        "model": "betterendforge:hydrothermal_vent"
       },
       {
-        "model": "betterendforge:block/hydrothermal_vent",
+        "model": "betterendforge:hydrothermal_vent",
         "y": 90
       },
       {
-        "model": "betterendforge:block/hydrothermal_vent",
+        "model": "betterendforge:hydrothermal_vent",
         "y": 180
       },
       {
-        "model": "betterendforge:block/hydrothermal_vent",
+        "model": "betterendforge:hydrothermal_vent",
         "y": 270
       }
     ]

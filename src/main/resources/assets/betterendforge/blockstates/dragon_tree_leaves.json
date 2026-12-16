@@ -1,26 +1,26 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/dragon_tree_leaves"
+      "model": "betterendforge:dragon_tree_leaves"
     },
     "check_decay=true,decayable=true": [
       {
-        "model": "betterendforge:block/dragon_tree_leaves"
+        "model": "betterendforge:dragon_tree_leaves"
       }
     ],
     "check_decay=true,decayable=false": [
       {
-        "model": "betterendforge:block/dragon_tree_leaves"
+        "model": "betterendforge:dragon_tree_leaves"
       }
     ],
     "check_decay=false,decayable=true": [
       {
-        "model": "betterendforge:block/dragon_tree_leaves"
+        "model": "betterendforge:dragon_tree_leaves"
       }
     ],
     "check_decay=false,decayable=false": [
       {
-        "model": "betterendforge:block/dragon_tree_leaves"
+        "model": "betterendforge:dragon_tree_leaves"
       }
     ]
   }

@@ -11,6 +11,7 @@ import mod.beethoven92.betterendforge.BetterEnd;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.init.ModEnchantments;
 import mod.beethoven92.betterendforge.common.init.ModItems;
+import mod.beethoven92.betterendforge.common.integration.BackportCompat;
 import mod.beethoven92.betterendforge.common.recipes.InfusionRecipe;
 import mod.beethoven92.betterendforge.common.rituals.InfusionRitual;
 import net.minecraft.enchantment.Enchantment;
@@ -78,7 +79,7 @@ public class InfusionRecipes {
 		Item phantomMembrane = PhantomContent.membrane();
 		if (phantomMembrane == null || phantomMembrane == Items.AIR)
 		{
-			phantomMembrane = ForgeRegistries.ITEMS.getValue(new ResourceLocation("retrofutureupdateaquatic", "phantom_membrane"));
+			phantomMembrane = BackportCompat.item("phantom_membrane");
 		}
 		if (phantomMembrane != null && phantomMembrane != Items.AIR)
 		{
@@ -93,36 +94,26 @@ public class InfusionRecipes {
 					build(consumer, rl("enchanted_membrane"));
 		}
 
-		Item heartOfTheSea = retroItem("retrofutureupdateaquatic", "heart_of_the_sea");
-		Item nautilusShell = retroItem("retrofutureupdateaquatic", "nautilus_shell");
-		Item turtleScute = retroItem("retrofutureupdateaquatic", "scute");
-		if (turtleScute == null)
-		{
-			turtleScute = retroItem("retrofutureupdateaquatic", "turtle_scute");
-		}
-		Item ironChain = retroItem("retrofuturecore", "iron_chain");
-		if (ironChain == null)
-		{
-			ironChain = retroItem("retrofuturenetherupdate", "chain");
-		}
-		Item echoShard = retroItem("retrofuturethewildupdate", "echo_shard");
-		Item sculkSensor = retroBlockItem("retrofuturethewildupdate", "sculk_sensor");
-		Item sculkVein = retroBlockItem("retrofuturethewildupdate", "sculk_vein");
-		Item sculkCatalyst = retroBlockItem("retrofuturethewildupdate", "sculk_catalyst");
-		Item soulSoil = retroBlockItem("retrofuturenetherupdate", "soul_soil");
-		if (soulSoil == null)
-		{
-			soulSoil = retroBlockItem("retrofuturecore", "soul_soil");
-		}
-		Enchantment loyalty = retroEnchantment("loyalty");
-		Enchantment impaling = retroEnchantment("impaling");
-		Enchantment riptide = retroEnchantment("riptide");
-		Enchantment channeling = retroEnchantment("channeling");
-		Enchantment multishot = retroEnchantment("multishot");
-		Enchantment quickCharge = retroEnchantment("quick_charge");
-		Enchantment piercing = retroEnchantment("piercing");
-		Enchantment soulSpeed = retroEnchantment("soul_speed");
-		Enchantment swiftSneak = retroEnchantment("swift_sneak");
+		Item heartOfTheSea = BackportCompat.item("heart_of_the_sea");
+		Item nautilusShell = BackportCompat.item("nautilus_shell");
+		Item turtleScute = BackportCompat.item("turtle_scute", "scute");
+		Item ironChain = BackportCompat.item("iron_chain", "chain");
+		Item echoShard = BackportCompat.item("echo_shard");
+		Item sculkSensor = BackportCompat.blockItem("sculk_sensor");
+		Item sculkVein = BackportCompat.blockItem("sculk_vein");
+		Item sculkCatalyst = BackportCompat.blockItem("sculk_catalyst");
+		Item turtleHelmet = BackportCompat.item("turtle_helmet");
+		Item soulSoil = BackportCompat.blockItem("soul_soil");
+		Enchantment loyalty = BackportCompat.enchantment("loyalty");
+		Enchantment impaling = BackportCompat.enchantment("impaling");
+		Enchantment riptide = BackportCompat.enchantment("riptide");
+		Enchantment channeling = BackportCompat.enchantment("channeling");
+		Enchantment multishot = BackportCompat.enchantment("multishot");
+		Enchantment quickCharge = BackportCompat.enchantment("quick_charge");
+		Enchantment piercing = BackportCompat.enchantment("piercing");
+		Enchantment soulSpeed = BackportCompat.enchantment("soul_speed");
+		Enchantment swiftSneak = BackportCompat.enchantment("swift_sneak");
+		Enchantment lunge = BackportCompat.enchantment("lunge");
 
 		InfusionRecipe.Builder.create().
 				setInput(Item.getItemFromBlock(ModBlocks.FLAVOLITE.polished)).
@@ -192,7 +183,7 @@ public class InfusionRecipes {
         setOutput(enchBook(Enchantments.PROTECTION, 1)).
         setTime(300).
         addCatalyst(0, ModItems.ENCHANTED_PETAL).
-        addCatalyst(4, Items.IRON_CHESTPLATE).
+        addCatalyst(4, turtleHelmet != null ? turtleHelmet : Items.IRON_CHESTPLATE).
         addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage()).
         addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage()).
         addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage()).
@@ -373,8 +364,7 @@ public class InfusionRecipes {
 			}
 		}
 	    
-		net.minecraft.item.Item sharpnessCatalyst = net.minecraftforge.fml.common.registry.ForgeRegistries.ITEMS.getValue(
-				new net.minecraft.util.ResourceLocation("retrofuturenetherupdate", "netherite_scrap"));
+		Item sharpnessCatalyst = BackportCompat.item("netherite_scrap");
 		if (sharpnessCatalyst == null)
 		{
 			sharpnessCatalyst = Items.IRON_SWORD;
@@ -809,33 +799,26 @@ public class InfusionRecipes {
 			.setTime(300)
 			.build(consumer, rl("resonance_1_book"));
 		}
+
+		if (lunge != null)
+		{
+			InfusionRecipe.Builder.create()
+			.setInput(Items.BOOK)
+			.setOutput(enchBook(lunge, 1))
+			.addCatalyst(0, ModItems.ENCHANTED_PETAL)
+			.addCatalyst(2, Items.RABBIT_FOOT)
+			.addCatalyst(4, Items.RABBIT_FOOT)
+			.addCatalyst(6, Items.RABBIT_FOOT)
+			.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(7, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.setGroup("enchantment")
+			.setTime(300)
+			.build(consumer, rl("lunge_book"));
+		}
 	}
 	
-	private static Item retroItem(String namespace, String path) {
-		Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(namespace, path));
-		return item == null || item == Items.AIR ? null : item;
-	}
-
-	private static Item retroBlockItem(String namespace, String path) {
-		net.minecraft.block.Block block = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(namespace, path));
-		if (block == null || block == Blocks.AIR) {
-			return null;
-		}
-		Item item = Item.getItemFromBlock(block);
-		return item == null || item == Items.AIR ? null : item;
-	}
-
-	private static Enchantment retroEnchantment(String path) {
-		Enchantment enchantment = ForgeRegistries.ENCHANTMENTS.getValue(new ResourceLocation("minecraft", path));
-		if (enchantment == null) {
-			enchantment = ForgeRegistries.ENCHANTMENTS.getValue(new ResourceLocation("retrofuturenetherupdate", path));
-		}
-		if (enchantment == null) {
-			enchantment = ForgeRegistries.ENCHANTMENTS.getValue(new ResourceLocation("retrofuturevillageandpillage", path));
-		}
-		return enchantment;
-	}
-
 	private static ItemStack enchBook(Enchantment enchantment, int level) {
 		ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
 		EnchantmentHelper.setEnchantments(ImmutableMap.of(enchantment, level), book);

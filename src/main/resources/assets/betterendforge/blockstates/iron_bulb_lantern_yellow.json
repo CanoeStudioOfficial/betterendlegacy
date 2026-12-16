@@ -1,16 +1,16 @@
 {
   "variants": {
     "hanging=false": {
-      "model": "betterendforge:block/iron_bulb_lantern_colored_floor"
+      "model": "betterendforge:iron_bulb_lantern_colored_floor"
     },
     "hanging=true": {
-      "model": "betterendforge:block/iron_bulb_lantern_colored_ceil"
+      "model": "betterendforge:iron_bulb_lantern_colored_ceil"
     },
     "hanging=false,waterlogged=true": {
-      "model": "betterendforge:block/iron_bulb_lantern_colored_floor"
+      "model": "betterendforge:iron_bulb_lantern_colored_floor"
     },
     "hanging=true,waterlogged=true": {
-      "model": "betterendforge:block/iron_bulb_lantern_colored_ceil"
+      "model": "betterendforge:iron_bulb_lantern_colored_ceil"
     }
   }
 }

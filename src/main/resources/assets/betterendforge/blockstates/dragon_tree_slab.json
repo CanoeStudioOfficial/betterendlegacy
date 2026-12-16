@@ -1,10 +1,10 @@
 {
   "variants": {
     "half=top": {
-      "model": "betterendforge:block/dragon_tree_slab_top"
+      "model": "betterendforge:dragon_tree_slab_top"
     },
     "half=bottom": {
-      "model": "betterendforge:block/dragon_tree_slab"
+      "model": "betterendforge:dragon_tree_slab"
     }
   }
 }

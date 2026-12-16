@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=east": {
-      "model": "betterendforge:block/jellyshroom_taburet"
+      "model": "betterendforge:jellyshroom_taburet"
     },
     "facing=north": {
-      "model": "betterendforge:block/jellyshroom_taburet",
+      "model": "betterendforge:jellyshroom_taburet",
       "y": 270
     },
     "facing=south": {
-      "model": "betterendforge:block/jellyshroom_taburet",
+      "model": "betterendforge:jellyshroom_taburet",
       "y": 90
     },
     "facing=west": {
-      "model": "betterendforge:block/jellyshroom_taburet",
+      "model": "betterendforge:jellyshroom_taburet",
       "y": 180
     }
   }

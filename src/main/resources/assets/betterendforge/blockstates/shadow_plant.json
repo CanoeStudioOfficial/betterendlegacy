@@ -2,16 +2,16 @@
   "variants": {
     "normal": [
       {
-        "model": "betterendforge:block/shadow_plant_01"
+        "model": "betterendforge:shadow_plant_01"
       },
       {
-        "model": "betterendforge:block/shadow_plant_02"
+        "model": "betterendforge:shadow_plant_02"
       },
       {
-        "model": "betterendforge:block/shadow_plant_03"
+        "model": "betterendforge:shadow_plant_03"
       },
       {
-        "model": "betterendforge:block/shadow_plant_04"
+        "model": "betterendforge:shadow_plant_04"
       }
     ]
   }

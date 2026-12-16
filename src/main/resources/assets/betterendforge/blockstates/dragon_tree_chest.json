@@ -1,7 +1,19 @@
 {
   "variants": {
-    "normal": {
-      "model": "betterendforge:block/dragon_tree_chest"
+    "facing=north": {
+      "model": "betterendforge:dragon_tree_chest"
+    },
+    "facing=east": {
+      "model": "betterendforge:dragon_tree_chest",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "betterendforge:dragon_tree_chest",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "betterendforge:dragon_tree_chest",
+      "y": 270
     }
   }
 }

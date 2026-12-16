@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/umbrella_tree_sign"
+      "model": "betterendforge:umbrella_tree_sign"
     }
   }
 }

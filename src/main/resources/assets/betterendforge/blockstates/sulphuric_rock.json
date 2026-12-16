@@ -2,18 +2,18 @@
   "variants": {
     "normal": [
       {
-        "model": "betterendforge:block/sulphuric_rock"
+        "model": "betterendforge:sulphuric_rock"
       },
       {
-        "model": "betterendforge:block/sulphuric_rock",
+        "model": "betterendforge:sulphuric_rock",
         "y": 90
       },
       {
-        "model": "betterendforge:block/sulphuric_rock",
+        "model": "betterendforge:sulphuric_rock",
         "y": 180
       },
       {
-        "model": "betterendforge:block/sulphuric_rock",
+        "model": "betterendforge:sulphuric_rock",
         "y": 270
       }
     ]

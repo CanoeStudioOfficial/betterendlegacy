@@ -2,16 +2,16 @@
   "variants": {
     "normal": [
       {
-        "model": "betterendforge:block/salteago_01"
+        "model": "betterendforge:salteago_01"
       },
       {
-        "model": "betterendforge:block/salteago_02"
+        "model": "betterendforge:salteago_02"
       },
       {
-        "model": "betterendforge:block/salteago_03"
+        "model": "betterendforge:salteago_03"
       },
       {
-        "model": "betterendforge:block/salteago_04"
+        "model": "betterendforge:salteago_04"
       }
     ]
   }

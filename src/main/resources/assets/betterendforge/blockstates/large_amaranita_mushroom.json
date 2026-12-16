@@ -1,13 +1,13 @@
 {
   "variants": {
     "shape=top": {
-      "model": "betterendforge:block/large_amaranita_cap"
+      "model": "betterendforge:large_amaranita_cap"
     },
     "shape=middle": {
-      "model": "betterendforge:block/large_amaranita_stem"
+      "model": "betterendforge:large_amaranita_stem"
     },
     "shape=bottom": {
-      "model": "betterendforge:block/large_amaranita_roots"
+      "model": "betterendforge:large_amaranita_roots"
     }
   }
 }

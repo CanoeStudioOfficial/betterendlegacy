@@ -1,10 +1,10 @@
 {
   "variants": {
     "powered=false": {
-      "model": "betterendforge:block/virid_jadestone_plate_up"
+      "model": "betterendforge:virid_jadestone_plate_up"
     },
     "powered=true": {
-      "model": "betterendforge:block/virid_jadestone_plate_down"
+      "model": "betterendforge:virid_jadestone_plate_down"
     }
   }
 }

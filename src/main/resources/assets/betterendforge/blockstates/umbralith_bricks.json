@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/umbralith_bricks"
+      "model": "betterendforge:umbralith_bricks"
     }
   }
 }

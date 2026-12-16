@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/aeternium_block"
+      "model": "betterendforge:aeternium_block"
     }
   }
 }

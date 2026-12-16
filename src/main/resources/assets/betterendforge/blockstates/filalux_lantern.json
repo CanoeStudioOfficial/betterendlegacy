@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/filalux_lantern"
+      "model": "betterendforge:filalux_lantern"
     }
   }
 }

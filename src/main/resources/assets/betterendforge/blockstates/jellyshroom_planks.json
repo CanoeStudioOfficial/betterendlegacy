@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/jellyshroom_planks"
+      "model": "betterendforge:jellyshroom_planks"
     }
   }
 }

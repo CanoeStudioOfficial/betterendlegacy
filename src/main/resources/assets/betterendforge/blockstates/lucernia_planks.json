@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/lucernia_planks"
+      "model": "betterendforge:lucernia_planks"
     }
   }
 }

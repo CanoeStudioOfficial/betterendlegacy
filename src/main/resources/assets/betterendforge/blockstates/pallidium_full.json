@@ -2,7 +2,7 @@
   "variants": {
     "normal": [
       {
-        "model": "betterendforge:block/pallidium_full"
+        "model": "betterendforge:pallidium_full"
       }
     ]
   }

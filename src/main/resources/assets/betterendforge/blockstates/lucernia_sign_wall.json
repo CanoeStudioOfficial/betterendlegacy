@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "betterendforge:lucernia_sign",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "betterendforge:lucernia_sign",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "betterendforge:lucernia_sign",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "betterendforge:lucernia_sign",
+      "y": 270
+    }
+  }
+}

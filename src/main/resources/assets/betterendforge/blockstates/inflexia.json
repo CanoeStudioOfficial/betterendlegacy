@@ -2,7 +2,7 @@
   "variants": {
     "normal": [
       {
-        "model": "betterendforge:block/inflexia"
+        "model": "betterendforge:inflexia"
       }
     ]
   }

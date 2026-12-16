@@ -1,10 +1,10 @@
 {
   "variants": {
     "powered=false": {
-      "model": "betterendforge:block/tenanea_plate_up"
+      "model": "betterendforge:tenanea_plate_up"
     },
     "powered=true": {
-      "model": "betterendforge:block/tenanea_plate_down"
+      "model": "betterendforge:tenanea_plate_down"
     }
   }
 }

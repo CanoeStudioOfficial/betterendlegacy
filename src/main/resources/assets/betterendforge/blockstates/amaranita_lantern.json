@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/amaranita_lantern"
+      "model": "betterendforge:amaranita_lantern"
     }
   }
 }

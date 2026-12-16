@@ -12,7 +12,7 @@
         ]
       },
       "apply": {
-        "model": "betterendforge:block/chorus_plant_center"
+        "model": "betterendforge:chorus_plant_center"
       }
     },
     {
@@ -21,22 +21,22 @@
       },
       "apply": [
         {
-          "model": "betterendforge:block/chorus_plant_stem",
+          "model": "betterendforge:chorus_plant_stem",
           "x": 90,
           "y": 180
         },
         {
-          "model": "betterendforge:block/chorus_plant_stem_2",
+          "model": "betterendforge:chorus_plant_stem_2",
           "x": 90,
           "y": 180
         },
         {
-          "model": "betterendforge:block/chorus_plant_stem_3",
+          "model": "betterendforge:chorus_plant_stem_3",
           "x": 90,
           "y": 180
         },
         {
-          "model": "betterendforge:block/chorus_plant_stem_4",
+          "model": "betterendforge:chorus_plant_stem_4",
           "x": 90,
           "y": 180
         }
@@ -48,22 +48,22 @@
       },
       "apply": [
         {
-          "model": "betterendforge:block/chorus_plant_stem",
+          "model": "betterendforge:chorus_plant_stem",
           "x": 90,
           "y": 270
         },
         {
-          "model": "betterendforge:block/chorus_plant_stem_2",
+          "model": "betterendforge:chorus_plant_stem_2",
           "x": 90,
           "y": 270
         },
         {
-          "model": "betterendforge:block/chorus_plant_stem_3",
+          "model": "betterendforge:chorus_plant_stem_3",
           "x": 90,
           "y": 270
         },
         {
-          "model": "betterendforge:block/chorus_plant_stem_4",
+          "model": "betterendforge:chorus_plant_stem_4",
           "x": 90,
           "y": 270
         }
@@ -75,19 +75,19 @@
       },
       "apply": [
         {
-          "model": "betterendforge:block/chorus_plant_stem",
+          "model": "betterendforge:chorus_plant_stem",
           "x": 90
         },
         {
-          "model": "betterendforge:block/chorus_plant_stem_2",
+          "model": "betterendforge:chorus_plant_stem_2",
           "x": 90
         },
         {
-          "model": "betterendforge:block/chorus_plant_stem_3",
+          "model": "betterendforge:chorus_plant_stem_3",
           "x": 90
         },
         {
-          "model": "betterendforge:block/chorus_plant_stem_4",
+          "model": "betterendforge:chorus_plant_stem_4",
           "x": 90
         }
       ]
@@ -98,22 +98,22 @@
       },
       "apply": [
         {
-          "model": "betterendforge:block/chorus_plant_stem",
+          "model": "betterendforge:chorus_plant_stem",
           "x": 90,
           "y": 90
         },
         {
-          "model": "betterendforge:block/chorus_plant_stem_2",
+          "model": "betterendforge:chorus_plant_stem_2",
           "x": 90,
           "y": 90
         },
         {
-          "model": "betterendforge:block/chorus_plant_stem_3",
+          "model": "betterendforge:chorus_plant_stem_3",
           "x": 90,
           "y": 90
         },
         {
-          "model": "betterendforge:block/chorus_plant_stem_4",
+          "model": "betterendforge:chorus_plant_stem_4",
           "x": 90,
           "y": 90
         }
@@ -125,19 +125,19 @@
       },
       "apply": [
         {
-          "model": "betterendforge:block/chorus_plant_stem",
+          "model": "betterendforge:chorus_plant_stem",
           "x": 180
         },
         {
-          "model": "betterendforge:block/chorus_plant_stem_2",
+          "model": "betterendforge:chorus_plant_stem_2",
           "x": 180
         },
         {
-          "model": "betterendforge:block/chorus_plant_stem_3",
+          "model": "betterendforge:chorus_plant_stem_3",
           "x": 180
         },
         {
-          "model": "betterendforge:block/chorus_plant_stem_4",
+          "model": "betterendforge:chorus_plant_stem_4",
           "x": 180
         }
       ]
@@ -148,16 +148,16 @@
       },
       "apply": [
         {
-          "model": "betterendforge:block/chorus_plant_stem"
+          "model": "betterendforge:chorus_plant_stem"
         },
         {
-          "model": "betterendforge:block/chorus_plant_stem_2"
+          "model": "betterendforge:chorus_plant_stem_2"
         },
         {
-          "model": "betterendforge:block/chorus_plant_stem_3"
+          "model": "betterendforge:chorus_plant_stem_3"
         },
         {
-          "model": "betterendforge:block/chorus_plant_stem_4"
+          "model": "betterendforge:chorus_plant_stem_4"
         }
       ]
     }

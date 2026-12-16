@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/amaranita_hymenophore"
+      "model": "betterendforge:amaranita_hymenophore"
     }
   }
 }

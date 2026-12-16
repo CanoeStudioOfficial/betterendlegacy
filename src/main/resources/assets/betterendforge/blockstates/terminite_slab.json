@@ -1,10 +1,10 @@
 {
   "variants": {
     "half=top": {
-      "model": "betterendforge:block/terminite_slab_top"
+      "model": "betterendforge:terminite_slab_top"
     },
     "half=bottom": {
-      "model": "betterendforge:block/terminite_slab"
+      "model": "betterendforge:terminite_slab"
     }
   }
 }

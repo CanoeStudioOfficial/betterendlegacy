@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/azure_jadestone_bricks"
+      "model": "betterendforge:azure_jadestone_bricks"
     }
   }
 }

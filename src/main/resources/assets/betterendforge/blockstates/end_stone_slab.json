@@ -1,6 +1,6 @@
 {
   "variants": {
-    "half=top": { "model": "betterendforge:block/end_stone_slab_top" },
-    "half=bottom": { "model": "betterendforge:block/end_stone_slab" }
+    "half=top": { "model": "betterendforge:end_stone_slab_top" },
+    "half=bottom": { "model": "betterendforge:end_stone_slab" }
   }
 }

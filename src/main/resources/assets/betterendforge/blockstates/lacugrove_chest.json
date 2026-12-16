@@ -1,7 +1,19 @@
 {
   "variants": {
-    "normal": {
-      "model": "betterendforge:block/lacugrove_chest"
+    "facing=north": {
+      "model": "betterendforge:lacugrove_chest"
+    },
+    "facing=east": {
+      "model": "betterendforge:lacugrove_chest",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "betterendforge:lacugrove_chest",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "betterendforge:lacugrove_chest",
+      "y": 270
     }
   }
 }

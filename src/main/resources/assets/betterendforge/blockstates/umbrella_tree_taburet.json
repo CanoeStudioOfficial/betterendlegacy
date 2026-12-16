@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=east": {
-      "model": "betterendforge:block/umbrella_tree_taburet"
+      "model": "betterendforge:umbrella_tree_taburet"
     },
     "facing=north": {
-      "model": "betterendforge:block/umbrella_tree_taburet",
+      "model": "betterendforge:umbrella_tree_taburet",
       "y": 270
     },
     "facing=south": {
-      "model": "betterendforge:block/umbrella_tree_taburet",
+      "model": "betterendforge:umbrella_tree_taburet",
       "y": 90
     },
     "facing=west": {
-      "model": "betterendforge:block/umbrella_tree_taburet",
+      "model": "betterendforge:umbrella_tree_taburet",
       "y": 180
     }
   }

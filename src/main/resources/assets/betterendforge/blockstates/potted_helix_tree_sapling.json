@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/potted_helix_tree_sapling"
+      "model": "betterendforge:potted_helix_tree_sapling"
     }
   }
 }

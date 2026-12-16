@@ -1,7 +1,19 @@
 {
   "variants": {
-    "normal": {
-      "model": "betterendforge:block/jellyshroom_chest"
+    "facing=north": {
+      "model": "betterendforge:jellyshroom_chest"
+    },
+    "facing=east": {
+      "model": "betterendforge:jellyshroom_chest",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "betterendforge:jellyshroom_chest",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "betterendforge:jellyshroom_chest",
+      "y": 270
     }
   }
 }

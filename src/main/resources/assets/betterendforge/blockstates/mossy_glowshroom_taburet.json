@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=east": {
-      "model": "betterendforge:block/mossy_glowshroom_taburet"
+      "model": "betterendforge:mossy_glowshroom_taburet"
     },
     "facing=north": {
-      "model": "betterendforge:block/mossy_glowshroom_taburet",
+      "model": "betterendforge:mossy_glowshroom_taburet",
       "y": 270
     },
     "facing=south": {
-      "model": "betterendforge:block/mossy_glowshroom_taburet",
+      "model": "betterendforge:mossy_glowshroom_taburet",
       "y": 90
     },
     "facing=west": {
-      "model": "betterendforge:block/mossy_glowshroom_taburet",
+      "model": "betterendforge:mossy_glowshroom_taburet",
       "y": 180
     }
   }

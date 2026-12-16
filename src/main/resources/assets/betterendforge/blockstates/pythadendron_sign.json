@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/pythadendron_sign"
+      "model": "betterendforge:pythadendron_sign"
     }
   }
 }

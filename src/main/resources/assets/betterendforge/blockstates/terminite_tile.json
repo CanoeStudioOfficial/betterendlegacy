@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/terminite_tile"
+      "model": "betterendforge:terminite_tile"
     }
   }
 }

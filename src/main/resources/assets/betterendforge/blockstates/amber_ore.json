@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/amber_ore"
+      "model": "betterendforge:amber_ore"
     }
   }
 }

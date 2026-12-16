@@ -1,10 +1,100 @@
 {
   "variants": {
-    "axis=x": {
-      "model": "betterendforge:block/end_portal_ax"
+    "axis=x,portal=0": {
+      "model": "betterendforge:end_portal_ax"
     },
-    "axis=z": {
-      "model": "betterendforge:block/end_portal_az"
+    "axis=x,portal=1": {
+      "model": "betterendforge:end_portal_ax"
+    },
+    "axis=x,portal=2": {
+      "model": "betterendforge:end_portal_ax"
+    },
+    "axis=x,portal=3": {
+      "model": "betterendforge:end_portal_ax"
+    },
+    "axis=x,portal=4": {
+      "model": "betterendforge:end_portal_ax"
+    },
+    "axis=x,portal=5": {
+      "model": "betterendforge:end_portal_ax"
+    },
+    "axis=x,portal=6": {
+      "model": "betterendforge:end_portal_ax"
+    },
+    "axis=x,portal=7": {
+      "model": "betterendforge:end_portal_ax"
+    },
+    "axis=x,portal=8": {
+      "model": "betterendforge:end_portal_ax"
+    },
+    "axis=x,portal=9": {
+      "model": "betterendforge:end_portal_ax"
+    },
+    "axis=x,portal=10": {
+      "model": "betterendforge:end_portal_ax"
+    },
+    "axis=x,portal=11": {
+      "model": "betterendforge:end_portal_ax"
+    },
+    "axis=x,portal=12": {
+      "model": "betterendforge:end_portal_ax"
+    },
+    "axis=x,portal=13": {
+      "model": "betterendforge:end_portal_ax"
+    },
+    "axis=x,portal=14": {
+      "model": "betterendforge:end_portal_ax"
+    },
+    "axis=x,portal=15": {
+      "model": "betterendforge:end_portal_ax"
+    },
+    "axis=z,portal=0": {
+      "model": "betterendforge:end_portal_az"
+    },
+    "axis=z,portal=1": {
+      "model": "betterendforge:end_portal_az"
+    },
+    "axis=z,portal=2": {
+      "model": "betterendforge:end_portal_az"
+    },
+    "axis=z,portal=3": {
+      "model": "betterendforge:end_portal_az"
+    },
+    "axis=z,portal=4": {
+      "model": "betterendforge:end_portal_az"
+    },
+    "axis=z,portal=5": {
+      "model": "betterendforge:end_portal_az"
+    },
+    "axis=z,portal=6": {
+      "model": "betterendforge:end_portal_az"
+    },
+    "axis=z,portal=7": {
+      "model": "betterendforge:end_portal_az"
+    },
+    "axis=z,portal=8": {
+      "model": "betterendforge:end_portal_az"
+    },
+    "axis=z,portal=9": {
+      "model": "betterendforge:end_portal_az"
+    },
+    "axis=z,portal=10": {
+      "model": "betterendforge:end_portal_az"
+    },
+    "axis=z,portal=11": {
+      "model": "betterendforge:end_portal_az"
+    },
+    "axis=z,portal=12": {
+      "model": "betterendforge:end_portal_az"
+    },
+    "axis=z,portal=13": {
+      "model": "betterendforge:end_portal_az"
+    },
+    "axis=z,portal=14": {
+      "model": "betterendforge:end_portal_az"
+    },
+    "axis=z,portal=15": {
+      "model": "betterendforge:end_portal_az"
     }
   }
 }

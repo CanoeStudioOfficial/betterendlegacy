@@ -1,6 +1,7 @@
 package mod.beethoven92.betterendforge.common.world.feature;
 
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
+import mod.beethoven92.betterendforge.common.integration.BackportCompat;
 import mod.beethoven92.betterendforge.common.world.generator.OpenSimplexNoise;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
@@ -8,7 +9,6 @@ import net.minecraft.init.Blocks;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
-import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
 public final class SulphurFloorMix
 {
@@ -26,13 +26,13 @@ public final class SulphurFloorMix
 
 	private static Block sulfurBlock()
 	{
-		Block block = ForgeRegistries.BLOCKS.getValue(new net.minecraft.util.ResourceLocation("retrofuturegamedrops", "sulfur"));
+		Block block = BackportCompat.block("sulfur");
 		return block != null ? block : ModBlocks.SULPHURIC_ROCK.stone;
 	}
 
 	private static Block cinnabarBlock()
 	{
-		Block block = ForgeRegistries.BLOCKS.getValue(new net.minecraft.util.ResourceLocation("retrofuturegamedrops", "cinnabar"));
+		Block block = BackportCompat.block("cinnabar");
 		return block != null ? block : ModBlocks.BRIMSTONE;
 	}
 

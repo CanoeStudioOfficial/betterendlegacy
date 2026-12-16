@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "betterendforge:block/budding_smaragdant_crystal",
+      "model": "betterendforge:budding_smaragdant_crystal",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "betterendforge:block/budding_smaragdant_crystal"
+      "model": "betterendforge:budding_smaragdant_crystal"
     },
     "axis=z": {
-      "model": "betterendforge:block/budding_smaragdant_crystal",
+      "model": "betterendforge:budding_smaragdant_crystal",
       "x": 90
     }
   }

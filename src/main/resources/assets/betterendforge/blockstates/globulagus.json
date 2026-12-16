@@ -2,16 +2,16 @@
   "variants": {
     "normal": [
       {
-        "model": "betterendforge:block/globulagus_01"
+        "model": "betterendforge:globulagus_01"
       },
       {
-        "model": "betterendforge:block/globulagus_02"
+        "model": "betterendforge:globulagus_02"
       },
       {
-        "model": "betterendforge:block/globulagus_03"
+        "model": "betterendforge:globulagus_03"
       },
       {
-        "model": "betterendforge:block/globulagus_04"
+        "model": "betterendforge:globulagus_04"
       }
     ]
   }

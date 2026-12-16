@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/potted_tenanea_sapling"
+      "model": "betterendforge:potted_tenanea_sapling"
     }
   }
 }

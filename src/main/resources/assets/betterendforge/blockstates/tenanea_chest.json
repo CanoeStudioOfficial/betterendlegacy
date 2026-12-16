@@ -1,7 +1,19 @@
 {
   "variants": {
-    "normal": {
-      "model": "betterendforge:block/tenanea_chest"
+    "facing=north": {
+      "model": "betterendforge:tenanea_chest"
+    },
+    "facing=east": {
+      "model": "betterendforge:tenanea_chest",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "betterendforge:tenanea_chest",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "betterendforge:tenanea_chest",
+      "y": 270
     }
   }
 }

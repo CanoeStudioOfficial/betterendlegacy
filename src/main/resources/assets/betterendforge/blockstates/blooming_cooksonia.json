@@ -2,16 +2,16 @@
   "variants": {
     "normal": [
       {
-        "model": "betterendforge:block/blooming_cooksonia_01"
+        "model": "betterendforge:blooming_cooksonia_01"
       },
       {
-        "model": "betterendforge:block/blooming_cooksonia_02"
+        "model": "betterendforge:blooming_cooksonia_02"
       },
       {
-        "model": "betterendforge:block/blooming_cooksonia_03"
+        "model": "betterendforge:blooming_cooksonia_03"
       },
       {
-        "model": "betterendforge:block/blooming_cooksonia_04"
+        "model": "betterendforge:blooming_cooksonia_04"
       }
     ]
   }

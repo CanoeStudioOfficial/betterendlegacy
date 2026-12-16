@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/lucernia_sign"
+      "model": "betterendforge:lucernia_sign"
     }
   }
 }

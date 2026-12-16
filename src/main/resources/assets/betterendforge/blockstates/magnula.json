@@ -1,13 +1,13 @@
 {
   "variants": {
     "shape=top": {
-      "model": "betterendforge:block/magnula_top"
+      "model": "betterendforge:magnula_top"
     },
     "shape=middle": {
-      "model": "betterendforge:block/magnula_middle"
+      "model": "betterendforge:magnula_middle"
     },
     "shape=bottom": {
-      "model": "betterendforge:block/magnula_bottom"
+      "model": "betterendforge:magnula_bottom"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/sulphuric_rock_tiles"
+      "model": "betterendforge:sulphuric_rock_tiles"
     }
   }
 }

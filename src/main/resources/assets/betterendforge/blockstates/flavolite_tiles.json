@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/flavolite_tiles"
+      "model": "betterendforge:flavolite_tiles"
     }
   }
 }

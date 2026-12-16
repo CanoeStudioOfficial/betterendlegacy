@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/mossy_glowshroom_crafting_table"
+      "model": "betterendforge:mossy_glowshroom_crafting_table"
     }
   }
 }

@@ -1,236 +1,236 @@
 {
   "variants": {
     "bottom=empty,facing=up,shape=bottom": {
-      "model": "betterendforge:block/neon_cactus_big"
+      "model": "betterendforge:neon_cactus_big"
     },
     "bottom=empty,facing=down,shape=bottom": {
-      "model": "betterendforge:block/neon_cactus_big",
+      "model": "betterendforge:neon_cactus_big",
       "x": 180
     },
     "bottom=empty,facing=north,shape=bottom": {
-      "model": "betterendforge:block/neon_cactus_big",
+      "model": "betterendforge:neon_cactus_big",
       "x": 90
     },
     "bottom=empty,facing=south,shape=bottom": {
-      "model": "betterendforge:block/neon_cactus_big",
+      "model": "betterendforge:neon_cactus_big",
       "x": 90,
       "y": 180
     },
     "bottom=empty,facing=east,shape=bottom": {
-      "model": "betterendforge:block/neon_cactus_big",
+      "model": "betterendforge:neon_cactus_big",
       "x": 90,
       "y": 90
     },
     "bottom=empty,facing=west,shape=bottom": {
-      "model": "betterendforge:block/neon_cactus_big",
+      "model": "betterendforge:neon_cactus_big",
       "x": 90,
       "y": 270
     },
     "bottom=sand,facing=up,shape=bottom": {
-      "model": "betterendforge:block/neon_cactus_big_sand"
+      "model": "betterendforge:neon_cactus_big_sand"
     },
     "bottom=sand,facing=down,shape=bottom": {
-      "model": "betterendforge:block/neon_cactus_big_sand",
+      "model": "betterendforge:neon_cactus_big_sand",
       "x": 180
     },
     "bottom=sand,facing=north,shape=bottom": {
-      "model": "betterendforge:block/neon_cactus_big_sand",
+      "model": "betterendforge:neon_cactus_big_sand",
       "x": 90
     },
     "bottom=sand,facing=south,shape=bottom": {
-      "model": "betterendforge:block/neon_cactus_big_sand",
+      "model": "betterendforge:neon_cactus_big_sand",
       "x": 90,
       "y": 180
     },
     "bottom=sand,facing=east,shape=bottom": {
-      "model": "betterendforge:block/neon_cactus_big_sand",
+      "model": "betterendforge:neon_cactus_big_sand",
       "x": 90,
       "y": 90
     },
     "bottom=sand,facing=west,shape=bottom": {
-      "model": "betterendforge:block/neon_cactus_big_sand",
+      "model": "betterendforge:neon_cactus_big_sand",
       "x": 90,
       "y": 270
     },
     "bottom=moss,facing=up,shape=bottom": {
-      "model": "betterendforge:block/neon_cactus_big_moss"
+      "model": "betterendforge:neon_cactus_big_moss"
     },
     "bottom=moss,facing=down,shape=bottom": {
-      "model": "betterendforge:block/neon_cactus_big_moss",
+      "model": "betterendforge:neon_cactus_big_moss",
       "x": 180
     },
     "bottom=moss,facing=north,shape=bottom": {
-      "model": "betterendforge:block/neon_cactus_big_moss",
+      "model": "betterendforge:neon_cactus_big_moss",
       "x": 90
     },
     "bottom=moss,facing=south,shape=bottom": {
-      "model": "betterendforge:block/neon_cactus_big_moss",
+      "model": "betterendforge:neon_cactus_big_moss",
       "x": 90,
       "y": 180
     },
     "bottom=moss,facing=east,shape=bottom": {
-      "model": "betterendforge:block/neon_cactus_big_moss",
+      "model": "betterendforge:neon_cactus_big_moss",
       "x": 90,
       "y": 90
     },
     "bottom=moss,facing=west,shape=bottom": {
-      "model": "betterendforge:block/neon_cactus_big_moss",
+      "model": "betterendforge:neon_cactus_big_moss",
       "x": 90,
       "y": 270
     },
     "bottom=empty,facing=up,shape=middle": {
-      "model": "betterendforge:block/neon_cactus_medium"
+      "model": "betterendforge:neon_cactus_medium"
     },
     "bottom=empty,facing=down,shape=middle": {
-      "model": "betterendforge:block/neon_cactus_medium",
+      "model": "betterendforge:neon_cactus_medium",
       "x": 180
     },
     "bottom=empty,facing=north,shape=middle": {
-      "model": "betterendforge:block/neon_cactus_medium",
+      "model": "betterendforge:neon_cactus_medium",
       "x": 90
     },
     "bottom=empty,facing=south,shape=middle": {
-      "model": "betterendforge:block/neon_cactus_medium",
+      "model": "betterendforge:neon_cactus_medium",
       "x": 90,
       "y": 180
     },
     "bottom=empty,facing=east,shape=middle": {
-      "model": "betterendforge:block/neon_cactus_medium",
+      "model": "betterendforge:neon_cactus_medium",
       "x": 90,
       "y": 90
     },
     "bottom=empty,facing=west,shape=middle": {
-      "model": "betterendforge:block/neon_cactus_medium",
+      "model": "betterendforge:neon_cactus_medium",
       "x": 90,
       "y": 270
     },
     "bottom=sand,facing=up,shape=middle": {
-      "model": "betterendforge:block/neon_cactus_medium_sand"
+      "model": "betterendforge:neon_cactus_medium_sand"
     },
     "bottom=sand,facing=down,shape=middle": {
-      "model": "betterendforge:block/neon_cactus_medium_sand",
+      "model": "betterendforge:neon_cactus_medium_sand",
       "x": 180
     },
     "bottom=sand,facing=north,shape=middle": {
-      "model": "betterendforge:block/neon_cactus_medium_sand",
+      "model": "betterendforge:neon_cactus_medium_sand",
       "x": 90
     },
     "bottom=sand,facing=south,shape=middle": {
-      "model": "betterendforge:block/neon_cactus_medium_sand",
+      "model": "betterendforge:neon_cactus_medium_sand",
       "x": 90,
       "y": 180
     },
     "bottom=sand,facing=east,shape=middle": {
-      "model": "betterendforge:block/neon_cactus_medium_sand",
+      "model": "betterendforge:neon_cactus_medium_sand",
       "x": 90,
       "y": 90
     },
     "bottom=sand,facing=west,shape=middle": {
-      "model": "betterendforge:block/neon_cactus_medium_sand",
+      "model": "betterendforge:neon_cactus_medium_sand",
       "x": 90,
       "y": 270
     },
     "bottom=moss,facing=up,shape=middle": {
-      "model": "betterendforge:block/neon_cactus_medium_moss"
+      "model": "betterendforge:neon_cactus_medium_moss"
     },
     "bottom=moss,facing=down,shape=middle": {
-      "model": "betterendforge:block/neon_cactus_medium_moss",
+      "model": "betterendforge:neon_cactus_medium_moss",
       "x": 180
     },
     "bottom=moss,facing=north,shape=middle": {
-      "model": "betterendforge:block/neon_cactus_medium_moss",
+      "model": "betterendforge:neon_cactus_medium_moss",
       "x": 90
     },
     "bottom=moss,facing=south,shape=middle": {
-      "model": "betterendforge:block/neon_cactus_medium_moss",
+      "model": "betterendforge:neon_cactus_medium_moss",
       "x": 90,
       "y": 180
     },
     "bottom=moss,facing=east,shape=middle": {
-      "model": "betterendforge:block/neon_cactus_medium_moss",
+      "model": "betterendforge:neon_cactus_medium_moss",
       "x": 90,
       "y": 90
     },
     "bottom=moss,facing=west,shape=middle": {
-      "model": "betterendforge:block/neon_cactus_medium_moss",
+      "model": "betterendforge:neon_cactus_medium_moss",
       "x": 90,
       "y": 270
     },
     "bottom=empty,facing=up,shape=top": {
-      "model": "betterendforge:block/neon_cactus_small"
+      "model": "betterendforge:neon_cactus_small"
     },
     "bottom=empty,facing=down,shape=top": {
-      "model": "betterendforge:block/neon_cactus_small",
+      "model": "betterendforge:neon_cactus_small",
       "x": 180
     },
     "bottom=empty,facing=north,shape=top": {
-      "model": "betterendforge:block/neon_cactus_small",
+      "model": "betterendforge:neon_cactus_small",
       "x": 90
     },
     "bottom=empty,facing=south,shape=top": {
-      "model": "betterendforge:block/neon_cactus_small",
+      "model": "betterendforge:neon_cactus_small",
       "x": 90,
       "y": 180
     },
     "bottom=empty,facing=east,shape=top": {
-      "model": "betterendforge:block/neon_cactus_small",
+      "model": "betterendforge:neon_cactus_small",
       "x": 90,
       "y": 90
     },
     "bottom=empty,facing=west,shape=top": {
-      "model": "betterendforge:block/neon_cactus_small",
+      "model": "betterendforge:neon_cactus_small",
       "x": 90,
       "y": 270
     },
     "bottom=sand,facing=up,shape=top": {
-      "model": "betterendforge:block/neon_cactus_small_sand"
+      "model": "betterendforge:neon_cactus_small_sand"
     },
     "bottom=sand,facing=down,shape=top": {
-      "model": "betterendforge:block/neon_cactus_small_sand",
+      "model": "betterendforge:neon_cactus_small_sand",
       "x": 180
     },
     "bottom=sand,facing=north,shape=top": {
-      "model": "betterendforge:block/neon_cactus_small_sand",
+      "model": "betterendforge:neon_cactus_small_sand",
       "x": 90
     },
     "bottom=sand,facing=south,shape=top": {
-      "model": "betterendforge:block/neon_cactus_small_sand",
+      "model": "betterendforge:neon_cactus_small_sand",
       "x": 90,
       "y": 180
     },
     "bottom=sand,facing=east,shape=top": {
-      "model": "betterendforge:block/neon_cactus_small_sand",
+      "model": "betterendforge:neon_cactus_small_sand",
       "x": 90,
       "y": 90
     },
     "bottom=sand,facing=west,shape=top": {
-      "model": "betterendforge:block/neon_cactus_small_sand",
+      "model": "betterendforge:neon_cactus_small_sand",
       "x": 90,
       "y": 270
     },
     "bottom=moss,facing=up,shape=top": {
-      "model": "betterendforge:block/neon_cactus_small_moss"
+      "model": "betterendforge:neon_cactus_small_moss"
     },
     "bottom=moss,facing=down,shape=top": {
-      "model": "betterendforge:block/neon_cactus_small_moss",
+      "model": "betterendforge:neon_cactus_small_moss",
       "x": 180
     },
     "bottom=moss,facing=north,shape=top": {
-      "model": "betterendforge:block/neon_cactus_small_moss",
+      "model": "betterendforge:neon_cactus_small_moss",
       "x": 90
     },
     "bottom=moss,facing=south,shape=top": {
-      "model": "betterendforge:block/neon_cactus_small_moss",
+      "model": "betterendforge:neon_cactus_small_moss",
       "x": 90,
       "y": 180
     },
     "bottom=moss,facing=east,shape=top": {
-      "model": "betterendforge:block/neon_cactus_small_moss",
+      "model": "betterendforge:neon_cactus_small_moss",
       "x": 90,
       "y": 90
     },
     "bottom=moss,facing=west,shape=top": {
-      "model": "betterendforge:block/neon_cactus_small_moss",
+      "model": "betterendforge:neon_cactus_small_moss",
       "x": 90,
       "y": 270
     }

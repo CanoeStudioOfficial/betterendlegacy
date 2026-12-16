@@ -10,11 +10,13 @@ import mod.beethoven92.betterendforge.common.block.material.WoodenMaterial;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.init.ModItems;
 import mod.beethoven92.betterendforge.common.init.ModTags;
+import mod.beethoven92.betterendforge.common.integration.BackportCompat;
 import mod.beethoven92.betterendforge.common.recipes.AnvilSmithingRecipe;
 import mod.beethoven92.betterendforge.common.util.Pair;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
+import net.minecraft.init.PotionTypes;
 import net.minecraft.item.*;
 import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.potion.PotionUtils;
@@ -173,10 +175,7 @@ public class ModRecipes
 	}
 
 	private static Object retroChain(){
-		Item chain = ForgeRegistries.ITEMS.getValue(new ResourceLocation("retrofuturecore", "iron_chain"));
-		if (chain == null) {
-			chain = ForgeRegistries.ITEMS.getValue(new ResourceLocation("retrofuturenetherupdate", "chain"));
-		}
+		Item chain = BackportCompat.item("iron_chain", "chain");
 		return chain != null ? chain : Blocks.IRON_BARS;
 	}
 
@@ -221,8 +220,8 @@ public class ModRecipes
 	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_BRICK_CRACKED_STAIRS, 4).key('#', ModBlocks.END_STONE_BRICK_CRACKED).patternLine("#  ").patternLine("## ").patternLine("###").setGroup("stairs").addCriterion("has_end_stone_brick_cracked", hasItem(ModBlocks.END_STONE_BRICK_CRACKED)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_BRICK_CRACKED_SLAB, 6).key('#', ModBlocks.END_STONE_BRICK_CRACKED).patternLine("###").setGroup("slab").addCriterion("has_end_stone_brick_cracked", hasItem(ModBlocks.END_STONE_BRICK_CRACKED)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_BRICK_CRACKED_WALL, 6).key('#', ModBlocks.END_STONE_BRICK_CRACKED).patternLine("###").patternLine("###").setGroup("wall").addCriterion("has_end_stone_brick_cracked", hasItem(ModBlocks.END_STONE_BRICK_CRACKED)).build(consumer);
-	    Block retroMossBlock = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("retrofuturelushcave", "moss_block"));
-	    if (retroMossBlock != null && retroMossBlock != Blocks.AIR) {
+	    Block retroMossBlock = BackportCompat.block("moss_block");
+	    if (retroMossBlock != null) {
 	        ShapelessRecipeBuilder.shapelessRecipe(ModBlocks.END_STONE_BRICK_WEATHERED).addIngredient(Blocks.END_BRICKS).addIngredient(retroMossBlock).setGroup("mossy").addCriterion("has_end_stone_bricks", hasItem(Blocks.END_BRICKS)).build(consumer, rl("end_stone_brick_weathered_from_moss_block"));
 	    } else {
 	        ShapelessRecipeBuilder.shapelessRecipe(ModBlocks.END_STONE_BRICK_WEATHERED).addIngredient(Blocks.END_BRICKS).addIngredient(ModBlocks.END_MOSS).setGroup("mossy").addCriterion("has_end_stone_bricks", hasItem(Blocks.END_BRICKS)).build(consumer, rl("end_stone_brick_weathered_from_moss"));
@@ -260,21 +259,21 @@ public class ModRecipes
 		ShapelessRecipeBuilder.shapelessRecipe(Items.STICK, 2).addIngredient(ModBlocks.NEEDLEGRASS).addCriterion("has_needlegrass", hasItem(ModBlocks.NEEDLEGRASS)).build(consumer, rl("stick_from_needlegrass"));
 		ShapelessRecipeBuilder.shapelessRecipe(ModBlocks.SHADOW_BERRY, 4).addIngredient(ModItems.SHADOW_BERRY_RAW).addCriterion("has_shadow_berry_raw", hasItem(ModItems.SHADOW_BERRY_RAW)).build(consumer, rl("shadow_berry_from_shadow_berry_raw"));
 		ShapelessRecipeBuilder.shapelessRecipe(ModItems.BLOSSOM_BERRY_JELLY).addIngredient(ModItems.GELATINE).addIngredient(Items.POTIONITEM).addIngredient(Items.SUGAR).addIngredient(ModItems.BLOSSOM_BERRY).addCriterion("has_gelatine", hasItem(ModItems.GELATINE)).build(consumer, rl("blossom_berry_jelly"));
-	    Item sweetBerries = ForgeRegistries.ITEMS.getValue(new ResourceLocation("retrofuturevillageandpillage", "sweet_berries"));
+	    Item sweetBerries = BackportCompat.item("sweet_berries");
 	    if (sweetBerries != null) {
-	        ItemStack waterBottle = PotionUtils.addPotionToItemStack(new ItemStack(Items.POTIONITEM), Potions.WATER);
+	        ItemStack waterBottle = PotionUtils.addPotionToItemStack(new ItemStack(Items.POTIONITEM), PotionTypes.WATER);
 	        ShapelessRecipeBuilder.shapelessRecipe(ModItems.SWEET_BERRY_JELLY).addIngredient(ModItems.GELATINE).addIngredient(waterBottle).addIngredient(Items.SUGAR).addIngredient(sweetBerries).addCriterion("has_gelatine", hasItem(ModItems.GELATINE)).build(consumer, rl("sweet_berry_jelly"));
 	        ShapelessRecipeBuilder.shapelessRecipe(ModItems.SHADOW_BERRY_JELLY).addIngredient(ModItems.GELATINE).addIngredient(waterBottle).addIngredient(Items.SUGAR).addIngredient(ModItems.SHADOW_BERRY_COOKED).addCriterion("has_gelatine", hasItem(ModItems.GELATINE)).build(consumer, rl("shadow_berry_jelly"));
 	    }
 	    ShapedRecipeBuilder.shapedRecipe(ModItems.AMBER_GEM).key('#', ModItems.RAW_AMBER).patternLine("##").patternLine("##").addCriterion("has_raw_amber", hasItem(ModItems.RAW_AMBER)).build(consumer);
 	    ShapelessRecipeBuilder.shapelessRecipe(Items.GUNPOWDER).addIngredient(ModItems.CRYSTALLINE_SULPHUR).addIngredient(Items.COAL).addIngredient(new ItemStack(Items.DYE, 1, EnumDyeColor.WHITE.getDyeDamage())).addCriterion("has_crystalline_sulphur", hasItem(ModItems.CRYSTALLINE_SULPHUR)).build(consumer, rl("gunpowder_from_sulphur"));
-	    Block sulfurSpikeBlock = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("retrofuturegamedrops", "sulfur_spike"));
-	    if (sulfurSpikeBlock != null && sulfurSpikeBlock != Blocks.AIR) {
+	    Block sulfurSpikeBlock = BackportCompat.block("sulfur_spike");
+	    if (sulfurSpikeBlock != null) {
 	        ShapedRecipeBuilder.shapedRecipe(Item.getItemFromBlock(sulfurSpikeBlock)).key('O', ModItems.CRYSTALLINE_SULPHUR).patternLine("OO").patternLine("OO").addCriterion("has_crystalline_sulphur", hasItem(ModItems.CRYSTALLINE_SULPHUR)).build(consumer);
 	        ShapelessRecipeBuilder.shapelessRecipe(ModItems.CRYSTALLINE_SULPHUR, 4).addIngredient(sulfurSpikeBlock).addCriterion("has_sulfur_spike", hasItem(sulfurSpikeBlock)).build(consumer, rl("sulfur_spike_to_crystalline_sulphur"));
 	    }
-	    Block tintedGlassBlock = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("retrofuturelushcave", "tinted_glass"));
-	    if (tintedGlassBlock != null && tintedGlassBlock != Blocks.AIR) {
+	    Block tintedGlassBlock = BackportCompat.block("tinted_glass");
+	    if (tintedGlassBlock != null) {
 	        ShapedRecipeBuilder.shapedRecipe(Item.getItemFromBlock(tintedGlassBlock)).key('#', Item.getItemFromBlock(ModBlocks.SMARAGDANT_CRYSTAL_SHARD)).key('G', Blocks.GLASS).patternLine(" # ").patternLine("#G#").patternLine(" # ").addCriterion("has_smaragdant_crystal_shard", hasItem(ModBlocks.SMARAGDANT_CRYSTAL_SHARD)).build(consumer, rl("tinted_glass_from_smaragdant"));
 	    }
 	    //ShapedRecipeBuilder.shapedRecipe(ModItems.GUIDE_BOOK).key('D', ModItems.ENDER_DUST).key('B', Items.BOOK).key('C', ModItems.CRYSTAL_SHARDS).patternLine("D").patternLine("B").patternLine("C").addCriterion("has_crystal_shards", hasItem(ModItems.CRYSTAL_SHARDS)).build(consumer);
@@ -315,6 +314,10 @@ public class ModRecipes
 //	    registerLantern(ModBlocks.GRANITE_LANTERN, Blocks.GRANITE_SLAB, "granite");
 //	    registerLantern(ModBlocks.QUARTZ_LANTERN, Blocks.STONE_SLAB, "quartz");
 	    registerLantern(ModBlocks.PURPUR_LANTERN, Blocks.PURPUR_SLAB, "purpur");
+	    Block retroBlackstoneSlab = BackportCompat.block("blackstone_slab");
+	    if (retroBlackstoneSlab != null) {
+	        registerLantern(ModBlocks.BLACKSTONE_LANTERN, retroBlackstoneSlab, "blackstone");
+	    }
 //	    registerLantern(ModBlocks.END_STONE_LANTERN, Blocks.END_STONE_BRICK_SLAB, "end_stone");
 //	    registerLantern(ModBlocks.BLACKSTONE_LANTERN, Blocks.BLACKSTONE_SLAB, "blackstone");
 
@@ -463,7 +466,9 @@ public class ModRecipes
 	    ShapedRecipeBuilder.shapedRecipe(material.pressure_plate).key('#', material.stone).patternLine("##").setGroup("end_stone_plates").addCriterion("has_" + material.stone.getRegistryName().getPath(), hasItem(material.stone)).build(consumer);
 	    registerLantern(material.lantern, material.slab, material.name);
 	    registerPedestal(material.pedestal, material.slab, material.pillar, material.name);
-	    ShapedRecipeBuilder.shapedRecipe(material.furnace).key('#', material.stone).patternLine("###").patternLine("# #").patternLine("###").setGroup("end_stone_furnaces").addCriterion("has_" + material.stone.getRegistryName().getPath(), hasItem(material.stone)).build(consumer);
+	    if (material.furnace != null) {
+	        ShapedRecipeBuilder.shapedRecipe(material.furnace).key('#', material.stone).patternLine("###").patternLine("# #").patternLine("###").setGroup("end_stone_furnaces").addCriterion("has_" + material.stone.getRegistryName().getPath(), hasItem(material.stone)).build(consumer);
+	    }
 	    ShapedRecipeBuilder.shapedRecipe(material.flower_pot, 3).key('#', material.bricks).patternLine("# #").patternLine(" # ").setGroup("end_pots").addCriterion("has_" + material.bricks.getRegistryName().getPath(), hasItem(material.bricks)).build(consumer);
 
 //		// Stonecutting

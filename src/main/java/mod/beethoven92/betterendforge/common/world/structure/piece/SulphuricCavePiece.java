@@ -11,6 +11,7 @@ import mod.beethoven92.betterendforge.common.block.SulphurCrystalBlock;
 import mod.beethoven92.betterendforge.common.block.template.UnderwaterWallPlantBlock;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.init.ModTags;
+import mod.beethoven92.betterendforge.common.integration.BackportCompat;
 import mod.beethoven92.betterendforge.common.util.BlockHelper;
 import mod.beethoven92.betterendforge.common.util.ModMathHelper;
 import mod.beethoven92.betterendforge.common.world.feature.Mutable;
@@ -20,8 +21,6 @@ import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
-import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTUtil;
 import net.minecraft.util.EnumFacing;
@@ -218,7 +217,7 @@ public class SulphuricCavePiece extends BasePiece
 
 	private static Block sulfurSpikeBlock()
 	{
-		return ForgeRegistries.BLOCKS.getValue(new ResourceLocation("retrofuturegamedrops", "sulfur_spike"));
+		return BackportCompat.block("sulfur_spike");
 	}
 
 	private void placeSulfurSpikeClusters(World world, Random random, int x0, int x1, int z0, int z1, int y1, int y2)

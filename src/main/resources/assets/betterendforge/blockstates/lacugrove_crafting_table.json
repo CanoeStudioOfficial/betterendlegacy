@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/lacugrove_crafting_table"
+      "model": "betterendforge:lacugrove_crafting_table"
     }
   }
 }

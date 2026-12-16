@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=north": {
-      "model": "betterendforge:block/jellyshroom_ladder"
+      "model": "betterendforge:jellyshroom_ladder"
     },
     "facing=south": {
-      "model": "betterendforge:block/jellyshroom_ladder",
+      "model": "betterendforge:jellyshroom_ladder",
       "y": 180
     },
     "facing=west": {
-      "model": "betterendforge:block/jellyshroom_ladder",
+      "model": "betterendforge:jellyshroom_ladder",
       "y": 270
     },
     "facing=east": {
-      "model": "betterendforge:block/jellyshroom_ladder",
+      "model": "betterendforge:jellyshroom_ladder",
       "y": 90
     }
   }

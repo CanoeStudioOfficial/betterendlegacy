@@ -1,10 +1,10 @@
 {
   "variants": {
     "powered=false": {
-      "model": "betterendforge:block/flavolite_plate_up"
+      "model": "betterendforge:flavolite_plate_up"
     },
     "powered=true": {
-      "model": "betterendforge:block/flavolite_plate_down"
+      "model": "betterendforge:flavolite_plate_down"
     }
   }
 }

@@ -1,7 +1,19 @@
 {
   "variants": {
-    "normal": {
-      "model": "betterendforge:block/mossy_glowshroom_chest"
+    "facing=north": {
+      "model": "betterendforge:mossy_glowshroom_chest"
+    },
+    "facing=east": {
+      "model": "betterendforge:mossy_glowshroom_chest",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "betterendforge:mossy_glowshroom_chest",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "betterendforge:mossy_glowshroom_chest",
+      "y": 270
     }
   }
 }

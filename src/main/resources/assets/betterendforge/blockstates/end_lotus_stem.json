@@ -1,124 +1,124 @@
 {
   "variants": {
     "facing=north,leaf=false,shape=top": {
-      "model": "betterendforge:block/end_lotus_stem_top"
+      "model": "betterendforge:end_lotus_stem_top"
     },
     "facing=south,leaf=false,shape=top": {
-      "model": "betterendforge:block/end_lotus_stem_top"
+      "model": "betterendforge:end_lotus_stem_top"
     },
     "facing=east,leaf=false,shape=top": {
-      "model": "betterendforge:block/end_lotus_stem_top"
+      "model": "betterendforge:end_lotus_stem_top"
     },
     "facing=west,leaf=false,shape=top": {
-      "model": "betterendforge:block/end_lotus_stem_top"
+      "model": "betterendforge:end_lotus_stem_top"
     },
     "facing=up,leaf=false,shape=top": {
-      "model": "betterendforge:block/end_lotus_stem_top"
+      "model": "betterendforge:end_lotus_stem_top"
     },
     "facing=down,leaf=false,shape=top": {
-      "model": "betterendforge:block/end_lotus_stem_top"
+      "model": "betterendforge:end_lotus_stem_top"
     },
     "facing=north,leaf=false,shape=bottom": {
-      "model": "betterendforge:block/end_lotus_roots"
+      "model": "betterendforge:end_lotus_roots"
     },
     "facing=south,leaf=false,shape=bottom": {
-      "model": "betterendforge:block/end_lotus_roots"
+      "model": "betterendforge:end_lotus_roots"
     },
     "facing=east,leaf=false,shape=bottom": {
-      "model": "betterendforge:block/end_lotus_roots"
+      "model": "betterendforge:end_lotus_roots"
     },
     "facing=west,leaf=false,shape=bottom": {
-      "model": "betterendforge:block/end_lotus_roots"
+      "model": "betterendforge:end_lotus_roots"
     },
     "facing=up,leaf=false,shape=bottom": {
-      "model": "betterendforge:block/end_lotus_roots"
+      "model": "betterendforge:end_lotus_roots"
     },
     "facing=down,leaf=false,shape=bottom": {
-      "model": "betterendforge:block/end_lotus_roots"
+      "model": "betterendforge:end_lotus_roots"
     },
     "facing=north,leaf=false,shape=middle": {
-      "model": "betterendforge:block/end_lotus_stem",
+      "model": "betterendforge:end_lotus_stem",
       "x": 90
     },
     "facing=south,leaf=false,shape=middle": {
-      "model": "betterendforge:block/end_lotus_stem",
+      "model": "betterendforge:end_lotus_stem",
       "x": 90
     },
     "facing=east,leaf=false,shape=middle": {
-      "model": "betterendforge:block/end_lotus_stem",
+      "model": "betterendforge:end_lotus_stem",
       "x": 90,
       "y": 90
     },
     "facing=west,leaf=false,shape=middle": {
-      "model": "betterendforge:block/end_lotus_stem",
+      "model": "betterendforge:end_lotus_stem",
       "x": 90,
       "y": 90
     },
     "facing=up,leaf=false,shape=middle": {
-      "model": "betterendforge:block/end_lotus_stem"
+      "model": "betterendforge:end_lotus_stem"
     },
     "facing=down,leaf=false,shape=middle": {
-      "model": "betterendforge:block/end_lotus_stem"
+      "model": "betterendforge:end_lotus_stem"
     },
     "facing=north,leaf=true,shape=middle": {
-      "model": "betterendforge:block/end_lotus_stem_leaf",
+      "model": "betterendforge:end_lotus_stem_leaf",
       "y": 180
     },
     "facing=south,leaf=true,shape=middle": {
-      "model": "betterendforge:block/end_lotus_stem_leaf"
+      "model": "betterendforge:end_lotus_stem_leaf"
     },
     "facing=east,leaf=true,shape=middle": {
-      "model": "betterendforge:block/end_lotus_stem_leaf",
+      "model": "betterendforge:end_lotus_stem_leaf",
       "y": 270
     },
     "facing=west,leaf=true,shape=middle": {
-      "model": "betterendforge:block/end_lotus_stem_leaf",
+      "model": "betterendforge:end_lotus_stem_leaf",
       "y": 90
     },
     "facing=up,leaf=true,shape=middle": {
-      "model": "betterendforge:block/end_lotus_stem"
+      "model": "betterendforge:end_lotus_stem"
     },
     "facing=down,leaf=true,shape=middle": {
-      "model": "betterendforge:block/end_lotus_stem"
+      "model": "betterendforge:end_lotus_stem"
     },
     "facing=north,leaf=true,shape=top": {
-      "model": "betterendforge:block/end_lotus_stem_top_leaf",
+      "model": "betterendforge:end_lotus_stem_top_leaf",
       "y": 180
     },
     "facing=east,leaf=true,shape=top": {
-      "model": "betterendforge:block/end_lotus_stem_top_leaf",
+      "model": "betterendforge:end_lotus_stem_top_leaf",
       "y": 270
     },
     "facing=south,leaf=true,shape=top": {
-      "model": "betterendforge:block/end_lotus_stem_top_leaf"
+      "model": "betterendforge:end_lotus_stem_top_leaf"
     },
     "facing=west,leaf=true,shape=top": {
-      "model": "betterendforge:block/end_lotus_stem_top_leaf",
+      "model": "betterendforge:end_lotus_stem_top_leaf",
       "y": 90
     },
     "facing=up,leaf=true,shape=top": {
-      "model": "betterendforge:block/end_lotus_stem"
+      "model": "betterendforge:end_lotus_stem"
     },
     "facing=down,leaf=true,shape=top": {
-      "model": "betterendforge:block/end_lotus_stem"
+      "model": "betterendforge:end_lotus_stem"
     },
     "facing=north,leaf=true,shape=bottom": {
-      "model": "betterendforge:block/end_lotus_stem"
+      "model": "betterendforge:end_lotus_stem"
     },
     "facing=east,leaf=true,shape=bottom": {
-      "model": "betterendforge:block/end_lotus_stem"
+      "model": "betterendforge:end_lotus_stem"
     },
     "facing=south,leaf=true,shape=bottom": {
-      "model": "betterendforge:block/end_lotus_stem"
+      "model": "betterendforge:end_lotus_stem"
     },
     "facing=west,leaf=true,shape=bottom": {
-      "model": "betterendforge:block/end_lotus_stem"
+      "model": "betterendforge:end_lotus_stem"
     },
     "facing=up,leaf=true,shape=bottom": {
-      "model": "betterendforge:block/end_lotus_stem"
+      "model": "betterendforge:end_lotus_stem"
     },
     "facing=down,leaf=true,shape=bottom": {
-      "model": "betterendforge:block/end_lotus_stem"
+      "model": "betterendforge:end_lotus_stem"
     }
   }
 }

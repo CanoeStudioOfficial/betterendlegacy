@@ -8,7 +8,7 @@
         "west": "false"
       },
       "apply": {
-        "model": "betterendforge:block/terminite_bars_post"
+        "model": "betterendforge:terminite_bars_post"
       }
     },
     {
@@ -16,7 +16,7 @@
         "north": "true"
       },
       "apply": {
-        "model": "betterendforge:block/terminite_bars_side",
+        "model": "betterendforge:terminite_bars_side",
         "uvlock": true
       }
     },
@@ -25,7 +25,7 @@
         "south": "true"
       },
       "apply": {
-        "model": "betterendforge:block/terminite_bars_side",
+        "model": "betterendforge:terminite_bars_side",
         "y": 180,
         "uvlock": true
       }
@@ -35,7 +35,7 @@
         "west": "true"
       },
       "apply": {
-        "model": "betterendforge:block/terminite_bars_side",
+        "model": "betterendforge:terminite_bars_side",
         "y": 270,
         "uvlock": true
       }
@@ -45,7 +45,7 @@
         "east": "true"
       },
       "apply": {
-        "model": "betterendforge:block/terminite_bars_side",
+        "model": "betterendforge:terminite_bars_side",
         "y": 90,
         "uvlock": true
       }

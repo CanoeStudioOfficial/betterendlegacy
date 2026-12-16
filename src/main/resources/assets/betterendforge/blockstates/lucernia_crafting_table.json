@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/lucernia_crafting_table"
+      "model": "betterendforge:lucernia_crafting_table"
     }
   }
 }

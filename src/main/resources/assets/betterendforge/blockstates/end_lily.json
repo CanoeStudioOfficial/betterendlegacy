@@ -2,20 +2,20 @@
   "variants": {
     "shape=top": [
       {
-        "model": "betterendforge:block/end_lily_top"
+        "model": "betterendforge:end_lily_top"
       },
       {
-        "model": "betterendforge:block/end_lily_top_small"
+        "model": "betterendforge:end_lily_top_small"
       },
       {
-        "model": "betterendforge:block/end_lily_top_small_2"
+        "model": "betterendforge:end_lily_top_small_2"
       }
     ],
     "shape=middle": {
-      "model": "betterendforge:block/end_lily_stem"
+      "model": "betterendforge:end_lily_stem"
     },
     "shape=bottom": {
-      "model": "betterendforge:block/end_lily_roots"
+      "model": "betterendforge:end_lily_roots"
     }
   }
 }

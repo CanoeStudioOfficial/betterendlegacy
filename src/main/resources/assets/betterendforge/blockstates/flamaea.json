@@ -2,19 +2,19 @@
   "variants": {
     "normal": [
       {
-        "model": "betterendforge:block/flamaea_1"
+        "model": "betterendforge:flamaea_1"
       },
       {
-        "model": "betterendforge:block/flamaea_2"
+        "model": "betterendforge:flamaea_2"
       },
       {
-        "model": "betterendforge:block/flamaea_3"
+        "model": "betterendforge:flamaea_3"
       },
       {
-        "model": "betterendforge:block/flamaea_4"
+        "model": "betterendforge:flamaea_4"
       },
       {
-        "model": "betterendforge:block/flamaea_5"
+        "model": "betterendforge:flamaea_5"
       }
     ]
   }

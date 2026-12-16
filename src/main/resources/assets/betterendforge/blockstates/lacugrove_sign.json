@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "betterendforge:block/lacugrove_sign"
+      "model": "betterendforge:lacugrove_sign"
     }
   }
 }

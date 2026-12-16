@@ -1,10 +1,10 @@
 {
   "variants": {
     "powered=false": {
-      "model": "betterendforge:block/lucernia_plate_up"
+      "model": "betterendforge:lucernia_plate_up"
     },
     "powered=true": {
-      "model": "betterendforge:block/lucernia_plate_down"
+      "model": "betterendforge:lucernia_plate_down"
     }
   }
 }

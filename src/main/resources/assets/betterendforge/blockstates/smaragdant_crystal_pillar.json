@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "betterendforge:block/smaragdant_crystal_pillar_horizontal",
+      "model": "betterendforge:smaragdant_crystal_pillar_horizontal",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "betterendforge:block/smaragdant_crystal_pillar"
+      "model": "betterendforge:smaragdant_crystal_pillar"
     },
     "axis=z": {
-      "model": "betterendforge:block/smaragdant_crystal_pillar_horizontal",
+      "model": "betterendforge:smaragdant_crystal_pillar_horizontal",
       "x": 90
     }
   }

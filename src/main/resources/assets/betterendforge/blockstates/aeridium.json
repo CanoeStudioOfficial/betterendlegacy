@@ -2,10 +2,10 @@
   "variants": {
     "normal": [
       {
-        "model": "betterendforge:block/aeridium_01"
+        "model": "betterendforge:aeridium_01"
       },
       {
-        "model": "betterendforge:block/aeridium_02"
+        "model": "betterendforge:aeridium_02"
       }
     ]
   }

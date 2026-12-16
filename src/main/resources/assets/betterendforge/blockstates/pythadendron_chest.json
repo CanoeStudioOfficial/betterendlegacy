@@ -1,7 +1,19 @@
 {
   "variants": {
-    "normal": {
-      "model": "betterendforge:block/pythadendron_chest"
+    "facing=north": {
+      "model": "betterendforge:pythadendron_chest"
+    },
+    "facing=east": {
+      "model": "betterendforge:pythadendron_chest",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "betterendforge:pythadendron_chest",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "betterendforge:pythadendron_chest",
+      "y": 270
     }
   }
 }

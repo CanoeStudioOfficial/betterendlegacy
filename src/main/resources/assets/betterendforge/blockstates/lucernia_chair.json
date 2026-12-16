@@ -1,31 +1,31 @@
 {
   "variants": {
     "facing=east,top=false": {
-      "model": "betterendforge:block/lucernia_chair",
+      "model": "betterendforge:lucernia_chair",
       "y": 90
     },
     "facing=east,top=true": {
-      "model": "betterendforge:block/lucernia_planks_particles"
+      "model": "betterendforge:lucernia_planks_particles"
     },
     "facing=north,top=false": {
-      "model": "betterendforge:block/lucernia_chair"
+      "model": "betterendforge:lucernia_chair"
     },
     "facing=north,top=true": {
-      "model": "betterendforge:block/lucernia_planks_particles"
+      "model": "betterendforge:lucernia_planks_particles"
     },
     "facing=south,top=false": {
-      "model": "betterendforge:block/lucernia_chair",
+      "model": "betterendforge:lucernia_chair",
       "y": 180
     },
     "facing=south,top=true": {
-      "model": "betterendforge:block/lucernia_planks_particles"
+      "model": "betterendforge:lucernia_planks_particles"
     },
     "facing=west,top=false": {
-      "model": "betterendforge:block/lucernia_chair",
+      "model": "betterendforge:lucernia_chair",
       "y": 270
     },
     "facing=west,top=true": {
-      "model": "betterendforge:block/lucernia_planks_particles"
+      "model": "betterendforge:lucernia_planks_particles"
     }
   }
 }

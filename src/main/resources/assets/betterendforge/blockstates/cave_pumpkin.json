@@ -1,10 +1,10 @@
 {
   "variants": {
     "small=true": {
-      "model": "betterendforge:block/cave_pumpkin_small"
+      "model": "betterendforge:cave_pumpkin_small"
     },
     "small=false": {
-      "model": "betterendforge:block/cave_pumpkin"
+      "model": "betterendforge:cave_pumpkin"
     }
   }
 }

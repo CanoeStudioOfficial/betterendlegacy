@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "rotation=0": {
+      "model": "betterendforge:end_lotus_sign"
+    },
+    "rotation=1": {
+      "model": "betterendforge:end_lotus_sign"
+    },
+    "rotation=2": {
+      "model": "betterendforge:end_lotus_sign"
+    },
+    "rotation=3": {
+      "model": "betterendforge:end_lotus_sign"
+    },
+    "rotation=4": {
+      "model": "betterendforge:end_lotus_sign"
+    },
+    "rotation=5": {
+      "model": "betterendforge:end_lotus_sign"
+    },
+    "rotation=6": {
+      "model": "betterendforge:end_lotus_sign"
+    },
+    "rotation=7": {
+      "model": "betterendforge:end_lotus_sign"
+    },
+    "rotation=8": {
+      "model": "betterendforge:end_lotus_sign"
+    },
+    "rotation=9": {
+      "model": "betterendforge:end_lotus_sign"
+    },
+    "rotation=10": {
+      "model": "betterendforge:end_lotus_sign"
+    },
+    "rotation=11": {
+      "model": "betterendforge:end_lotus_sign"
+    },
+    "rotation=12": {
+      "model": "betterendforge:end_lotus_sign"
+    },
+    "rotation=13": {
+      "model": "betterendforge:end_lotus_sign"
+    },
+    "rotation=14": {
+      "model": "betterendforge:end_lotus_sign"
+    },
+    "rotation=15": {
+      "model": "betterendforge:end_lotus_sign"
+    }
+  }
+}

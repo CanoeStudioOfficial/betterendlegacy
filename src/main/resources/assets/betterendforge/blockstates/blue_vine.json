@@ -1,13 +1,13 @@
 {
   "variants": {
     "shape=top": {
-      "model": "betterendforge:block/blue_vine_top"
+      "model": "betterendforge:blue_vine_top"
     },
     "shape=middle": {
-      "model": "betterendforge:block/blue_vine"
+      "model": "betterendforge:blue_vine"
     },
     "shape=bottom": {
-      "model": "betterendforge:block/blue_vine_roots"
+      "model": "betterendforge:blue_vine_roots"
     }
   }
 }
