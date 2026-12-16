@@ -9,6 +9,8 @@ import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
@@ -43,5 +45,28 @@ public class NeedlegrassBlock extends BlockBush
 	public boolean isPassable(IBlockAccess worldIn, BlockPos pos)
 	{
 		return false;
+	}
+
+	/**
+	 * 与 26.3 的战利品表一致：只有精准采集才会掉落自身，并额外掉 0-2 根木棍。
+	 */
+	@Override
+	public void harvestBlock(World worldIn, EntityPlayer player, BlockPos pos, IBlockState state, net.minecraft.tileentity.TileEntity te, ItemStack stack)
+	{
+		if (!worldIn.isRemote && net.minecraft.enchantment.EnchantmentHelper.getEnchantmentLevel(net.minecraft.init.Enchantments.SILK_TOUCH, stack) > 0)
+		{
+			spawnAsEntity(worldIn, pos, new ItemStack(state.getBlock(), 1, 0));
+			int count = worldIn.rand.nextInt(3);
+			if (count > 0)
+			{
+				spawnAsEntity(worldIn, pos, new ItemStack(net.minecraft.init.Items.STICK, count, 0));
+			}
+		}
+	}
+
+	@Override
+	public int quantityDropped(java.util.Random random)
+	{
+		return 0;
 	}
 }

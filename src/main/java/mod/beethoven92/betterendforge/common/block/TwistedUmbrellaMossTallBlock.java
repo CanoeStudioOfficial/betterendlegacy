@@ -35,20 +35,12 @@ public class TwistedUmbrellaMossTallBlock extends DoublePlantBlock {
 		return state.getBlock() == ModBlocks.END_MOSS || state.getBlock() == ModBlocks.END_MYCELIUM || state.getBlock() == ModBlocks.JUNGLE_MOSS;
 	}
 
+	/**
+	 * 与 26.3 的战利品表一致：直接掉落 2 个扭曲高伞苔。
+	 */
+	@Override
 	public int quantityDropped(Random random)
 	{
-		return 0;
-	}
-
-	public void harvestBlock(World worldIn, EntityPlayer player, BlockPos pos, IBlockState state, @Nullable TileEntity te, ItemStack stack)
-	{
-		if (!worldIn.isRemote && stack.getItem() == Items.SHEARS)
-		{
-			spawnAsEntity(worldIn, pos, new ItemStack(state.getBlock(), 1, 0));
-		}
-		else
-		{
-			super.harvestBlock(worldIn, player, pos, state, te, stack);
-		}
+		return 2;
 	}
 }

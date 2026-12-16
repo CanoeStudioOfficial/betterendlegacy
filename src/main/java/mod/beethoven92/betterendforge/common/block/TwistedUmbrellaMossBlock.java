@@ -6,6 +6,7 @@ import mod.beethoven92.betterendforge.common.block.template.DoublePlantBlock;
 import mod.beethoven92.betterendforge.common.block.template.PlantBlock;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.util.BlockHelper;
+import mod.beethoven92.betterendforge.common.util.GrowthPlacer;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
@@ -59,24 +60,9 @@ public class TwistedUmbrellaMossBlock extends PlantBlock {
 	public void grow(World worldIn, Random rand, BlockPos pos, IBlockState state) {
 		int rot = rand.nextInt(4);
 		IBlockState bs = ModBlocks.TWISTED_UMBRELLA_MOSS_TALL.getDefaultState().withProperty(DoublePlantBlock.ROTATION, rot);
-		BlockHelper.setWithoutUpdate(worldIn, pos, bs);
-		BlockHelper.setWithoutUpdate(worldIn, pos.up(), bs.withProperty(DoublePlantBlock.TOP, true));
-	}
-
-	public int quantityDropped(Random random)
-	{
-		return 0;
-	}
-
-	public void harvestBlock(World worldIn, EntityPlayer player, BlockPos pos, IBlockState state, @Nullable TileEntity te, ItemStack stack)
-	{
-		if (!worldIn.isRemote && stack.getItem() == Items.SHEARS)
-		{
-			spawnAsEntity(worldIn, pos, new ItemStack(state.getBlock(), 1, 0));
-		}
-		else
-		{
-			super.harvestBlock(worldIn, player, pos, state, te, stack);
-		}
+		GrowthPlacer placer = new GrowthPlacer(worldIn);
+		placer.set(pos, bs);
+		placer.set(pos.up(), bs.withProperty(DoublePlantBlock.TOP, true));
+		placer.notifyNeighbours();
 	}
 }

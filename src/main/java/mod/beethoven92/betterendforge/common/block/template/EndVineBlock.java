@@ -149,13 +149,16 @@ public class EndVineBlock extends Block implements IGrowable, IShearable {
 
 	public void harvestBlock(World worldIn, EntityPlayer player, BlockPos pos, IBlockState state, @Nullable TileEntity te, ItemStack stack)
 	{
-		if (!worldIn.isRemote && stack.getItem() == Items.SHEARS)
+		if (worldIn.isRemote)
+		{
+			return;
+		}
+		boolean correctTool = stack.getItem() == Items.SHEARS
+				|| stack.getItem() instanceof net.minecraft.item.ItemHoe
+				|| net.minecraft.enchantment.EnchantmentHelper.getEnchantmentLevel(net.minecraft.init.Enchantments.SILK_TOUCH, stack) > 0;
+		if (correctTool)
 		{
 			spawnAsEntity(worldIn, pos, new ItemStack(state.getBlock(), 1, 0));
-		}
-		else
-		{
-			super.harvestBlock(worldIn, player, pos, state, te, stack);
 		}
 	}
 

@@ -823,37 +823,25 @@ public class ModBlocks {
 
     public static final Block BLOSSOM_BERRY = registerBlockWithDefaultItem("blossom_berry_seed", () -> new EndCropBlock(Material.PLANTS, PINK_MOSS){
         @Override
-        public List<ItemStack> getDrops(IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
-            if(state.getValue(EndCropBlock.AGE)==3){
-                ArrayList<ItemStack> drops = new ArrayList<>();
-                drops.add(new ItemStack(ModItems.BLOSSOM_BERRY, 1, 0));
-                return drops;
-            }
-            return super.getDrops(world, pos, state, fortune);
+        protected void addMatureDrops(net.minecraft.util.NonNullList<ItemStack> drops, int fortune) {
+            drops.add(new ItemStack(ModItems.BLOSSOM_BERRY, 1 + RANDOM.nextInt(2), 0));
+            drops.add(new ItemStack(this, 1 + RANDOM.nextInt(3), 0));
         }
     }.setHardness(0).setResistance(0).setTickRandomly(true));
 
     public static final Block AMBER_ROOT = registerBlockWithDefaultItem("amber_root_seed", () -> new EndCropBlock(Material.PLANTS, AMBER_MOSS){
         @Override
-        public List<ItemStack> getDrops(IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
-            if(state.getValue(EndCropBlock.AGE)==3){
-                ArrayList<ItemStack> drops = new ArrayList<>();
-                drops.add(new ItemStack(ModItems.AMBER_ROOT_RAW, 1, 0));
-                return drops;
-            }
-            return super.getDrops(world, pos, state, fortune);
+        protected void addMatureDrops(net.minecraft.util.NonNullList<ItemStack> drops, int fortune) {
+            drops.add(new ItemStack(ModItems.AMBER_ROOT_RAW, 1 + RANDOM.nextInt(2), 0));
+            drops.add(new ItemStack(this, 1 + RANDOM.nextInt(3), 0));
         }
     }.setHardness(0).setResistance(0).setTickRandomly(true));
 
     public static final Block CHORUS_MUSHROOM = registerBlockWithDefaultItem("chorus_mushroom_seed", () -> new EndCropBlock(Material.PLANTS, CHORUS_NYLIUM){
         @Override
-        public List<ItemStack> getDrops(IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
-            if(state.getValue(EndCropBlock.AGE)==3){
-                ArrayList<ItemStack> drops = new ArrayList<>();
-                drops.add(new ItemStack(ModItems.CHORUS_MUSHROOM_RAW, 1, 0));
-                return drops;
-            }
-            return super.getDrops(world, pos, state, fortune);
+        protected void addMatureDrops(net.minecraft.util.NonNullList<ItemStack> drops, int fortune) {
+            drops.add(new ItemStack(ModItems.CHORUS_MUSHROOM_RAW, 1 + RANDOM.nextInt(2), 0));
+            drops.add(new ItemStack(this, 1 + RANDOM.nextInt(3), 0));
         }
     }.setHardness(0).setResistance(0).setTickRandomly(true));
 
@@ -1026,7 +1014,7 @@ public class ModBlocks {
 
     public static final Block SMALL_AMARANITA_MUSHROOM = registerBlockWithDefaultItem("small_amaranita_mushroom", () -> new SmallAmaranitaBlock());
 
-    public static final Block LARGE_AMARANITA_MUSHROOM = registerBlock("large_amaranita_mushroom", () -> new LargeAmaranitaBlock(Material.PLANTS));
+    public static final Block LARGE_AMARANITA_MUSHROOM = registerBlockWithDefaultItem("large_amaranita_mushroom", () -> new LargeAmaranitaBlock(Material.PLANTS));
 
     public static final Block AMARANITA_STEM = registerBlockWithDefaultItem("amaranita_stem", () -> new BlockRotatedPillar(Material.WOOD, MapColor.LIME){
         @Override

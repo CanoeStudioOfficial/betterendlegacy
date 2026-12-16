@@ -69,20 +69,4 @@ public class BubbleCoralBlock extends UnderwaterPlantBlock
 		return 0;
 	}
 
-	public int quantityDropped(Random random)
-	{
-		return 0;
-	}
-
-	public void harvestBlock(World worldIn, EntityPlayer player, BlockPos pos, IBlockState state, @Nullable TileEntity te, ItemStack stack)
-	{
-		if (!worldIn.isRemote && stack.getItem() == Items.SHEARS)
-		{
-			spawnAsEntity(worldIn, pos, new ItemStack(state.getBlock(), 1, 0));
-		}
-		else
-		{
-			super.harvestBlock(worldIn, player, pos, state, te, stack);
-		}
-	}
 }

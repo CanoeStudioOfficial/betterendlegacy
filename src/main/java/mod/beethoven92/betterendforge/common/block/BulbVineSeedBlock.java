@@ -7,6 +7,7 @@ import mod.beethoven92.betterendforge.common.block.template.PlantBlockWithAge;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.init.ModTags;
 import mod.beethoven92.betterendforge.common.util.BlockHelper;
+import mod.beethoven92.betterendforge.common.util.GrowthPlacer;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBush;
 import net.minecraft.block.BlockLeaves;
@@ -50,12 +51,14 @@ public class BulbVineSeedBlock extends PlantBlockWithAge
 		int h = BlockHelper.downRay(world, pos, random.nextInt(24)) - 1;
 		if (h > 2)
 		{
-			BlockHelper.setWithoutUpdate(world, pos, ModBlocks.BULB_VINE.getDefaultState().withProperty(BlockProperties.TRIPLE_SHAPE, TripleShape.TOP));
+			GrowthPlacer placer = new GrowthPlacer(world);
+			placer.set(pos, ModBlocks.BULB_VINE.getDefaultState().withProperty(BlockProperties.TRIPLE_SHAPE, TripleShape.TOP));
 			for (int i = 1; i < h; i++)
 			{
-				BlockHelper.setWithoutUpdate(world, pos.down(i), ModBlocks.BULB_VINE.getDefaultState().withProperty(BlockProperties.TRIPLE_SHAPE, TripleShape.MIDDLE));
+				placer.set(pos.down(i), ModBlocks.BULB_VINE.getDefaultState().withProperty(BlockProperties.TRIPLE_SHAPE, TripleShape.MIDDLE));
 			}
-			BlockHelper.setWithoutUpdate(world, pos.down(h), ModBlocks.BULB_VINE.getDefaultState().withProperty(BlockProperties.TRIPLE_SHAPE, TripleShape.BOTTOM));
+			placer.set(pos.down(h), ModBlocks.BULB_VINE.getDefaultState().withProperty(BlockProperties.TRIPLE_SHAPE, TripleShape.BOTTOM));
+			placer.notifyNeighbours();
 		}
 	}
 
@@ -69,22 +72,5 @@ public class BulbVineSeedBlock extends PlantBlockWithAge
 	public boolean canUseBonemeal(World worldIn, Random rand, BlockPos pos, IBlockState state)
 	{
 		return true;
-	}
-
-	public int quantityDropped(Random random)
-	{
-		return 0;
-	}
-
-	public void harvestBlock(World worldIn, EntityPlayer player, BlockPos pos, IBlockState state, @Nullable TileEntity te, ItemStack stack)
-	{
-		if (!worldIn.isRemote && stack.getItem() == Items.SHEARS)
-		{
-			spawnAsEntity(worldIn, pos, new ItemStack(state.getBlock(), 1, 0));
-		}
-		else
-		{
-			super.harvestBlock(worldIn, player, pos, state, te, stack);
-		}
 	}
 }

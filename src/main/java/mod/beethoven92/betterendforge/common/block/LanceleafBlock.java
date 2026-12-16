@@ -13,6 +13,7 @@ import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
@@ -38,7 +39,7 @@ public class LanceleafBlock extends PlantBlock {
 	@Override
 	public boolean canPlaceBlockAt(World worldIn, BlockPos pos) {
 		IBlockState state = worldIn.getBlockState(pos);
-		PentaShape shape = state.getValue(SHAPE);
+		PentaShape shape = state.getBlock() == this ? state.getValue(SHAPE) : PentaShape.BOTTOM;
 		if (shape == PentaShape.TOP) {
 			return worldIn.getBlockState(pos.down()).getBlock() == this;
 		} else if (shape == PentaShape.BOTTOM) {
@@ -71,16 +72,19 @@ public class LanceleafBlock extends PlantBlock {
         return getDefaultState().withProperty(ROTATION, meta/5).withProperty(SHAPE, PentaShape.values()[meta%5]);
     }
 
+	/**
+	 * 与 26.3 的战利品表一致：最底部必掉 1 个种子，其余各节有 50% 概率掉 1 个种子。
+	 */
 	@Override
-	public int quantityDropped(Random p_149745_1_) {
-		return 2+p_149745_1_.nextInt(3);
+	public void getDrops(net.minecraft.util.NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
+		PentaShape shape = state.getValue(SHAPE);
+		if (shape == PentaShape.BOTTOM || RANDOM.nextBoolean()) {
+			drops.add(new ItemStack(ModBlocks.LANCELEAF_SEED));
+		}
 	}
 
 	@Override
-	public Item getItemDropped(IBlockState p_180660_1_, Random p_180660_2_, int p_180660_3_) {
-		if(p_180660_1_.getValue(SHAPE)==PentaShape.BOTTOM){
-			return Item.getItemFromBlock(ModBlocks.LANCELEAF_SEED);
-		}
-		return super.getItemDropped(p_180660_1_, p_180660_2_, p_180660_3_);
+	public ItemStack getPickBlock(IBlockState state, net.minecraft.util.math.RayTraceResult target, World world, BlockPos pos, net.minecraft.entity.player.EntityPlayer player) {
+		return new ItemStack(ModBlocks.LANCELEAF_SEED);
 	}
 }

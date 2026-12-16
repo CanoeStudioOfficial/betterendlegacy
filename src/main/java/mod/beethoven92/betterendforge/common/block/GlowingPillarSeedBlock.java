@@ -8,6 +8,7 @@ import mod.beethoven92.betterendforge.common.block.template.PlantBlock;
 import mod.beethoven92.betterendforge.common.block.template.PlantBlockWithAge;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.util.BlockHelper;
+import mod.beethoven92.betterendforge.common.util.GrowthPlacer;
 import mod.beethoven92.betterendforge.common.util.ModMathHelper;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBush;
@@ -37,13 +38,6 @@ public class GlowingPillarSeedBlock extends PlantBlockWithAge {
 	}
 
 	@Override
-	public void updateTick(World worldIn, BlockPos pos, IBlockState state, Random rand) {
-		if (!worldIn.isRemote) {
-			this.growAdult(worldIn, rand, pos);
-		}
-	}
-
-	@Override
 	public boolean canPlaceBlockAt(World worldIn, BlockPos pos) {
 		return worldIn.getBlockState(pos.down()).getBlock()==ModBlocks.AMBER_MOSS;
 	}
@@ -58,25 +52,37 @@ public class GlowingPillarSeedBlock extends PlantBlockWithAge {
 		MutableBlockPos mut = new MutableBlockPos(pos);
 		IBlockState roots = ModBlocks.GLOWING_PILLAR_ROOTS.getDefaultState();
 		if (height < 2) {
-			BlockHelper.setWithUpdate(world, mut, roots.withProperty(GlowingPillarRootsBlock.SHAPE, TripleShape.MIDDLE));
+			GrowthPlacer placer = new GrowthPlacer(world);
+			placer.set(mut, roots.withProperty(GlowingPillarRootsBlock.SHAPE, TripleShape.MIDDLE));
 			mut.move(EnumFacing.UP);
+			BlockPos lanternPos = mut.toImmutable();
+			placer.set(lanternPos, ModBlocks.GLOWING_PILLAR_LUMINOPHOR.getDefaultState().withProperty(BlockProperties.NATURAL, true));
+			placeLeaves(world, placer, lanternPos);
+			placer.notifyNeighbours();
 		} else {
-			BlockHelper.setWithUpdate(world, mut, roots.withProperty(GlowingPillarRootsBlock.SHAPE, TripleShape.BOTTOM));
+			GrowthPlacer placer = new GrowthPlacer(world);
+			placer.set(mut, roots.withProperty(GlowingPillarRootsBlock.SHAPE, TripleShape.BOTTOM));
 			mut.move(EnumFacing.UP);
-			BlockHelper.setWithUpdate(world, mut, roots.withProperty(GlowingPillarRootsBlock.SHAPE, TripleShape.TOP));
+			placer.set(mut, roots.withProperty(GlowingPillarRootsBlock.SHAPE, TripleShape.TOP));
 			mut.move(EnumFacing.UP);
+			BlockPos lanternPos = mut.toImmutable();
+			placer.set(lanternPos, ModBlocks.GLOWING_PILLAR_LUMINOPHOR.getDefaultState().withProperty(BlockProperties.NATURAL, true));
+			placeLeaves(world, placer, lanternPos);
+			placer.notifyNeighbours();
 		}
-		BlockHelper.setWithUpdate(world, mut, ModBlocks.GLOWING_PILLAR_LUMINOPHOR.getDefaultState().withProperty(BlockProperties.NATURAL, true));
+	}
+
+	private void placeLeaves(World world, GrowthPlacer placer, BlockPos pos) {
 		for (EnumFacing dir : EnumFacing.values()) {
-			BlockPos offsetPos = mut.offset(dir);
+			BlockPos offsetPos = pos.offset(dir);
 			if (world.isAirBlock(offsetPos)) {
-				BlockHelper.setWithUpdate(world, offsetPos, ModBlocks.GLOWING_PILLAR_LEAVES.getDefaultState().withProperty(FurBlock.FACING, dir));
+				placer.set(offsetPos, ModBlocks.GLOWING_PILLAR_LEAVES.getDefaultState().withProperty(FurBlock.FACING, dir));
 				world.scheduleUpdate(offsetPos, ModBlocks.GLOWING_PILLAR_LEAVES, 1);
 			}
 		}
-		mut.move(EnumFacing.UP);
-		if (world.isAirBlock(mut)) {
-			BlockHelper.setWithUpdate(world, mut, ModBlocks.GLOWING_PILLAR_LEAVES.getDefaultState().withProperty(FurBlock.FACING, EnumFacing.UP));
+		BlockPos up = pos.up();
+		if (world.isAirBlock(up)) {
+			placer.set(up, ModBlocks.GLOWING_PILLAR_LEAVES.getDefaultState().withProperty(FurBlock.FACING, EnumFacing.UP));
 		}
 	}
 
@@ -93,22 +99,5 @@ public class GlowingPillarSeedBlock extends PlantBlockWithAge {
 	@Override
 	public boolean canUseBonemeal(World worldIn, Random rand, BlockPos pos, IBlockState state) {
 		return true;
-	}
-
-	public int quantityDropped(Random random)
-	{
-		return 0;
-	}
-
-	public void harvestBlock(World worldIn, EntityPlayer player, BlockPos pos, IBlockState state, @Nullable TileEntity te, ItemStack stack)
-	{
-		if (!worldIn.isRemote && stack.getItem() == Items.SHEARS)
-		{
-			spawnAsEntity(worldIn, pos, new ItemStack(state.getBlock(), 1, 0));
-		}
-		else
-		{
-			super.harvestBlock(worldIn, player, pos, state, te, stack);
-		}
 	}
 }

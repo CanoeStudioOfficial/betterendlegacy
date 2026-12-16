@@ -3,53 +3,28 @@ package mod.beethoven92.betterendforge.common.block;
 import java.util.Random;
 
 import mod.beethoven92.betterendforge.common.block.BlockProperties.TripleShape;
+import mod.beethoven92.betterendforge.common.block.template.UnderwaterPlantBlockWithAge;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.init.ModTags;
+import mod.beethoven92.betterendforge.common.integration.WaterlogCompat;
 import mod.beethoven92.betterendforge.common.util.BlockHelper;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockBush;
-import net.minecraft.block.IGrowable;
+import mod.beethoven92.betterendforge.common.util.GrowthPlacer;
 import net.minecraft.block.material.Material;
-import net.minecraft.block.properties.IProperty;
-import net.minecraft.block.properties.PropertyInteger;
-import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
-import net.minecraft.init.Items;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.BlockPos.MutableBlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import net.minecraftforge.common.IPlantable;
-import net.minecraftforge.common.IShearable;
-import net.minecraftforge.fluids.Fluid;
 
-import com.canoestudio.retrofuturecore.waterlog.Waterloggable;
-import git.jbredwards.fluidlogged_api.api.block.IFluidloggable;
-
-import mod.beethoven92.betterendforge.common.integration.WaterlogCompat;
-
-import javax.annotation.Nullable;
-
-@net.minecraftforge.fml.common.Optional.InterfaceList({
-		@net.minecraftforge.fml.common.Optional.Interface(iface = "com.canoestudio.retrofuturecore.waterlog.Waterloggable", modid = "retrofuturecore", striprefs = true),
-		@net.minecraftforge.fml.common.Optional.Interface(iface = "git.jbredwards.fluidlogged_api.api.block.IFluidloggable", modid = "fluidlogged_api", striprefs = true)
-})
-public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantable, IShearable, Waterloggable, IFluidloggable
+public class EndLotusSeedBlock extends UnderwaterPlantBlockWithAge
 {
-	public static final PropertyInteger AGE = PropertyInteger.create("age", 0, 3);
 	private static final AxisAlignedBB SHAPE = new AxisAlignedBB(0.25D, 0.0D, 0.25D, 0.75D, 0.875D, 0.75D);
 
 	public EndLotusSeedBlock()
 	{
-		super(Material.PLANTS);
+		super();
 		this.setDefaultState(this.blockState.getBaseState().withProperty(AGE, 0));
 	}
 
@@ -60,62 +35,15 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 	}
 
 	@Override
-	protected BlockStateContainer createBlockState() {
-		return new BlockStateContainer(this, AGE);
-	}
-
-	@Override
-	public boolean canBlockStay(World worldIn, BlockPos pos, IBlockState state)
-	{
-		IBlockState down = worldIn.getBlockState(pos.down());
-		return isValidTerrain(down) && WaterlogCompat.hasWater(worldIn, pos);
-	}
-
-	@Override
-	public void onBlockPlacedBy(World worldIn, BlockPos currentPos, IBlockState stateIn, EntityLivingBase placer, ItemStack stack){
-		if (!this.canPlaceBlockAt(worldIn, currentPos)) {
-			worldIn.setBlockState(currentPos, Blocks.WATER.getDefaultState());
-		}
-	}
-
-	protected boolean isValidTerrain(IBlockState state)
+	protected boolean isTerrain(IBlockState state)
 	{
 		return ModTags.END_GROUND.contains(state.getBlock()) || state.getBlock() == ModBlocks.ENDSTONE_DUST;
 	}
 
 	@Override
-	public void randomTick(World worldIn, BlockPos pos, IBlockState state, Random random)
+	public void doGrow(World worldIn, Random rand, BlockPos pos)
 	{
-		grow(worldIn, random, pos, state);
-	}
-
-	@Override
-	public boolean canGrow(World worldIn, BlockPos pos, IBlockState state, boolean isClient)
-	{
-		return true;
-	}
-
-	@Override
-	public boolean canUseBonemeal(World worldIn, Random rand, BlockPos pos, IBlockState state)
-	{
-		return true;
-	}
-
-	@Override
-	public void grow(World worldIn, Random rand, BlockPos pos, IBlockState state)
-	{
-		if (rand.nextInt(4) == 0)
-		{
-			int age = state.getValue(AGE);
-			if (age < 3)
-			{
-				worldIn.setBlockState(pos, state.withProperty(AGE, age + 1));
-			}
-			else
-			{
-				generate(worldIn, rand, pos);
-			}
-		}
+		generate(worldIn, rand, pos);
 	}
 
 	public boolean searchForAirAbove(World worldIn, BlockPos pos)
@@ -132,6 +60,7 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 	{
 		if (searchForAirAbove(worldIn, pos))
 		{
+			GrowthPlacer placer = new GrowthPlacer(worldIn);
 			IBlockState startLeaf = ModBlocks.END_LOTUS_STEM.getDefaultState().withProperty(EndLotusStemBlock.LEAF, true);
 			// 1.12 的茎没有流体属性，原来这里的 withProperty(BlockLiquid.LEVEL, 0) 会直接抛
 			// IllegalArgumentException（LEVEL 不在茎的 state 容器里），导致莲花长大时崩溃。
@@ -139,12 +68,12 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 			IBlockState stem = ModBlocks.END_LOTUS_STEM.getDefaultState();
 			IBlockState flower = ModBlocks.END_LOTUS_FLOWER.getDefaultState();
 
-			worldIn.setBlockState(pos, roots, 3);
+			placer.set(pos, roots);
 			MutableBlockPos bpos = new MutableBlockPos(pos);
 			bpos.move(EnumFacing.UP);
 			while (WaterlogCompat.hasWaterSource(worldIn, bpos))
 			{
-				worldIn.setBlockState(bpos, stem, 3);
+				placer.set(bpos, stem);
 				bpos.move(EnumFacing.UP);
 			}
 
@@ -154,12 +83,12 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 			BlockPos leafCenter = bpos.toImmutable().offset(dir);
 			if (canGenerateLeaf(worldIn, leafCenter))
 			{
-				generateLeaf(worldIn, leafCenter);
-				worldIn.setBlockState(bpos, startLeaf.withProperty(EndLotusStemBlock.SHAPE, shape).withProperty(EndLotusStemBlock.FACING, dir), 3);
+				generateLeaf(placer, leafCenter);
+				placer.set(bpos, startLeaf.withProperty(EndLotusStemBlock.SHAPE, shape).withProperty(EndLotusStemBlock.FACING, dir));
 			}
 			else
 			{
-				worldIn.setBlockState(bpos, stem.withProperty(EndLotusStemBlock.SHAPE, shape), 3);
+				placer.set(bpos, stem.withProperty(EndLotusStemBlock.SHAPE, shape));
 			}
 
 			bpos.move(EnumFacing.UP);
@@ -168,13 +97,14 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 				if (!worldIn.isAirBlock(bpos))
 				{
 					bpos.move(EnumFacing.DOWN);
-					worldIn.setBlockState(bpos, flower, 3);
+					placer.set(bpos, flower);
 					bpos.move(EnumFacing.DOWN);
 					stem = worldIn.getBlockState(bpos);
-					worldIn.setBlockState(bpos, stem.withProperty(EndLotusStemBlock.SHAPE, TripleShape.TOP), 3);
+					placer.set(bpos, stem.withProperty(EndLotusStemBlock.SHAPE, TripleShape.TOP));
+					placer.notifyNeighbours();
 					return;
 				}
-				worldIn.setBlockState(bpos, stem, 3);
+				placer.set(bpos, stem);
 				bpos.move(EnumFacing.UP);
 			}
 
@@ -183,20 +113,21 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 				bpos.move(EnumFacing.DOWN);
 			}
 
-			worldIn.setBlockState(bpos, flower, 3);
+			placer.set(bpos, flower);
 			bpos.move(EnumFacing.DOWN);
 			stem = worldIn.getBlockState(bpos);
-			if (stem.getBlock()!=(ModBlocks.END_LOTUS_STEM))
+			if (stem.getBlock() != (ModBlocks.END_LOTUS_STEM))
 			{
 				stem = ModBlocks.END_LOTUS_STEM.getDefaultState();
 			}
 
-			if (worldIn.getBlockState(bpos.offset(dir)).getBlock()==(ModBlocks.END_LOTUS_LEAF))
+			if (worldIn.getBlockState(bpos.offset(dir)).getBlock() == (ModBlocks.END_LOTUS_LEAF))
 			{
 				stem = stem.withProperty(EndLotusStemBlock.LEAF, true).withProperty(EndLotusStemBlock.FACING, dir);
 			}
 
-			worldIn.setBlockState(bpos, stem.withProperty(EndLotusStemBlock.SHAPE, TripleShape.TOP), 3);
+			placer.set(bpos, stem.withProperty(EndLotusStemBlock.SHAPE, TripleShape.TOP));
+			placer.notifyNeighbours();
 		}
 	}
 
@@ -207,67 +138,33 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 		int count = 0;
 		for (int x = -1; x < 2; x++)
 		{
-			p.setPos(pos.getX() + x, p.getY(), p.getZ());
+			p.setPos(pos.getX() + x, p.getY(), pos.getZ());
 			for (int z = -1; z < 2; z++)
 			{
 				p.setPos(p.getX(), p.getY(), pos.getZ() + z);
-				if (world.isAirBlock(p) && !world.getBlockState(p.down()).getMaterial().isReplaceable())
+				if (world.isAirBlock(p) && world.getBlockState(p.down()).getMaterial().isLiquid())
 					count++;
 			}
 		}
 		return count == 9;
 	}
 
-	private void generateLeaf(World worldIn, BlockPos pos)
+	private void generateLeaf(GrowthPlacer placer, BlockPos pos)
 	{
 		MutableBlockPos p = new MutableBlockPos();
 		IBlockState leaf = ModBlocks.END_LOTUS_LEAF.getDefaultState();
-		worldIn.setBlockState(pos, leaf.withProperty(EndLotusLeafBlock.SHAPE, TripleShape.BOTTOM), 3);
+		placer.set(pos, leaf.withProperty(EndLotusLeafBlock.SHAPE, TripleShape.BOTTOM));
 
 		for (EnumFacing move : EnumFacing.Plane.HORIZONTAL)
 		{
-			worldIn.setBlockState(p.setPos(pos).move(move), leaf.withProperty(EndLotusLeafBlock.HORIZONTAL_FACING, move).withProperty(EndLotusLeafBlock.SHAPE, TripleShape.MIDDLE), 3);
+			placer.set(p.setPos(pos).move(move), leaf.withProperty(EndLotusLeafBlock.HORIZONTAL_FACING, move).withProperty(EndLotusLeafBlock.SHAPE, TripleShape.MIDDLE));
 		}
 
 		for (int i = 0; i < 4; i++)
 		{
 			EnumFacing d1 = BlockHelper.HORIZONTAL_DIRECTIONS[i];
 			EnumFacing d2 = BlockHelper.HORIZONTAL_DIRECTIONS[(i + 1) & 3];
-			worldIn.setBlockState(p.setPos(pos).move(d1).move(d2), leaf.withProperty(EndLotusLeafBlock.HORIZONTAL_FACING, d1).withProperty(EndLotusLeafBlock.SHAPE, TripleShape.TOP), 3);
+			placer.set(p.setPos(pos).move(d1).move(d2), leaf.withProperty(EndLotusLeafBlock.HORIZONTAL_FACING, d1).withProperty(EndLotusLeafBlock.SHAPE, TripleShape.TOP));
 		}
-	}
-
-
-	@Override public boolean isShearable(ItemStack item, IBlockAccess world, BlockPos pos) { return true; }
-	@Override
-	public java.util.List<ItemStack> onSheared(ItemStack item, IBlockAccess world, BlockPos pos, int fortune) {
-		return com.google.common.collect.Lists.newArrayList(new ItemStack(Item.getItemFromBlock(this)));
-	}
-
-	public int quantityDropped(Random random)
-	{
-		return 0;
-	}
-
-	public void harvestBlock(World worldIn, EntityPlayer player, BlockPos pos, IBlockState state, @Nullable TileEntity te, ItemStack stack)
-	{
-		if (!worldIn.isRemote && stack.getItem() == Items.SHEARS)
-		{
-			spawnAsEntity(worldIn, pos, new ItemStack(state.getBlock(), 1, 0));
-		}
-		else
-		{
-			super.harvestBlock(worldIn, player, pos, state, te, stack);
-		}
-	}
-
-	@Override
-	public int getMetaFromState(IBlockState state) {
-		return state.getValue(AGE);
-	}
-
-	@Override
-	public IBlockState getStateFromMeta(int meta) {
-		return getDefaultState().withProperty(AGE, meta & 3);
 	}
 }

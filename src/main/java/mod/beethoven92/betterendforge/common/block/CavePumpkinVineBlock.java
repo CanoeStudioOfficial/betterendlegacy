@@ -92,7 +92,10 @@ public class CavePumpkinVineBlock extends PlantBlockWithAge
 		{
 			return;
 		}
-		grow(worldIn, rand, pos, state);
+		if (rand.nextInt(4) == 0)
+		{
+			grow(worldIn, rand, pos, state);
+		}
 	}
 
 	// 26.3 的 updateShape：下方不再是洞穴南瓜时，茎回退到 age 1；失去天花板支撑则直接掉落

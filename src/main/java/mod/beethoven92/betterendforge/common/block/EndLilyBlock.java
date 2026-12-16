@@ -51,11 +51,12 @@ public class EndLilyBlock extends UnderwaterPlantBlock
 	@Override
 	public boolean canPlaceBlockAt(World worldIn, BlockPos pos) {
 		IBlockState state = worldIn.getBlockState(pos);
-		if (state.getValue(SHAPE) == TripleShape.TOP)
+		TripleShape shape = state.getBlock() == this ? state.getValue(SHAPE) : TripleShape.BOTTOM;
+		if (shape == TripleShape.TOP)
 		{
 			return worldIn.getBlockState(pos.down()).getBlock() == this;
 		}
-		else if (state.getValue(SHAPE) == TripleShape.BOTTOM)
+		else if (shape == TripleShape.BOTTOM)
 		{
 			return isTerrain(worldIn.getBlockState(pos.down()));
 		}
@@ -65,6 +66,13 @@ public class EndLilyBlock extends UnderwaterPlantBlock
 			IBlockState down = worldIn.getBlockState(pos.down());
 			return up.getBlock() == this && down.getBlock() == this;
 		}
+	}
+
+	@Override
+	protected IBlockState getInvalidReplacement(World worldIn, BlockPos pos, IBlockState state) {
+		return state.getBlock() == this && state.getValue(SHAPE) == TripleShape.TOP
+				? Blocks.AIR.getDefaultState()
+				: Blocks.WATER.getDefaultState();
 	}
 
 	@Override
@@ -92,31 +100,16 @@ public class EndLilyBlock extends UnderwaterPlantBlock
 //
 
 
+	/**
+	 * 与 26.3 的战利品表一致：只有最顶上一节掉落 1-2 片叶子 + 1-2 个种子，其余各节不掉落。
+	 */
 	@Override
-	public Item getItemDropped(IBlockState state, Random rand, int fortune) {
-		return ItemBlock.getItemFromBlock(ModBlocks.END_LILY_SEED);
-	}
-
-	public int quantityDropped(Random random)
-	{
-		return 0;
-	}
-
 	public void harvestBlock(World worldIn, EntityPlayer player, BlockPos pos, IBlockState state, @Nullable TileEntity te, ItemStack stack)
 	{
-		if (!worldIn.isRemote)
+		if (!worldIn.isRemote && state.getValue(EndLilyBlock.SHAPE) == TripleShape.TOP)
 		{
-			spawnAsEntity(worldIn, pos, new ItemStack(ModItems.END_LILY_LEAF, 1+worldIn.rand.nextInt(2), 0));
-			spawnAsEntity(worldIn, pos, new ItemStack(ModBlocks.END_LILY_SEED, 1+worldIn.rand.nextInt(2), 0));
-
-			if(state.getValue(EndLilyBlock.SHAPE)==TripleShape.TOP){
-				spawnAsEntity(worldIn, pos, new ItemStack(ModBlocks.END_LILY, 1, 0));
-				spawnAsEntity(worldIn, pos, new ItemStack(ModBlocks.END_LILY, 1, 0));
-			}
-		}
-		else
-		{
-			super.harvestBlock(worldIn, player, pos, state, te, stack);
+			spawnAsEntity(worldIn, pos, new ItemStack(ModItems.END_LILY_LEAF, 1 + worldIn.rand.nextInt(2), 0));
+			spawnAsEntity(worldIn, pos, new ItemStack(ModBlocks.END_LILY_SEED, 1 + worldIn.rand.nextInt(2), 0));
 		}
 	}
 

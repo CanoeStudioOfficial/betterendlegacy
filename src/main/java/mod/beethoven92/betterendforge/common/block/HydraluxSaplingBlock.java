@@ -6,7 +6,7 @@ import mod.beethoven92.betterendforge.common.block.BlockProperties.HydraluxShape
 import mod.beethoven92.betterendforge.common.block.template.PlantBlock;
 import mod.beethoven92.betterendforge.common.block.template.UnderwaterPlantBlockWithAge;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
-import mod.beethoven92.betterendforge.common.util.BlockHelper;
+import mod.beethoven92.betterendforge.common.util.GrowthPlacer;
 import mod.beethoven92.betterendforge.common.util.ModMathHelper;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyEnum;
@@ -33,12 +33,6 @@ public class HydraluxSaplingBlock extends UnderwaterPlantBlockWithAge {
 	}
 
 	@Override
-	public void updateTick(World worldIn, BlockPos pos, IBlockState state, Random rand) {
-		if (!worldIn.isRemote) {
-			this.doGrow(worldIn, rand, pos);
-		}
-	}
-
 	public void doGrow(World world, Random random, BlockPos pos) {
 		int h = ModMathHelper.randRange(4, 8, random);
 		MutableBlockPos mut = new MutableBlockPos(pos);
@@ -50,20 +44,22 @@ public class HydraluxSaplingBlock extends UnderwaterPlantBlockWithAge {
 			}
 		}
 
+		GrowthPlacer placer = new GrowthPlacer(world);
 		mut.setY(pos.getY());
 		IBlockState state = ModBlocks.HYDRALUX.getDefaultState();
-		BlockHelper.setWithoutUpdate(world, pos, state.withProperty(SHAPE, HydraluxShape.ROOTS));
+		placer.set(pos, state.withProperty(SHAPE, HydraluxShape.ROOTS));
 		for (int i = 1; i < h - 2; i++) {
 			mut.setY(pos.getY() + i);
-			BlockHelper.setWithoutUpdate(world, mut, state.withProperty(SHAPE, HydraluxShape.VINE));
+			placer.set(mut, state.withProperty(SHAPE, HydraluxShape.VINE));
 		}
 
 		mut.setY(mut.getY() + 1);
 		boolean big = random.nextBoolean();
-		BlockHelper.setWithoutUpdate(world, mut, state.withProperty(SHAPE, big ? HydraluxShape.FLOWER_BIG_BOTTOM : HydraluxShape.FLOWER_SMALL_BOTTOM));
+		placer.set(mut, state.withProperty(SHAPE, big ? HydraluxShape.FLOWER_BIG_BOTTOM : HydraluxShape.FLOWER_SMALL_BOTTOM));
 
 		mut.setY(mut.getY() + 1);
-		BlockHelper.setWithoutUpdate(world, mut, state.withProperty(SHAPE, big ? HydraluxShape.FLOWER_BIG_TOP : HydraluxShape.FLOWER_SMALL_TOP));
+		placer.set(mut, state.withProperty(SHAPE, big ? HydraluxShape.FLOWER_BIG_TOP : HydraluxShape.FLOWER_SMALL_TOP));
+		placer.notifyNeighbours();
 	}
 
 	@Override
@@ -79,22 +75,5 @@ public class HydraluxSaplingBlock extends UnderwaterPlantBlockWithAge {
 	@Override
 	public boolean canUseBonemeal(World worldIn, Random rand, BlockPos pos, IBlockState state) {
 		return true;
-	}
-
-	public int quantityDropped(Random random)
-	{
-		return 0;
-	}
-
-	public void harvestBlock(World worldIn, EntityPlayer player, BlockPos pos, IBlockState state, @Nullable TileEntity te, ItemStack stack)
-	{
-		if (!worldIn.isRemote && stack.getItem() == Items.SHEARS)
-		{
-			spawnAsEntity(worldIn, pos, new ItemStack(state.getBlock(), 1, 0));
-		}
-		else
-		{
-			super.harvestBlock(worldIn, player, pos, state, te, stack);
-		}
 	}
 }

@@ -100,12 +100,13 @@ public class SmallJellyshroomBlock extends AttachedBlock implements IGrowable {
 
 	@Override
 	public void grow(World worldIn, Random rand, BlockPos pos, IBlockState state) {
-		if (rand.nextInt(16) == 0) {
-			BlockHelper.setWithUpdate(worldIn, pos, Blocks.AIR.getDefaultState());
-			ModFeatures.JELLYSHROOM.generate(worldIn, rand, pos);
-		}
+		BlockHelper.setWithUpdate(worldIn, pos, Blocks.AIR.getDefaultState());
+		ModFeatures.JELLYSHROOM.generate(worldIn, rand, pos);
 	}
 
+	/**
+	 * 与 26.3 的战利品表一致：只有精准采集才会掉落自身。
+	 */
 	public int quantityDropped(Random random)
 	{
 		return 0;
@@ -113,13 +114,9 @@ public class SmallJellyshroomBlock extends AttachedBlock implements IGrowable {
 
 	public void harvestBlock(World worldIn, EntityPlayer player, BlockPos pos, IBlockState state, @Nullable TileEntity te, ItemStack stack)
 	{
-		if (!worldIn.isRemote && stack.getItem() == Items.SHEARS)
+		if (!worldIn.isRemote && net.minecraft.enchantment.EnchantmentHelper.getEnchantmentLevel(net.minecraft.init.Enchantments.SILK_TOUCH, stack) > 0)
 		{
 			spawnAsEntity(worldIn, pos, new ItemStack(state.getBlock(), 1, 0));
-		}
-		else
-		{
-			super.harvestBlock(worldIn, player, pos, state, te, stack);
 		}
 	}
 

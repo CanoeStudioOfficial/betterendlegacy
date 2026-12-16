@@ -29,21 +29,38 @@ public abstract class PlantBlockWithAge extends PlantBlock {
 
 	public abstract void growAdult(World world, Random random, BlockPos pos);
 
+	protected void advance(World worldIn, Random rand, BlockPos pos, IBlockState state) {
+		int age = state.getValue(AGE);
+		if (age < 3) {
+			worldIn.setBlockState(pos, state.withProperty(AGE, age + 1), 3);
+		} else {
+			growAdult(worldIn, rand, pos);
+		}
+	}
+
+	/**
+	 * 骨粉：直接推进到下一阶段，不再掷 1/4 的随机数。
+	 */
 	@Override
 	public void grow(World worldIn, Random rand, BlockPos pos, IBlockState state) {
-		if (rand.nextInt(4) == 0) {
-			int age = state.getValue(AGE);
-			if (age < 3) {
-				worldIn.setBlockState(pos, state.withProperty(AGE, age + 1));
-			} else {
-				growAdult(worldIn, rand, pos);
-			}
+		if (!worldIn.isAreaLoaded(pos, 1)) {
+			return;
 		}
+		advance(worldIn, rand, pos, state);
 	}
 
 	@Override
 	public void updateTick(World worldIn, BlockPos pos, IBlockState state, Random rand) {
-		grow(worldIn, rand, pos, state);
+		if (!worldIn.isAreaLoaded(pos, 1)) {
+			return;
+		}
+		if (!canPlaceBlockAt(worldIn, pos)) {
+			worldIn.setBlockState(pos, net.minecraft.init.Blocks.AIR.getDefaultState(), 3);
+			return;
+		}
+		if (rand.nextInt(4) == 0) {
+			advance(worldIn, rand, pos, state);
+		}
 	}
 
 	@Override

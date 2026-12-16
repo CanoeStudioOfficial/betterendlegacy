@@ -2,7 +2,7 @@ package mod.beethoven92.betterendforge.common.block;
 
 import java.util.Random;
 
-import mod.beethoven92.betterendforge.common.block.template.PlantBlock;
+import mod.beethoven92.betterendforge.common.block.template.UnderwaterPlantBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBush;
 import net.minecraft.block.material.Material;
@@ -13,7 +13,7 @@ import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
-public class PondAnemoneBlock extends PlantBlock {
+public class PondAnemoneBlock extends UnderwaterPlantBlock {
 	private static final AxisAlignedBB SHAPE = new AxisAlignedBB(2.0 / 16.0, 0.0, 2.0 / 16.0, 14.0 / 16.0, 14.0 / 16.0, 14.0 / 16.0);
 
 	public PondAnemoneBlock() {

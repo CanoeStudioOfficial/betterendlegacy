@@ -23,30 +23,55 @@ public abstract class UnderwaterPlantBlockWithAge extends UnderwaterPlantBlock
 
 	public abstract void doGrow(World world, Random random, BlockPos pos);
 
-	@Override
-	public void updateTick(World worldIn, BlockPos pos, IBlockState state, Random rand)
+	protected void advance(World worldIn, Random rand, BlockPos pos, IBlockState state)
 	{
-		if (rand.nextInt(4) == 0)
+		int age = state.getValue(AGE);
+		if (age < 3)
 		{
-			int age = state.getValue(AGE);
-			if (age < 3)
-			{
-				worldIn.setBlockState(pos, state.withProperty(AGE, age + 1));
-			}
-			else
-			{
-				doGrow(worldIn, rand, pos);
-			}
+			worldIn.setBlockState(pos, state.withProperty(AGE, age + 1), 3);
+		}
+		else
+		{
+			doGrow(worldIn, rand, pos);
 		}
 	}
 
 	@Override
-	public void randomDisplayTick(IBlockState state, World worldIn, BlockPos pos, Random random)
+	public void updateTick(World worldIn, BlockPos pos, IBlockState state, Random rand)
 	{
-		if (canGrow(worldIn, pos, state, false))
+		if (!validateSurvival(worldIn, pos, state))
 		{
-			updateTick(worldIn, pos, state, random);
+			return;
 		}
+		if (rand.nextInt(4) == 0)
+		{
+			advance(worldIn, rand, pos, state);
+		}
+	}
+
+	@Override
+	public boolean canGrow(World worldIn, BlockPos pos, IBlockState state, boolean isClient)
+	{
+		return true;
+	}
+
+	@Override
+	public boolean canUseBonemeal(World worldIn, Random rand, BlockPos pos, IBlockState state)
+	{
+		return true;
+	}
+
+	/**
+	 * 骨粉：直接推进一个年龄阶段，不再受 1/4 随机数影响。
+	 */
+	@Override
+	public void grow(World worldIn, Random rand, BlockPos pos, IBlockState state)
+	{
+		if (!worldIn.isAreaLoaded(pos, 1) || !validateSurvival(worldIn, pos, state))
+		{
+			return;
+		}
+		advance(worldIn, rand, pos, state);
 	}
 
 	@Override

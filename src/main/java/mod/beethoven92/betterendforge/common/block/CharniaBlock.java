@@ -28,30 +28,13 @@ public class CharniaBlock extends UnderwaterPlantBlock {
 
 	@Override
 	public boolean canBlockStay(World worldIn, BlockPos pos, IBlockState state) {
-		return this.canSustainBush(worldIn.getBlockState(pos.down()))
+		return this.isTerrain(worldIn.getBlockState(pos.down()))
 				&& WaterlogCompat.hasWater(worldIn, pos);
 	}
 
 	@Override
 	public boolean canPlaceBlockAt(World worldIn, BlockPos pos) {
-		return this.canBlockStay((World) worldIn, pos, worldIn.getBlockState(pos));
-	}
-
-	public int quantityDropped(Random random)
-	{
-		return 0;
-	}
-
-	public void harvestBlock(World worldIn, EntityPlayer player, BlockPos pos, IBlockState state, @Nullable TileEntity te, ItemStack stack)
-	{
-		if (!worldIn.isRemote && stack.getItem() == Items.SHEARS)
-		{
-			spawnAsEntity(worldIn, pos, new ItemStack(state.getBlock(), 1, 0));
-		}
-		else
-		{
-			super.harvestBlock(worldIn, player, pos, state, te, stack);
-		}
+		return this.canBlockStay(worldIn, pos, worldIn.getBlockState(pos));
 	}
 
 	@Override

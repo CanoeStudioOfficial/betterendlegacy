@@ -6,6 +6,7 @@ import mod.beethoven92.betterendforge.common.block.BlockProperties.PentaShape;
 import mod.beethoven92.betterendforge.common.block.template.PlantBlockWithAge;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.util.BlockHelper;
+import mod.beethoven92.betterendforge.common.util.GrowthPlacer;
 import mod.beethoven92.betterendforge.common.util.ModMathHelper;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -37,13 +38,15 @@ public class LanceleafSeedBlock extends PlantBlockWithAge {
 		int rotation = random.nextInt(3);
 		MutableBlockPos mut = new MutableBlockPos(pos);
 		IBlockState plant = ModBlocks.LANCELEAF.getDefaultState().withProperty(LanceleafBlock.ROTATION, rotation);
-		BlockHelper.setWithUpdate(world, mut, plant.withProperty(BlockProperties.PENTA_SHAPE, PentaShape.BOTTOM));
-		BlockHelper.setWithUpdate(world, mut.move(EnumFacing.UP), plant.withProperty(BlockProperties.PENTA_SHAPE, PentaShape.PRE_BOTTOM));
+		GrowthPlacer placer = new GrowthPlacer(world);
+		placer.set(mut, plant.withProperty(BlockProperties.PENTA_SHAPE, PentaShape.BOTTOM));
+		placer.set(mut.move(EnumFacing.UP), plant.withProperty(BlockProperties.PENTA_SHAPE, PentaShape.PRE_BOTTOM));
 		for (int i = 2; i < height - 2; i++) {
-			BlockHelper.setWithUpdate(world, mut.move(EnumFacing.UP), plant.withProperty(BlockProperties.PENTA_SHAPE, PentaShape.MIDDLE));
+			placer.set(mut.move(EnumFacing.UP), plant.withProperty(BlockProperties.PENTA_SHAPE, PentaShape.MIDDLE));
 		}
-		BlockHelper.setWithUpdate(world, mut.move(EnumFacing.UP), plant.withProperty(BlockProperties.PENTA_SHAPE, PentaShape.PRE_TOP));
-		BlockHelper.setWithUpdate(world, mut.move(EnumFacing.UP), plant.withProperty(BlockProperties.PENTA_SHAPE, PentaShape.TOP));
+		placer.set(mut.move(EnumFacing.UP), plant.withProperty(BlockProperties.PENTA_SHAPE, PentaShape.PRE_TOP));
+		placer.set(mut.move(EnumFacing.UP), plant.withProperty(BlockProperties.PENTA_SHAPE, PentaShape.TOP));
+		placer.notifyNeighbours();
 	}
 
 	@Override
@@ -61,22 +64,5 @@ public class LanceleafSeedBlock extends PlantBlockWithAge {
 	public boolean canUseBonemeal(World worldIn, Random rand, BlockPos pos, IBlockState state)
 	{
 		return true;
-	}
-
-	public int quantityDropped(Random random)
-	{
-		return 0;
-	}
-
-	public void harvestBlock(World worldIn, EntityPlayer player, BlockPos pos, IBlockState state, @Nullable TileEntity te, ItemStack stack)
-	{
-		if (!worldIn.isRemote && stack.getItem() == Items.SHEARS)
-		{
-			spawnAsEntity(worldIn, pos, new ItemStack(state.getBlock(), 1, 0));
-		}
-		else
-		{
-			super.harvestBlock(worldIn, player, pos, state, te, stack);
-		}
 	}
 }

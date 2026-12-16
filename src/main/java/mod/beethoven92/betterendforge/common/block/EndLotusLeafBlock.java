@@ -75,23 +75,6 @@ public class EndLotusLeafBlock extends Block implements IShearable
 		return com.google.common.collect.Lists.newArrayList(new ItemStack(Item.getItemFromBlock(this)));
 	}
 
-	public int quantityDropped(Random random)
-	{
-		return 0;
-	}
-
-	public void harvestBlock(World worldIn, EntityPlayer player, BlockPos pos, IBlockState state, @Nullable TileEntity te, ItemStack stack)
-	{
-		if (!worldIn.isRemote && stack.getItem() == Items.SHEARS)
-		{
-			spawnAsEntity(worldIn, pos, new ItemStack(state.getBlock(), 1, 0));
-		}
-		else
-		{
-			super.harvestBlock(worldIn, player, pos, state, te, stack);
-		}
-	}
-
 	/** 水平朝向 4 种 × SHAPE 3 种 = 12 种组合，可以完整放进 4 位 metadata。 */
 	@Override
 	public int getMetaFromState(IBlockState state) {

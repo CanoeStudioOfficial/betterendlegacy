@@ -52,7 +52,7 @@ public class LargeAmaranitaBlock extends PlantBlock {
 	@Override
 	public boolean canPlaceBlockAt(World worldIn, BlockPos pos) {
 		IBlockState state = worldIn.getBlockState(pos);
-		TripleShape shape = state.getValue(SHAPE);
+		TripleShape shape = state.getBlock() == this ? state.getValue(SHAPE) : TripleShape.BOTTOM;
 		if (shape == TripleShape.BOTTOM) {
 			return isTerrain(worldIn.getBlockState(pos.down())) && worldIn.getBlockState(pos.up()).getBlock() == this;
 		} else if (shape == TripleShape.TOP) {
@@ -84,23 +84,6 @@ public class LargeAmaranitaBlock extends PlantBlock {
 	@Override
 	public boolean canUseBonemeal(World worldIn, Random rand, BlockPos pos, IBlockState state) {
 		return false;
-	}
-
-	public int quantityDropped(Random random)
-	{
-		return 0;
-	}
-
-	public void harvestBlock(World worldIn, EntityPlayer player, BlockPos pos, IBlockState state, @Nullable TileEntity te, ItemStack stack)
-	{
-		if (!worldIn.isRemote && stack.getItem() == Items.SHEARS)
-		{
-			spawnAsEntity(worldIn, pos, new ItemStack(state.getBlock(), 1, 0));
-		}
-		else
-		{
-			super.harvestBlock(worldIn, player, pos, state, te, stack);
-		}
 	}
 
 	@Override

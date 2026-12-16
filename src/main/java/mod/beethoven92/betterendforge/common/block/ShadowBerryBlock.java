@@ -28,12 +28,8 @@ public class ShadowBerryBlock extends EndCropBlock {
     }
 
     @Override
-    public List<ItemStack> getDrops(IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
-        if (state.getValue(EndCropBlock.AGE) == 3) {
-            ArrayList<ItemStack> drops = new ArrayList<>();
-            drops.add(new ItemStack(ModItems.SHADOW_BERRY_RAW, 1, 0));
-            return drops;
-        }
-        return super.getDrops(world, pos, state, fortune);
+    protected void addMatureDrops(net.minecraft.util.NonNullList<ItemStack> drops, int fortune) {
+        drops.add(new ItemStack(ModItems.SHADOW_BERRY_RAW, 1 + RANDOM.nextInt(2), 0));
+        drops.add(new ItemStack(this, 1 + RANDOM.nextInt(3), 0));
     }
 }

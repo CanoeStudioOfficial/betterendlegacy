@@ -30,21 +30,13 @@ public class UmbrellaMossTallBlock extends DoublePlantBlock {
 		return state.getBlock() == ModBlocks.END_MOSS || state.getBlock() == ModBlocks.END_MYCELIUM;
 	}
 
+	/**
+	 * 与 26.3 的战利品表一致：直接掉落 2 个高伞苔。
+	 */
+	@Override
 	public int quantityDropped(Random random)
 	{
-		return 0;
-	}
-
-	public void harvestBlock(World worldIn, EntityPlayer player, BlockPos pos, IBlockState state, @Nullable TileEntity te, ItemStack stack)
-	{
-		if (!worldIn.isRemote && stack.getItem() == Items.SHEARS)
-		{
-			spawnAsEntity(worldIn, pos, new ItemStack(ModBlocks.UMBRELLA_MOSS_TALL, 1, 0));
-		}
-		else
-		{
-			super.harvestBlock(worldIn, player, pos, state, te, stack);
-		}
+		return 2;
 	}
 
 	@Override

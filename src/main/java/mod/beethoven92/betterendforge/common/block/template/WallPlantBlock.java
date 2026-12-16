@@ -108,6 +108,14 @@ public class WallPlantBlock extends PlantBlock
 	@Override
 	public IBlockState getStateForPlacement(World worldIn, BlockPos pos, EnumFacing facing, float hitX, float hitY, float hitZ, int meta, net.minecraft.entity.EntityLivingBase placer)
 	{
+		if (!facing.getAxis().isHorizontal()) {
+			for (EnumFacing horizontal : EnumFacing.HORIZONTALS) {
+				if (canPlaceBlock(worldIn, pos, horizontal)) {
+					return this.getDefaultState().withProperty(FACING, horizontal);
+				}
+			}
+			facing = EnumFacing.NORTH;
+		}
 		return this.getDefaultState().withProperty(FACING, facing);
 	}
 
@@ -144,7 +152,7 @@ public class WallPlantBlock extends PlantBlock
 	@Override
 	public void neighborChanged(IBlockState state, World worldIn, BlockPos pos, Block blockIn, BlockPos fromPos)
 	{
-		if (!this.canPlaceBlockAt(worldIn, pos))
+		if (!this.isValidPosition(state, worldIn, pos))
 		{
 			worldIn.setBlockToAir(pos);
 		}
@@ -155,23 +163,6 @@ public class WallPlantBlock extends PlantBlock
 	{
 		super.onBlockHarvested(worldIn, pos, state, player);
 		worldIn.notifyNeighborsOfStateChange(pos, Blocks.AIR, false);
-	}
-
-	public int quantityDropped(Random random)
-	{
-		return 0;
-	}
-
-	public void harvestBlock(World worldIn, EntityPlayer player, BlockPos pos, IBlockState state, @Nullable TileEntity te, ItemStack stack)
-	{
-		if (!worldIn.isRemote && stack.getItem() == Items.SHEARS)
-		{
-			spawnAsEntity(worldIn, pos, new ItemStack(state.getBlock(), 1, 0));
-		}
-		else
-		{
-			super.harvestBlock(worldIn, player, pos, state, te, stack);
-		}
 	}
 
 	@Override

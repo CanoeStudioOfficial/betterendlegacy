@@ -66,6 +66,36 @@ public class UnderwaterPlantBlock extends BlockBush implements IGrowable, IShear
 	}
 
 	@Override
+	public void neighborChanged(IBlockState state, World worldIn, BlockPos pos, Block blockIn, BlockPos fromPos) {
+		validateSurvival(worldIn, pos, state);
+	}
+
+	@Override
+	public void updateTick(World worldIn, BlockPos pos, IBlockState state, Random rand) {
+		validateSurvival(worldIn, pos, state);
+	}
+
+	@Override
+	protected void checkAndDropBlock(World worldIn, BlockPos pos, IBlockState state) {
+		// 存活校验交给 validateSurvival，避免 BlockBush 默认用草/泥土规则把末地水下植物全部破坏
+	}
+
+	protected boolean validateSurvival(World worldIn, BlockPos pos, IBlockState state) {
+		if (worldIn.isRemote || !worldIn.isAreaLoaded(pos, 1)) {
+			return true;
+		}
+		if (!this.canPlaceBlockAt(worldIn, pos)) {
+			worldIn.setBlockState(pos, getInvalidReplacement(worldIn, pos, state), 3);
+			return false;
+		}
+		return true;
+	}
+
+	protected IBlockState getInvalidReplacement(World worldIn, BlockPos pos, IBlockState state) {
+		return Blocks.WATER.getDefaultState();
+	}
+
+	@Override
 	public boolean canGrow(World worldIn, BlockPos pos, IBlockState state, boolean isClient) {
 		return false;
 	}

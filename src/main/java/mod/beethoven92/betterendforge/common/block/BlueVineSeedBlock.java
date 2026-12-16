@@ -7,6 +7,7 @@ import mod.beethoven92.betterendforge.common.block.template.FurBlock;
 import mod.beethoven92.betterendforge.common.block.template.PlantBlockWithAge;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.util.BlockHelper;
+import mod.beethoven92.betterendforge.common.util.GrowthPlacer;
 import mod.beethoven92.betterendforge.common.util.ModMathHelper;
 import mod.beethoven92.betterendforge.common.world.feature.GiganticAmaranitaFeature;
 import net.minecraft.block.Block;
@@ -43,30 +44,32 @@ public class BlueVineSeedBlock extends PlantBlockWithAge
 		{
 			return;
 		}
-		BlockHelper.setWithoutUpdate(world, pos, ModBlocks.BLUE_VINE.getDefaultState().withProperty(BlockProperties.TRIPLE_SHAPE, TripleShape.BOTTOM));
+		GrowthPlacer placer = new GrowthPlacer(world);
+		placer.set(pos, ModBlocks.BLUE_VINE.getDefaultState().withProperty(BlockProperties.TRIPLE_SHAPE, TripleShape.BOTTOM));
 		for (int i = 1; i < height; i++)
 		{
-			BlockHelper.setWithoutUpdate(world, pos.up(i), ModBlocks.BLUE_VINE.getDefaultState().withProperty(BlockProperties.TRIPLE_SHAPE, TripleShape.MIDDLE));
+			placer.set(pos.up(i), ModBlocks.BLUE_VINE.getDefaultState().withProperty(BlockProperties.TRIPLE_SHAPE, TripleShape.MIDDLE));
 		}
-		BlockHelper.setWithoutUpdate(world, pos.up(height), ModBlocks.BLUE_VINE.getDefaultState().withProperty(BlockProperties.TRIPLE_SHAPE, TripleShape.TOP));
-		placeLantern(world, pos.up(height + 1));
+		placer.set(pos.up(height), ModBlocks.BLUE_VINE.getDefaultState().withProperty(BlockProperties.TRIPLE_SHAPE, TripleShape.TOP));
+		placeLantern(world, pos.up(height + 1), placer);
+		placer.notifyNeighbours();
 	}
 
-	private void placeLantern(World world, BlockPos pos)
+	private void placeLantern(World world, BlockPos pos, GrowthPlacer placer)
 	{
-		BlockHelper.setWithoutUpdate(world, pos, ModBlocks.BLUE_VINE_LANTERN.getDefaultState().withProperty(BlueVineLanternBlock.NATURAL, true));
+		placer.set(pos, ModBlocks.BLUE_VINE_LANTERN.getDefaultState().withProperty(BlueVineLanternBlock.NATURAL, true));
 		for (EnumFacing dir : EnumFacing.HORIZONTALS)
 		{
 			BlockPos p = pos.offset(dir);
 			if (world.isAirBlock(p))
 			{
-				BlockHelper.setWithoutUpdate(world, p, ModBlocks.BLUE_VINE_FUR.getDefaultState().withProperty(FurBlock.FACING, dir));
+				placer.set(p, ModBlocks.BLUE_VINE_FUR.getDefaultState().withProperty(FurBlock.FACING, dir));
 				world.scheduleUpdate(p, ModBlocks.BLUE_VINE_FUR, 1);
 			}
 		}
 		if (world.isAirBlock(pos.up()))
 		{
-			BlockHelper.setWithoutUpdate(world, pos.up(), ModBlocks.BLUE_VINE_FUR.getDefaultState().withProperty(FurBlock.FACING, EnumFacing.UP));
+			placer.set(pos.up(), ModBlocks.BLUE_VINE_FUR.getDefaultState().withProperty(FurBlock.FACING, EnumFacing.UP));
 			world.scheduleUpdate(pos.up(), ModBlocks.BLUE_VINE_FUR, 1);
 		}
 	}
@@ -104,22 +107,5 @@ public class BlueVineSeedBlock extends PlantBlockWithAge
 	public int getMetaFromState(IBlockState state)
 	{
 		return state.getValue(AGE);
-	}
-
-	public int quantityDropped(Random random)
-	{
-		return 0;
-	}
-
-	public void harvestBlock(World worldIn, EntityPlayer player, BlockPos pos, IBlockState state, @Nullable TileEntity te, ItemStack stack)
-	{
-		if (!worldIn.isRemote && stack.getItem() == Items.SHEARS)
-		{
-			spawnAsEntity(worldIn, pos, new ItemStack(state.getBlock(), 1, 0));
-		}
-		else
-		{
-			super.harvestBlock(worldIn, player, pos, state, te, stack);
-		}
 	}
 }

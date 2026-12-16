@@ -51,7 +51,7 @@ public class LumecornBlock extends Block {
 	@Override
 	public boolean canPlaceBlockAt(World worldIn, BlockPos pos) {
 		IBlockState state = worldIn.getBlockState(pos);
-		LumecornShape shape = state.getValue(SHAPE);
+		LumecornShape shape = state.getBlock() == this ? state.getValue(SHAPE) : LumecornShape.BOTTOM_BIG;
 		if (shape == LumecornShape.BOTTOM_BIG || shape == LumecornShape.BOTTOM_SMALL) {
 			return ModTags.END_GROUND.contains(worldIn.getBlockState(pos.down()).getBlock());
 		} else if (shape == LumecornShape.LIGHT_TOP) {
@@ -96,20 +96,17 @@ public class LumecornBlock extends Block {
 		return false;
 	}
 
+	/**
+	 * 与 26.3 的战利品表一致：下面三节掉 1-2 个种子；其余各节有 50% 概率掉 1 个玉米棒。
+	 */
 	@Override
-	public void getDrops(NonNullList<ItemStack> p_getDrops_1_, IBlockAccess p_getDrops_2_, BlockPos p_getDrops_3_, IBlockState p_getDrops_4_, int p_getDrops_5_) {
-		super.getDrops(p_getDrops_1_, p_getDrops_2_, p_getDrops_3_, p_getDrops_4_, p_getDrops_5_);
-	}
-
-	@Override
-	public Item getItemDropped(IBlockState p_180660_1_, Random p_180660_2_, int p_180660_3_) {
-		if(p_180660_1_.getValue(SHAPE)!=LumecornShape.BOTTOM_SMALL && p_180660_1_.getValue(SHAPE)!=LumecornShape.BOTTOM_BIG && p_180660_1_.getValue(SHAPE)!=LumecornShape.MIDDLE){
-			return ModItems.LUMECORN_ROD;
+	public void getDrops(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
+		LumecornShape shape = state.getValue(SHAPE);
+		if (shape == LumecornShape.BOTTOM_SMALL || shape == LumecornShape.BOTTOM_BIG || shape == LumecornShape.MIDDLE) {
+			drops.add(new ItemStack(ModBlocks.LUMECORN_SEED, 1 + RANDOM.nextInt(2)));
+		} else if (RANDOM.nextBoolean()) {
+			drops.add(new ItemStack(ModItems.LUMECORN_ROD));
 		}
-		if(p_180660_2_.nextInt(2)==0){
-			return Item.getItemFromBlock(ModBlocks.LUMECORN_SEED);
-		}
-		return super.getItemDropped(p_180660_1_, p_180660_2_, p_180660_3_);
 	}
 
 	/** 与 26.3 的 getCloneItemStack 一致：底部/中段选取种子，发光的上段选取荧光玉米棒。 */

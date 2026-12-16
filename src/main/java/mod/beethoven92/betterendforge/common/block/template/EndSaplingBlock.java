@@ -47,7 +47,21 @@ public abstract class EndSaplingBlock extends BlockBush implements IGrowable {
 
 	@Override
 	public void updateTick(World worldIn, BlockPos pos, IBlockState state, Random rand) {
-		grow(worldIn, rand, pos, state);
+		if (!worldIn.isAreaLoaded(pos, 1)) {
+			return;
+		}
+		if (!canBlockStay(worldIn, pos, state)) {
+			dropBlockAsItem(worldIn, pos, state, 0);
+			worldIn.setBlockState(pos, Blocks.AIR.getDefaultState(), 3);
+			return;
+		}
+		if (rand.nextInt(7) == 0) {
+			growTree(worldIn, rand, pos);
+		}
+	}
+
+	private void growTree(World worldIn, Random rand, BlockPos pos) {
+		getFeature().generate(worldIn, rand, pos);
 	}
 
 	@Override
@@ -65,11 +79,15 @@ public abstract class EndSaplingBlock extends BlockBush implements IGrowable {
 		return true;
 	}
 
+	/**
+	 * 骨粉：必定长成树，不再掷 1/16 的随机数。
+	 */
 	@Override
 	public void grow(World worldIn, Random rand, BlockPos pos, IBlockState state) {
-		if (rand.nextInt(16) == 0) {
-			getFeature().generate(worldIn, rand, pos);
+		if (!worldIn.isAreaLoaded(pos, 1)) {
+			return;
 		}
+		growTree(worldIn, rand, pos);
 	}
 
 	@Override

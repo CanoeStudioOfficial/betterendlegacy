@@ -7,7 +7,7 @@ import java.util.Random;
 import mod.beethoven92.betterendforge.common.block.BlockProperties.TripleShape;
 import mod.beethoven92.betterendforge.common.block.template.UnderwaterPlantBlockWithAge;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
-import mod.beethoven92.betterendforge.common.util.BlockHelper;
+import mod.beethoven92.betterendforge.common.util.GrowthPlacer;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
@@ -28,14 +28,16 @@ public class EndLilySeedBlock extends UnderwaterPlantBlockWithAge
 	{
 		if (searchForAirAbove(world, pos))
 		{
-			BlockHelper.setWithoutUpdate(world, pos, ModBlocks.END_LILY.getDefaultState().withProperty(EndLilyBlock.SHAPE, TripleShape.BOTTOM));
+			GrowthPlacer placer = new GrowthPlacer(world);
+			placer.set(pos, ModBlocks.END_LILY.getDefaultState().withProperty(EndLilyBlock.SHAPE, TripleShape.BOTTOM));
 			BlockPos up = pos.up();
 			while (WaterlogCompat.hasWaterSource(world, up))
 			{
-				BlockHelper.setWithoutUpdate(world, up, ModBlocks.END_LILY.getDefaultState().withProperty(EndLilyBlock.SHAPE, TripleShape.MIDDLE));
+				placer.set(up, ModBlocks.END_LILY.getDefaultState().withProperty(EndLilyBlock.SHAPE, TripleShape.MIDDLE));
 				up = up.up();
 			}
-			BlockHelper.setWithoutUpdate(world, up, ModBlocks.END_LILY.getDefaultState().withProperty(EndLilyBlock.SHAPE, TripleShape.TOP));
+			placer.set(up, ModBlocks.END_LILY.getDefaultState().withProperty(EndLilyBlock.SHAPE, TripleShape.TOP));
+			placer.notifyNeighbours();
 		}
 	}
 
@@ -59,22 +61,5 @@ public class EndLilySeedBlock extends UnderwaterPlantBlockWithAge
 	public boolean canUseBonemeal(World worldIn, Random rand, BlockPos pos, IBlockState state)
 	{
 		return true;
-	}
-
-	public int quantityDropped(Random random)
-	{
-		return 0;
-	}
-
-	public void harvestBlock(World worldIn, EntityPlayer player, BlockPos pos, IBlockState state, @Nullable TileEntity te, ItemStack stack)
-	{
-		if (!worldIn.isRemote && stack.getItem() == Items.SHEARS)
-		{
-			spawnAsEntity(worldIn, pos, new ItemStack(state.getBlock(), 1, 0));
-		}
-		else
-		{
-			super.harvestBlock(worldIn, player, pos, state, te, stack);
-		}
 	}
 }

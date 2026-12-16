@@ -50,13 +50,15 @@ public class UnderwaterWallPlantBlock extends WallPlantBlock implements Waterlog
 	@Override
 	public IBlockState getStateFromMeta(int meta)
 	{
-		return this.getDefaultState().withProperty(WATERLOGGED, (meta & 1) != 0);
+		return this.getDefaultState()
+				.withProperty(WATERLOGGED, (meta & 1) != 0)
+				.withProperty(FACING, EnumFacing.byHorizontalIndex((meta >> 1) & 3));
 	}
 
 	@Override
 	public int getMetaFromState(IBlockState state)
 	{
-		return state.getValue(WATERLOGGED) ? 1 : 0;
+		return (state.getValue(WATERLOGGED) ? 1 : 0) | (state.getValue(FACING).getHorizontalIndex() << 1);
 	}
 
 	@Override
@@ -68,7 +70,7 @@ public class UnderwaterWallPlantBlock extends WallPlantBlock implements Waterlog
 	@Override
 	public void neighborChanged(IBlockState state, World worldIn, BlockPos pos, Block blockIn, BlockPos fromPos)
 	{
-		if (!this.canPlaceBlockAt(worldIn, pos))
+		if (!this.isValidPosition(state, worldIn, pos))
 		{
 			worldIn.setBlockToAir(pos);
 		}
