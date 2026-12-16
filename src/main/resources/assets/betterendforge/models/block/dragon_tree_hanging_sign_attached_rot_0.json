@@ -1,0 +1,7 @@
+{
+  "parent": "betterendforge:block/hanging_sign_attached_template",
+  "textures": {
+    "all": "betterendforge:block/dragon_tree_hanging_sign",
+    "particle": "betterendforge:block/dragon_tree_stripped_log_side"
+  }
+}

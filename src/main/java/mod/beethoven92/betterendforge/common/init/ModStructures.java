@@ -28,6 +28,11 @@ public class ModStructures
 		registry.registerStructure("eternal_portal_structure", (provider)->new EternalPortalStructure(provider, 16, 6, 1289052454));
 		registry.registerStructure("giant_ice_star_structure", (provider)->new GiantIceStarStructure(provider, 16, 8, 128954));
 		registry.registerStructure("end_bridge_structure", (provider)->new EndBridgeStructure(provider, 6, 2, 1298462));
+		registry.registerStructure("end_lake_structure", (provider)->new EndLakeStructure(provider, 6, 1, 656268008));
+		registry.registerStructure("end_lake_normal_structure", (provider)->new EndLakeNormalStructure(provider, 5, 2, 8955736));
+		registry.registerStructure("end_lake_rare_structure", (provider)->new EndLakeRareStructure(provider, 6, 2, 1340454045));
+		registry.registerStructure("sulphuric_cave_structure", (provider)->new SulphuricCaveStructure(provider, 9, 4, 1073037128));
+		registry.registerStructure("end_village_structure", (provider)->new EndVillageStructure(provider, 34, 8, 147624381));
 
 		MapGenStructureIO.registerStructure(MountainStructure.Start.class, "mountain_structure");
 		MapGenStructureIO.registerStructure(MegaLakeStructure.SDFStructureStart.class, "megalake_structure");
@@ -37,6 +42,11 @@ public class ModStructures
 		MapGenStructureIO.registerStructure(EternalPortalStructure.Start.class, "eternal_portal_structure");
 		MapGenStructureIO.registerStructure(GiantIceStarStructure.Start.class,  "giant_ice_star_structure");
 		MapGenStructureIO.registerStructure(EndBridgeStructure.Start.class, "end_bridge_structure");
+		MapGenStructureIO.registerStructure(EndLakeStructure.Start.class, "end_lake_structure");
+		MapGenStructureIO.registerStructure(EndLakeStructure.NormalStart.class, "end_lake_normal_structure");
+		MapGenStructureIO.registerStructure(EndLakeStructure.RareStart.class, "end_lake_rare_structure");
+		MapGenStructureIO.registerStructure(SulphuricCaveStructure.Start.class, "sulphuric_cave_structure");
+		MapGenStructureIO.registerStructure(EndVillageStructure.Start.class, "end_village_structure");
 
 //    	setupStructure(MOUNTAIN, new StructureSeparationSettings(3, 2, 1234567890));
 //    	setupStructure(MEGALAKE, new StructureSeparationSettings(4, 1, 1237890));

@@ -211,6 +211,15 @@ public class SulphuricLakeFeature extends WorldGenerator
 	private void placeBrimstone(World world, BlockPos pos, Random random)
 	{
 		IBlockState state = getBrimstone(world, pos);
+		if (!state.getValue(BrimstoneBlock.ACTIVATED))
+		{
+			IBlockState mixed = SulphurFloorMix.pick(world, pos);
+			if (mixed != null)
+			{
+				BlockHelper.setWithoutUpdate(world, pos, mixed);
+				return;
+			}
+		}
 		BlockHelper.setWithoutUpdate(world, pos, state);
 		if (state.getValue(BrimstoneBlock.ACTIVATED))
 		{

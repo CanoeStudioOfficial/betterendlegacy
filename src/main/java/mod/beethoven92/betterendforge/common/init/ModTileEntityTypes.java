@@ -18,5 +18,10 @@ public class ModTileEntityTypes
 		GameRegistry.registerTileEntity(EndSignTileEntity.class, new ResourceLocation(BetterEnd.MOD_ID, "end_sign"));
 		GameRegistry.registerTileEntity(EndBarrelTileEntity.class, new ResourceLocation(BetterEnd.MOD_ID, "barrel"));
 		GameRegistry.registerTileEntity(EndFurnaceTileEntity.class, new ResourceLocation(BetterEnd.MOD_ID, "furnace"));
+		GameRegistry.registerTileEntity(EndFlowerPotTileEntity.class, new ResourceLocation(BetterEnd.MOD_ID, "flower_pot"));
+		GameRegistry.registerTileEntity(EndComposterTileEntity.class, new ResourceLocation(BetterEnd.MOD_ID, "composter"));
+		GameRegistry.registerTileEntity(EndHangingSignTileEntity.class, new ResourceLocation(BetterEnd.MOD_ID, "hanging_sign"));
+		GameRegistry.registerTileEntity(EndShelfTileEntity.class, new ResourceLocation(BetterEnd.MOD_ID, "shelf"));
+		GameRegistry.registerTileEntity(EndChiseledBookshelfTileEntity.class, new ResourceLocation(BetterEnd.MOD_ID, "chiseled_bookshelf"));
 	}
 }

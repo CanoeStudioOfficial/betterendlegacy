@@ -91,9 +91,9 @@ public abstract class EndCaveFeature extends WorldGenerator
 				if(surfaceBlock.getBlock()==Blocks.GRASS || surfaceBlock.getBlock()==Blocks.DIRT){
 					surfaceBlock = Blocks.END_STONE.getDefaultState();
 				}
+				placeWalls(world, biome, caveBlocks, rand);
 				placeFloor(world, biome, floorPositions, rand, surfaceBlock);
 				placeCeil(world, biome, ceilPositions, rand);
-				placeWalls(world, biome, caveBlocks, rand);
 			}
 			fixBlocks(world, caveBlocks);
 		}
@@ -108,7 +108,10 @@ public abstract class EndCaveFeature extends WorldGenerator
 	{
 		float density = biome.getFloorDensity();
 		floorPositions.forEach((pos) -> {
-			BlockHelper.setWithoutUpdate(world, pos, surfaceBlock);
+			if (surfaceBlock != null && surfaceBlock.getBlock() != Blocks.END_STONE)
+			{
+				BlockHelper.setWithoutUpdate(world, pos, surfaceBlock);
+			}
 			if (density > 0 && random.nextFloat() <= density) 
 			{
 				WorldGenerator feature = biome.getFloorFeature(random);
@@ -141,22 +144,56 @@ public abstract class EndCaveFeature extends WorldGenerator
 
 
 	protected void placeWalls(World world, BetterEndCaveBiome biome, Set<BlockPos> positions, Random random) {
-		Set<BlockPos> placed = Sets.newHashSet();
-		positions.forEach(pos -> {
-			if (random.nextInt(4) == 0 && hasOpenSide(pos, positions)) {
-				IBlockState wallBlock = biome.getWall(pos);
-				if (wallBlock != null) {
-					for (Vec3i offset : SPHERE) {
-						BlockPos wallPos = pos.add(offset);
-						if (!positions.contains(wallPos) && !placed.contains(wallPos) && ModTags.GEN_TERRAIN.contains(world.getBlockState(wallPos).getBlock())) {
-							wallBlock = biome.getWall(wallPos);
-							BlockHelper.setWithoutUpdate(world, wallPos, wallBlock);
-							placed.add(wallPos);
-						}
+		// Breadth-first shell, matching 26.3 CaveSurfaceCoatFeature: paint every cave-bounding rock
+		// face 5 blocks deep with the cave biome's wall material, while never touching rock that
+		// borders open air/sky outside this carved cave.
+		Set<BlockPos> seen = Sets.newHashSet();
+		List<BlockPos> frontier = Lists.newArrayList();
+		for (BlockPos air : positions) {
+			for (EnumFacing dir : BlockHelper.DIRECTIONS) {
+				BlockPos rock = air.offset(dir);
+				if (!positions.contains(rock) && !seen.contains(rock)
+						&& ModTags.GEN_TERRAIN.contains(world.getBlockState(rock).getBlock())) {
+					seen.add(rock);
+					frontier.add(rock);
+				}
+			}
+		}
+		int shellDepth = 5;
+		for (int depth = 1; depth <= shellDepth && !frontier.isEmpty(); depth++) {
+			List<BlockPos> next = Lists.newArrayList();
+			for (BlockPos pos : frontier) {
+				if (!touchesOpenAir(world, pos, positions)) {
+					IBlockState wallBlock = biome.getWall(pos);
+					if (wallBlock != null) {
+						BlockHelper.setWithoutUpdate(world, pos, wallBlock);
+					}
+				}
+				for (EnumFacing dir : BlockHelper.DIRECTIONS) {
+					BlockPos np = pos.offset(dir);
+					if (!positions.contains(np) && !seen.contains(np)
+							&& ModTags.GEN_TERRAIN.contains(world.getBlockState(np).getBlock())) {
+						seen.add(np);
+						next.add(np);
 					}
 				}
 			}
-		});
+			frontier = next;
+		}
+	}
+
+	private boolean touchesOpenAir(World world, BlockPos pos, Set<BlockPos> caveAir) {
+		for (EnumFacing dir : BlockHelper.DIRECTIONS) {
+			BlockPos side = pos.offset(dir);
+			if (side.getY() < 0 || side.getY() > 255) {
+				return true;
+			}
+			IBlockState state = world.getBlockState(side);
+			if (state.getBlock() == Blocks.AIR && !caveAir.contains(side)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 

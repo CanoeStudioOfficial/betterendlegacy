@@ -1,0 +1,6 @@
+{
+  "parent": "betterendforge:block/chair",
+  "textures": {
+    "texture": "betterendforge:block/dragon_tree_planks"
+  }
+}

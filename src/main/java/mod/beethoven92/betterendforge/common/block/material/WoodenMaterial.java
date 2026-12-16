@@ -3,6 +3,16 @@ package mod.beethoven92.betterendforge.common.block.material;
 import java.util.ArrayList;
 import java.util.function.Supplier;
 
+import mod.beethoven92.betterendforge.common.block.ChairBlock;
+import mod.beethoven92.betterendforge.common.block.EndBarrelBlock;
+import mod.beethoven92.betterendforge.common.block.EndChiseledBookshelfBlock;
+import mod.beethoven92.betterendforge.common.block.EndComposterBlock;
+import mod.beethoven92.betterendforge.common.block.EndShelfBlock;
+import mod.beethoven92.betterendforge.common.block.HangingSignBlock;
+import mod.beethoven92.betterendforge.common.block.HangingWallSignBlock;
+import mod.beethoven92.betterendforge.common.block.SeatBlock;
+import mod.beethoven92.betterendforge.common.block.WoodButtonBlock;
+import mod.beethoven92.betterendforge.common.block.WoodWallBlock;
 import mod.beethoven92.betterendforge.common.block.template.BarkBlockTemplate;
 import mod.beethoven92.betterendforge.common.block.template.StripableBarkBlockTemplate;
 import mod.beethoven92.betterendforge.common.block.template.StripableLogBlockTemplate;
@@ -11,6 +21,7 @@ import mod.beethoven92.betterendforge.common.init.ModCreativeTabs;
 import mod.beethoven92.betterendforge.common.init.ModItems;
 import mod.beethoven92.betterendforge.common.init.ModTags;
 import mod.beethoven92.betterendforge.common.item.EndSignItem;
+import mod.beethoven92.betterendforge.common.item.HangingSignItem;
 import mod.beethoven92.betterendforge.common.tileentity.EChestTileEntity;
 import mod.beethoven92.betterendforge.common.tileentity.EndSignTileEntity;
 import mod.beethoven92.betterendforge.core.duck.BlockAccessor;
@@ -42,9 +53,10 @@ public class WoodenMaterial
 
 	public final Block stairs;
 	public final Block slab;
+	public final Block wall;
 	public final Block fence;
-	//public final Block gate;
-	//public final Block button;
+	public final Block gate;
+	public final Block button;
 	public final Block pressurePlate;
 	public final Block trapdoor;
 	public final Block door;
@@ -54,11 +66,19 @@ public class WoodenMaterial
 	public final Block sign_standing;
 	public final Block sign_wall;
 	public final Item sign;
+	public final Block hanging_sign;
+	public final Block hanging_wall_sign;
+	public final Item hanging_sign_item;
 //
 	public final Block chest;
-//	public final Block barrel;
+	public final Block barrel;
 	public final Block shelf;
-	//public final Block composter;
+	public final Block shelf_block;
+	public final Block chiseled_bookshelf;
+	public final Block chair;
+	public final Block taburet;
+	public final Block bar_stool;
+	public final Block composter;
 	public final Block craftingTable;
 
 	public final ArrayList<Block> logBlockTag;
@@ -105,12 +125,17 @@ public class WoodenMaterial
 				() -> ((BlockAccessor)new CustomBlockStairs(planks.getDefaultState()).setHardness(2.0F)).invokeSetSoundType(SoundType.WOOD));
 		slab = ModBlocks.registerBlockWithDefaultItem(name + "_slab",
 				() -> ((BlockAccessor)new CustomBlockSlab(Material.WOOD).setHardness(2.0F)).invokeSetSoundType(SoundType.WOOD));
+		wall = ModBlocks.registerBlockWithDefaultItem(name + "_wall",
+				() -> ((BlockAccessor)new WoodWallBlock(planks).setHardness(2.0F).setResistance(2.0F)).invokeSetSoundType(SoundType.WOOD));
+		net.minecraft.init.Blocks.FIRE.setFireInfo(wall, 5, 20);
 		fence = ModBlocks.registerBlockWithDefaultItem(name + "_fence",
 				() -> ((BlockAccessor)new BlockFence(materialPlanks, planksColor).setHardness(2.0F)).invokeSetSoundType(SoundType.WOOD));
-//		gate = registerBlockWithDefaultItem(name + "_gate",
-//				() -> new BlockFenceGate(materialPlanks, planksColor));
-//		button = registerBlockWithDefaultItem(name + "_button",
-//				() -> new BlockButtonWood());
+		gate = ModBlocks.registerBlockWithDefaultItem(name + "_gate",
+				() -> ((BlockAccessor)new BlockFenceGate(BlockPlanks.EnumType.OAK).setHardness(2.0F)).invokeSetSoundType(SoundType.WOOD));
+		net.minecraft.init.Blocks.FIRE.setFireInfo(gate, 5, 20);
+		button = ModBlocks.registerBlockWithDefaultItem(name + "_button",
+				() -> ((BlockAccessor)new WoodButtonBlock().setHardness(0.5F)).invokeSetSoundType(SoundType.WOOD));
+		net.minecraft.init.Blocks.FIRE.setFireInfo(button, 5, 20);
 		// 26.3 id 为 <wood>_plate；参数对齐原版/26.3 压力板
 		pressurePlate = ModBlocks.registerBlockWithDefaultItem(name + "_plate",
 				() -> ((BlockAccessor)new CustomPressurePlate(materialPlanks, BlockPressurePlate.Sensitivity.EVERYTHING).setHardness(0.5F).setResistance(0.5F).setLightOpacity(0)).invokeSetSoundType(SoundType.WOOD));
@@ -120,8 +145,9 @@ public class WoodenMaterial
 		door = ModBlocks.registerBlockWithDoorItem(name + "_door",
 				() -> (CustomBlockDoor) ((BlockAccessor)new CustomBlockDoor(materialPlanksNotSolid)).invokeSetSoundType(SoundType.WOOD));
 
-//		composter = registerBlockWithBurnItem(name + "_composter",
-//				() -> new BlockComposter(materialPlanksNotSolid), 300);
+		composter = ((BlockAccessor)registerBlockWithBurnItem(name + "_composter",
+				() -> new EndComposterBlock().setHardness(2.0F).setResistance(2.0F), 300)).invokeSetSoundType(SoundType.WOOD);
+		net.minecraft.init.Blocks.FIRE.setFireInfo(composter, 5, 20);
 		craftingTable = registerBlockWithBurnItem(name + "_crafting_table",
 				() -> ((BlockAccessor)BlockWorkbenchAccessor.constructNew().setHardness(2.0F)).invokeSetSoundType(SoundType.WOOD), 300);
 		ladder = registerBlockWithBurnItem(name + "_ladder",
@@ -152,8 +178,16 @@ public class WoodenMaterial
 				}.setHardness(2.0F)).invokeSetSoundType(SoundType.WOOD));
 		sign = new EndSignItem(sign_standing, sign_wall).setRegistryName(name + "_sign").setTranslationKey(name + "_sign").setCreativeTab(ModCreativeTabs.CREATIVE_TAB);
 		ModItems.ITEMS.add(sign);
-//		barrel = registerBlockWithBurnItem(name + "_barrel",
-//				() -> new EndBarrelBlock(materialPlanksNotSolid), 300);
+		hanging_sign = ModBlocks.registerBlock(name + "_hanging_sign",
+				() -> ((BlockAccessor)new HangingSignBlock().setHardness(1.0F)).invokeSetSoundType(SoundType.WOOD));
+		hanging_wall_sign = ModBlocks.registerBlock(name + "_hanging_wall_sign",
+				() -> ((BlockAccessor)new HangingWallSignBlock().setHardness(1.0F)).invokeSetSoundType(SoundType.WOOD));
+		hanging_sign_item = new HangingSignItem((HangingSignBlock) hanging_sign, (HangingWallSignBlock) hanging_wall_sign)
+				.setRegistryName(name + "_hanging_sign").setCreativeTab(ModCreativeTabs.CREATIVE_TAB);
+		ModItems.ITEMS.add(hanging_sign_item);
+		barrel = ((BlockAccessor)registerBlockWithBurnItem(name + "_barrel",
+				() -> new EndBarrelBlock(materialPlanksNotSolid), 300).setHardness(2.0F)).invokeSetSoundType(SoundType.WOOD);
+		net.minecraft.init.Blocks.FIRE.setFireInfo(barrel, 5, 20);
 		shelf = ((BlockAccessor)registerBlockWithBurnItem(name + "_bookshelf",
 				() -> new Block(materialPlanks) {
 					@Override
@@ -161,6 +195,19 @@ public class WoodenMaterial
 						return 1;
 					}
 				}, 300).setHardness(2.0F)).invokeSetSoundType(SoundType.WOOD);
+		shelf_block = registerBlockWithBurnItem(name + "_shelf", () -> new EndShelfBlock(), 300);
+		chiseled_bookshelf = registerBlockWithBurnItem(name + "_chiseled_bookshelf", () -> new EndChiseledBookshelfBlock(), 300);
+		net.minecraft.init.Blocks.FIRE.setFireInfo(shelf_block, 30, 20);
+		net.minecraft.init.Blocks.FIRE.setFireInfo(chiseled_bookshelf, 30, 20);
+		chair = ModBlocks.registerBlockWithDefaultItem(name + "_chair",
+				() -> ((BlockAccessor)new ChairBlock().setHardness(2.0F).setResistance(2.0F)).invokeSetSoundType(SoundType.WOOD));
+		taburet = ModBlocks.registerBlockWithDefaultItem(name + "_taburet",
+				() -> ((BlockAccessor)new SeatBlock(SeatBlock.TABURET_SHAPE, 6.0D / 16.0D).setHardness(2.0F).setResistance(2.0F)).invokeSetSoundType(SoundType.WOOD));
+		bar_stool = ModBlocks.registerBlockWithDefaultItem(name + "_bar_stool",
+				() -> ((BlockAccessor)new SeatBlock(SeatBlock.BAR_STOOL_SHAPE, 12.0D / 16.0D).setHardness(2.0F).setResistance(2.0F)).invokeSetSoundType(SoundType.WOOD));
+		net.minecraft.init.Blocks.FIRE.setFireInfo(chair, 5, 20);
+		net.minecraft.init.Blocks.FIRE.setFireInfo(taburet, 5, 20);
+		net.minecraft.init.Blocks.FIRE.setFireInfo(bar_stool, 5, 20);
 	}
 
 	public boolean isTreeLog(Block block) {

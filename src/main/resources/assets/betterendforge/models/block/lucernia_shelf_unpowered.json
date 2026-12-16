@@ -1,0 +1,7 @@
+{
+  "parent": "betterendforge:block/shelf_template_unpowered",
+  "textures": {
+    "all": "betterendforge:block/lucernia_shelf",
+    "particle": "betterendforge:block/lucernia_planks"
+  }
+}

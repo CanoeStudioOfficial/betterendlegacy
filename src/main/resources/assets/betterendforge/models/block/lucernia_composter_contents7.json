@@ -1,7 +1,3 @@
 {
-  "parent": "minecraft:block/composter_contents7",
-  "textures": {
-    "particle": "minecraft:block/composter_compost",
-    "inside": "minecraft:block/composter_compost"
-  }
+  "parent": "betterendforge:block/composter_contents7"
 }

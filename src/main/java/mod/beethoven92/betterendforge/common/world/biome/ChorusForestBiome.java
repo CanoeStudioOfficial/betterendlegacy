@@ -26,7 +26,6 @@ public class ChorusForestBiome extends BetterEndBiome
 				setAmbientSound(ModSoundEvents.AMBIENT_CHORUS_FOREST).
 				setMusic(BetterEndMusicNames.MUSIC_DARK).
 				addFeature(Decoration.UNDERGROUND_ORES, ModConfiguredFeatures.VIOLECITE_LAYER).
-				addFeature(Decoration.LAKES, ModConfiguredFeatures.END_LAKE_RARE).
 				addFeature(Decoration.VEGETAL_DECORATION, ModConfiguredFeatures.PYTHADENDRON).
 				addFeature(Decoration.VEGETAL_DECORATION, ModConfiguredFeatures.PYTHADENDRON_BUSH).
 				addFeature(Decoration.VEGETAL_DECORATION, ModConfiguredFeatures.CHORUS_PLANT).

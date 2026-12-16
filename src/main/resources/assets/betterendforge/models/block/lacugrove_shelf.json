@@ -1,0 +1,7 @@
+{
+  "parent": "betterendforge:block/shelf_template_body",
+  "textures": {
+    "all": "betterendforge:block/lacugrove_shelf",
+    "particle": "betterendforge:block/lacugrove_planks"
+  }
+}

@@ -45,7 +45,9 @@ import mod.beethoven92.betterendforge.common.world.feature.SingleInvertedScatter
 import mod.beethoven92.betterendforge.common.world.feature.SinglePlantFeature;
 import mod.beethoven92.betterendforge.common.world.feature.SmaragdantCrystalFeature;
 import mod.beethoven92.betterendforge.common.world.feature.SpireFeature;
+import mod.beethoven92.betterendforge.common.world.feature.StalactiteClusterFeature;
 import mod.beethoven92.betterendforge.common.world.feature.StalactiteFeature;
+import mod.beethoven92.betterendforge.common.world.feature.SulphurHillFeature;
 import mod.beethoven92.betterendforge.common.world.feature.SulphuricCaveFeature;
 import mod.beethoven92.betterendforge.common.world.feature.SulphuricLakeFeature;
 import mod.beethoven92.betterendforge.common.world.feature.SurfaceVentFeature;
@@ -185,6 +187,7 @@ public class ModFeatures
 	public static final WorldGenerator GEYSER = new GeyserFeature();
 	public static final WorldGenerator SULPHURIC_LAKE = new SulphuricLakeFeature();
 	public static final WorldGenerator SULPHURIC_CAVE = new SulphuricCaveFeature();
+	public static final WorldGenerator SULPHUR_HILL = new SulphurHillFeature();
 	public static final WorldGenerator SURFACE_VENT = new SurfaceVentFeature();
 	public static final WorldGenerator ICE_STAR = new IceStarFeature(5, 15, 10, 25);
 	public static final WorldGenerator ICE_STAR_SMALL = new IceStarFeature(3, 5, 7, 12);
@@ -239,6 +242,8 @@ public class ModFeatures
 	public static final WorldGenerator END_STONE_STALAGMITE = new StalactiteFeature(false, ModBlocks.END_STONE_STALACTITE, Blocks.END_STONE);
 	public static final WorldGenerator END_STONE_STALACTITE_CAVEMOSS = new StalactiteFeature(true, ModBlocks.END_STONE_STALACTITE_CAVEMOSS, Blocks.END_STONE, ModBlocks.CAVE_MOSS);
 	public static final WorldGenerator END_STONE_STALAGMITE_CAVEMOSS = new StalactiteFeature(false, ModBlocks.END_STONE_STALACTITE_CAVEMOSS, ModBlocks.CAVE_MOSS);
+	public static final WorldGenerator STALACTITE_CLUSTER = new StalactiteClusterFeature(3, 6, 0.35F, 0.6F, END_STONE_STALAGMITE, END_STONE_STALACTITE);
+	public static final WorldGenerator STALACTITE_CLUSTER_CAVEMOSS = new StalactiteClusterFeature(3, 6, 0.35F, 0.6F, END_STONE_STALAGMITE_CAVEMOSS, END_STONE_STALACTITE_CAVEMOSS);
 	public static final WorldGenerator CAVE_BUSH = new BushFeature(ModBlocks.CAVE_BUSH, ModBlocks.CAVE_BUSH);
 	public static final WorldGenerator CAVE_GRASS = new SingleBlockFeature(ModBlocks.CAVE_GRASS);
 	public static final WorldGenerator RUBINEA = new VineFeature(ModBlocks.RUBINEA, 8);

@@ -1,0 +1,6 @@
+{
+  "parent": "betterendforge:block/taburet",
+  "textures": {
+    "texture": "betterendforge:block/dragon_tree_planks"
+  }
+}

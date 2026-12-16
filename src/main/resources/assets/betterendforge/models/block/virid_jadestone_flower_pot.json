@@ -1,0 +1,6 @@
+{
+  "parent": "betterendforge:block/flower_pot",
+  "textures": {
+    "texture": "betterendforge:block/virid_jadestone_flower_pot"
+  }
+}

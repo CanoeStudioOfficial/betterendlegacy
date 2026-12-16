@@ -25,6 +25,7 @@ public class PhysicalClientSide
 		RenderingRegistry.registerEntityRenderingHandler(EndSlimeEntity.class, EndSlimeEntityRenderer::new);
 		RenderingRegistry.registerEntityRenderingHandler(CubozoaEntity.class, CubozoaRenderer::new);
 		RenderingRegistry.registerEntityRenderingHandler(SilkMothEntity.class, SilkMothEntityRenderer::new);
+		RenderingRegistry.registerEntityRenderingHandler(EntityChair.class, RenderSeat::new);
 	}
 		
 	public static void registerTileRenderers()
@@ -36,6 +37,9 @@ public class PhysicalClientSide
 		ClientRegistry.bindTileEntitySpecialRenderer(PedestalTileEntity.class, new PedestalRenderer());
 		ClientRegistry.bindTileEntitySpecialRenderer(EChestTileEntity.class, new EndChestTileEntityRenderer());
 		ClientRegistry.bindTileEntitySpecialRenderer(EndSignTileEntity.class, new EndSignTESR());
+		ClientRegistry.bindTileEntitySpecialRenderer(EndFlowerPotTileEntity.class, new EndFlowerPotTESR());
+		ClientRegistry.bindTileEntitySpecialRenderer(EndHangingSignTileEntity.class, new EndHangingSignTESR());
+		ClientRegistry.bindTileEntitySpecialRenderer(EndShelfTileEntity.class, new com.canoestudio.retrofuturetrickytrials.shelf.client.RenderShelf());
 	}
 	
 //	private void registerGUIs()

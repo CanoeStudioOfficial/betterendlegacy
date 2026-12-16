@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "betterendforge:block/helix_tree_taburet"
+    },
+    "facing=north": {
+      "model": "betterendforge:block/helix_tree_taburet",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "betterendforge:block/helix_tree_taburet",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "betterendforge:block/helix_tree_taburet",
+      "y": 180
+    }
+  }
+}

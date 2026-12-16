@@ -9,6 +9,7 @@ import com.google.common.collect.ImmutableMap;
 
 import mod.beethoven92.betterendforge.BetterEnd;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
+import mod.beethoven92.betterendforge.common.init.ModEnchantments;
 import mod.beethoven92.betterendforge.common.init.ModItems;
 import mod.beethoven92.betterendforge.common.recipes.InfusionRecipe;
 import mod.beethoven92.betterendforge.common.rituals.InfusionRitual;
@@ -91,6 +92,37 @@ public class InfusionRecipes {
 					addCatalyst(6, ModItems.CRYSTAL_SHARDS).
 					build(consumer, rl("enchanted_membrane"));
 		}
+
+		Item heartOfTheSea = retroItem("retrofutureupdateaquatic", "heart_of_the_sea");
+		Item nautilusShell = retroItem("retrofutureupdateaquatic", "nautilus_shell");
+		Item turtleScute = retroItem("retrofutureupdateaquatic", "scute");
+		if (turtleScute == null)
+		{
+			turtleScute = retroItem("retrofutureupdateaquatic", "turtle_scute");
+		}
+		Item ironChain = retroItem("retrofuturecore", "iron_chain");
+		if (ironChain == null)
+		{
+			ironChain = retroItem("retrofuturenetherupdate", "chain");
+		}
+		Item echoShard = retroItem("retrofuturethewildupdate", "echo_shard");
+		Item sculkSensor = retroBlockItem("retrofuturethewildupdate", "sculk_sensor");
+		Item sculkVein = retroBlockItem("retrofuturethewildupdate", "sculk_vein");
+		Item sculkCatalyst = retroBlockItem("retrofuturethewildupdate", "sculk_catalyst");
+		Item soulSoil = retroBlockItem("retrofuturenetherupdate", "soul_soil");
+		if (soulSoil == null)
+		{
+			soulSoil = retroBlockItem("retrofuturecore", "soul_soil");
+		}
+		Enchantment loyalty = retroEnchantment("loyalty");
+		Enchantment impaling = retroEnchantment("impaling");
+		Enchantment riptide = retroEnchantment("riptide");
+		Enchantment channeling = retroEnchantment("channeling");
+		Enchantment multishot = retroEnchantment("multishot");
+		Enchantment quickCharge = retroEnchantment("quick_charge");
+		Enchantment piercing = retroEnchantment("piercing");
+		Enchantment soulSpeed = retroEnchantment("soul_speed");
+		Enchantment swiftSneak = retroEnchantment("swift_sneak");
 
 		InfusionRecipe.Builder.create().
 				setInput(Item.getItemFromBlock(ModBlocks.FLAVOLITE.polished)).
@@ -212,13 +244,14 @@ public class InfusionRecipes {
 		.setTime(300)
 		.build(consumer, rl("blast_protection_book"));
 	    
+		Item projectileProtectionCatalyst = turtleScute != null ? turtleScute : Items.IRON_INGOT;
 		InfusionRecipe.Builder.create()
 		.setInput(Items.BOOK)
 		.setOutput(enchBook(Enchantments.PROJECTILE_PROTECTION, 1))
 		.addCatalyst(0, ModItems.ENCHANTED_PETAL)
-		.addCatalyst(2, Items.IRON_INGOT)
+		.addCatalyst(2, projectileProtectionCatalyst)
 		.addCatalyst(4, Items.SHIELD)
-		.addCatalyst(6, Items.IRON_INGOT)
+		.addCatalyst(6, projectileProtectionCatalyst)
 		.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
 		.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
 		.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
@@ -227,13 +260,14 @@ public class InfusionRecipes {
 		.setTime(300)
 		.build(consumer, rl("projectile_protection_book"));
 	    
+		Item respirationCatalyst = nautilusShell != null ? nautilusShell : Items.WATER_BUCKET;
 		InfusionRecipe.Builder.create()
 		.setInput(Items.BOOK)
 		.setOutput(enchBook(Enchantments.RESPIRATION, 1))
 		.addCatalyst(0, ModItems.ENCHANTED_PETAL)
-		.addCatalyst(2, Items.WATER_BUCKET)
-		.addCatalyst(4, Items.WATER_BUCKET)
-		.addCatalyst(6, Items.WATER_BUCKET)
+		.addCatalyst(2, respirationCatalyst)
+		.addCatalyst(4, respirationCatalyst)
+		.addCatalyst(6, respirationCatalyst)
 		.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
 		.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
 		.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
@@ -300,26 +334,56 @@ public class InfusionRecipes {
 		.setTime(300)
 		.build(consumer, rl("frost_walker_book"));
 	    
-//		InfusionRecipe.Builder.create()
-//		.setInput(Items.BOOK)
-//		.setOutput(enchBook(Enchantments.SOUL_SPEED, 1))
-//		.addCatalyst(0, ModItems.ENCHANTED_PETAL)
-//		.addCatalyst(2, Blocks.SOUL_SAND, Blocks.SOUL_SOIL)
-//		.addCatalyst(4, Blocks.SOUL_SAND, Blocks.SOUL_SOIL)
-//		.addCatalyst(6, Blocks.SOUL_SAND, Blocks.SOUL_SOIL)
-//		.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(7, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.setGroup("enchantment")
-//		.setTime(300)
-//		.build(consumer, rl("soul_speed_book"));
+		if (soulSpeed != null)
+		{
+			ItemStack soulCatalystA = new ItemStack(Blocks.SOUL_SAND);
+			if (soulSoil != null)
+			{
+				InfusionRecipe.Builder.create()
+				.setInput(Items.BOOK)
+				.setOutput(enchBook(soulSpeed, 1))
+				.addCatalyst(0, ModItems.ENCHANTED_PETAL)
+				.addCatalyst(2, soulCatalystA, new ItemStack(soulSoil))
+				.addCatalyst(4, soulCatalystA, new ItemStack(soulSoil))
+				.addCatalyst(6, soulCatalystA, new ItemStack(soulSoil))
+				.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+				.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+				.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+				.addCatalyst(7, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+				.setGroup("enchantment")
+				.setTime(300)
+				.build(consumer, rl("soul_speed_book"));
+			}
+			else
+			{
+				InfusionRecipe.Builder.create()
+				.setInput(Items.BOOK)
+				.setOutput(enchBook(soulSpeed, 1))
+				.addCatalyst(0, ModItems.ENCHANTED_PETAL)
+				.addCatalyst(2, Blocks.SOUL_SAND)
+				.addCatalyst(4, Blocks.SOUL_SAND)
+				.addCatalyst(6, Blocks.SOUL_SAND)
+				.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+				.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+				.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+				.addCatalyst(7, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+				.setGroup("enchantment")
+				.setTime(300)
+				.build(consumer, rl("soul_speed_book"));
+			}
+		}
 	    
+		net.minecraft.item.Item sharpnessCatalyst = net.minecraftforge.fml.common.registry.ForgeRegistries.ITEMS.getValue(
+				new net.minecraft.util.ResourceLocation("retrofuturenetherupdate", "netherite_scrap"));
+		if (sharpnessCatalyst == null)
+		{
+			sharpnessCatalyst = Items.IRON_SWORD;
+		}
 		InfusionRecipe.Builder.create()
 		.setInput(Items.BOOK)
 		.setOutput(enchBook(Enchantments.SHARPNESS, 1))
 		.addCatalyst(0, ModItems.ENCHANTED_PETAL)
-		.addCatalyst(4, Items.IRON_SWORD)
+		.addCatalyst(4, sharpnessCatalyst)
 		.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
 		.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
 		.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
@@ -568,110 +632,132 @@ public class InfusionRecipes {
 		.setTime(300)
 		.build(consumer, rl("lure_book"));
 	    
-//		InfusionRecipe.Builder.create()
-//		.setInput(Items.BOOK)
-//		.setOutput(enchBook(Enchantments.LOYALTY, 1))
-//		.addCatalyst(0, ModItems.ENCHANTED_PETAL)
-//		.addCatalyst(2, Items.ENDER_EYE)
-//		.addCatalyst(4, Items.HEART_OF_THE_SEA)
-//		.addCatalyst(6, Items.ENDER_EYE)
-//		.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(7, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.setGroup("enchantment")
-//		.setTime(375)
-//		.build(consumer, rl("loyalty_book"));
-//
-//		InfusionRecipe.Builder.create()
-//		.setInput(Items.BOOK)
-//		.setOutput(enchBook(Enchantments.IMPALING, 1))
-//		.addCatalyst(0, ModItems.ENCHANTED_PETAL)
-//		.addCatalyst(2, Items.PRISMARINE_SHARD)
-//		.addCatalyst(4, Items.IRON_SWORD)
-//		.addCatalyst(6, Items.PRISMARINE_SHARD)
-//		.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(7, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.setGroup("enchantment")
-//		.setTime(300)
-//		.build(consumer, rl("impaling_book"));
-//
-//		InfusionRecipe.Builder.create()
-//		.setInput(Items.BOOK)
-//		.setOutput(enchBook(Enchantments.RIPTIDE, 1))
-//		.addCatalyst(0, ModItems.ENCHANTED_PETAL)
-//		.addCatalyst(2, Items.LEAD)
-//		.addCatalyst(4, Items.HEART_OF_THE_SEA)
-//		.addCatalyst(6, Items.LEAD)
-//		.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(7, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.setGroup("enchantment")
-//		.setTime(375)
-//		.build(consumer, rl("riptide_book"));
-//
-//		InfusionRecipe.Builder.create()
-//		.setInput(Items.BOOK)
-//		.setOutput(enchBook(Enchantments.CHANNELING, 1))
-//		.addCatalyst(0, ModItems.ENCHANTED_PETAL)
-//		.addCatalyst(2, Items.CHAIN)
-//		.addCatalyst(4, Items.HEART_OF_THE_SEA)
-//		.addCatalyst(6, Items.CHAIN)
-//		.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(7, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.setGroup("enchantment")
-//		.setTime(375)
-//		.build(consumer, rl("channeling_book"));
-//
-//		InfusionRecipe.Builder.create()
-//		.setInput(Items.BOOK)
-//		.setOutput(enchBook(Enchantments.MULTISHOT, 1))
-//		.addCatalyst(0, ModItems.ENCHANTED_PETAL)
-//		.addCatalyst(2, Items.ARROW)
-//		.addCatalyst(4, Items.SPECTRAL_ARROW)
-//		.addCatalyst(6, Items.ARROW)
-//		.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(7, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.setGroup("enchantment")
-//		.setTime(300)
-//		.build(consumer, rl("multishot_book"));
-//
-//		InfusionRecipe.Builder.create()
-//		.setInput(Items.BOOK)
-//		.setOutput(enchBook(Enchantments.QUICK_CHARGE, 1))
-//		.addCatalyst(0, ModItems.ENCHANTED_PETAL)
-//		.addCatalyst(2, Items.QUARTZ)
-//		.addCatalyst(4, Items.GLOWSTONE_DUST)
-//		.addCatalyst(6, Items.QUARTZ)
-//		.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(7, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.setGroup("enchantment")
-//		.setTime(300)
-//		.build(consumer, rl("quick_charge_book"));
-//
-//		InfusionRecipe.Builder.create()
-//		.setInput(Items.BOOK)
-//		.setOutput(enchBook(Enchantments.PIERCING, 1))
-//		.addCatalyst(0, ModItems.ENCHANTED_PETAL)
-//		.addCatalyst(2, Items.GLOWSTONE_DUST)
-//		.addCatalyst(4, Items.SPECTRAL_ARROW)
-//		.addCatalyst(6, Items.GLOWSTONE_DUST)
-//		.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.addCatalyst(7, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
-//		.setGroup("enchantment")
-//		.setTime(300)
-//		.build(consumer, rl("piercing_book"));
+		if (loyalty != null && heartOfTheSea != null)
+		{
+			InfusionRecipe.Builder.create()
+			.setInput(Items.BOOK)
+			.setOutput(enchBook(loyalty, 1))
+			.addCatalyst(0, ModItems.ENCHANTED_PETAL)
+			.addCatalyst(2, Items.ENDER_EYE)
+			.addCatalyst(4, heartOfTheSea)
+			.addCatalyst(6, Items.ENDER_EYE)
+			.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(7, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.setGroup("enchantment")
+			.setTime(375)
+			.build(consumer, rl("loyalty_book"));
+		}
+
+		if (impaling != null)
+		{
+			InfusionRecipe.Builder.create()
+			.setInput(Items.BOOK)
+			.setOutput(enchBook(impaling, 1))
+			.addCatalyst(0, ModItems.ENCHANTED_PETAL)
+			.addCatalyst(2, Items.PRISMARINE_SHARD)
+			.addCatalyst(4, Items.IRON_SWORD)
+			.addCatalyst(6, Items.PRISMARINE_SHARD)
+			.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(7, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.setGroup("enchantment")
+			.setTime(300)
+			.build(consumer, rl("impaling_book"));
+		}
+
+		if (riptide != null && heartOfTheSea != null)
+		{
+			InfusionRecipe.Builder.create()
+			.setInput(Items.BOOK)
+			.setOutput(enchBook(riptide, 1))
+			.addCatalyst(0, ModItems.ENCHANTED_PETAL)
+			.addCatalyst(2, Items.LEAD)
+			.addCatalyst(4, heartOfTheSea)
+			.addCatalyst(6, Items.LEAD)
+			.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(7, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.setGroup("enchantment")
+			.setTime(375)
+			.build(consumer, rl("riptide_book"));
+		}
+
+		Item channelingChain = ironChain != null ? ironChain : Item.getItemFromBlock(Blocks.IRON_BARS);
+		if (channeling != null && heartOfTheSea != null)
+		{
+			InfusionRecipe.Builder.create()
+			.setInput(Items.BOOK)
+			.setOutput(enchBook(channeling, 1))
+			.addCatalyst(0, ModItems.ENCHANTED_PETAL)
+			.addCatalyst(2, channelingChain)
+			.addCatalyst(4, heartOfTheSea)
+			.addCatalyst(6, channelingChain)
+			.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(7, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.setGroup("enchantment")
+			.setTime(375)
+			.build(consumer, rl("channeling_book"));
+		}
+
+		if (multishot != null)
+		{
+			InfusionRecipe.Builder.create()
+			.setInput(Items.BOOK)
+			.setOutput(enchBook(multishot, 1))
+			.addCatalyst(0, ModItems.ENCHANTED_PETAL)
+			.addCatalyst(2, Items.ARROW)
+			.addCatalyst(4, Items.SPECTRAL_ARROW)
+			.addCatalyst(6, Items.ARROW)
+			.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(7, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.setGroup("enchantment")
+			.setTime(300)
+			.build(consumer, rl("multishot_book"));
+		}
+
+		if (quickCharge != null)
+		{
+			InfusionRecipe.Builder.create()
+			.setInput(Items.BOOK)
+			.setOutput(enchBook(quickCharge, 1))
+			.addCatalyst(0, ModItems.ENCHANTED_PETAL)
+			.addCatalyst(2, Items.QUARTZ)
+			.addCatalyst(4, Items.GLOWSTONE_DUST)
+			.addCatalyst(6, Items.QUARTZ)
+			.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(7, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.setGroup("enchantment")
+			.setTime(300)
+			.build(consumer, rl("quick_charge_book"));
+		}
+
+		if (piercing != null)
+		{
+			InfusionRecipe.Builder.create()
+			.setInput(Items.BOOK)
+			.setOutput(enchBook(piercing, 1))
+			.addCatalyst(0, ModItems.ENCHANTED_PETAL)
+			.addCatalyst(2, Items.GLOWSTONE_DUST)
+			.addCatalyst(4, Items.SPECTRAL_ARROW)
+			.addCatalyst(6, Items.GLOWSTONE_DUST)
+			.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(7, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.setGroup("enchantment")
+			.setTime(300)
+			.build(consumer, rl("piercing_book"));
+		}
 	    
 		InfusionRecipe.Builder.create()
 		.setInput(Items.BOOK)
@@ -687,8 +773,69 @@ public class InfusionRecipes {
 		.setGroup("enchantment")
 		.setTime(375)
 		.build(consumer, rl("mending_book"));
+
+		if (swiftSneak != null && sculkSensor != null && sculkVein != null && sculkCatalyst != null)
+		{
+			InfusionRecipe.Builder.create()
+			.setInput(Items.BOOK)
+			.setOutput(enchBook(swiftSneak, 1))
+			.addCatalyst(0, ModItems.ETERNAL_CRYSTAL)
+			.addCatalyst(2, sculkSensor)
+			.addCatalyst(4, sculkCatalyst)
+			.addCatalyst(6, sculkSensor)
+			.addCatalyst(1, sculkVein)
+			.addCatalyst(7, sculkVein)
+			.addCatalyst(3, ModItems.ENCHANTED_PETAL)
+			.addCatalyst(5, ModItems.ENCHANTED_PETAL)
+			.setGroup("enchantment")
+			.setTime(500)
+			.build(consumer, rl("swift_sneak_book"));
+		}
+
+		if (echoShard != null)
+		{
+			InfusionRecipe.Builder.create()
+			.setInput(Items.BOOK)
+			.setOutput(enchBook(ModEnchantments.RESONANCE, 1))
+			.addCatalyst(0, ModItems.ENCHANTED_PETAL)
+			.addCatalyst(2, echoShard)
+			.addCatalyst(4, echoShard)
+			.addCatalyst(6, echoShard)
+			.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.addCatalyst(7, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+			.setGroup("enchantment")
+			.setTime(300)
+			.build(consumer, rl("resonance_1_book"));
+		}
 	}
 	
+	private static Item retroItem(String namespace, String path) {
+		Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(namespace, path));
+		return item == null || item == Items.AIR ? null : item;
+	}
+
+	private static Item retroBlockItem(String namespace, String path) {
+		net.minecraft.block.Block block = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(namespace, path));
+		if (block == null || block == Blocks.AIR) {
+			return null;
+		}
+		Item item = Item.getItemFromBlock(block);
+		return item == null || item == Items.AIR ? null : item;
+	}
+
+	private static Enchantment retroEnchantment(String path) {
+		Enchantment enchantment = ForgeRegistries.ENCHANTMENTS.getValue(new ResourceLocation("minecraft", path));
+		if (enchantment == null) {
+			enchantment = ForgeRegistries.ENCHANTMENTS.getValue(new ResourceLocation("retrofuturenetherupdate", path));
+		}
+		if (enchantment == null) {
+			enchantment = ForgeRegistries.ENCHANTMENTS.getValue(new ResourceLocation("retrofuturevillageandpillage", path));
+		}
+		return enchantment;
+	}
+
 	private static ItemStack enchBook(Enchantment enchantment, int level) {
 		ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
 		EnchantmentHelper.setEnchantments(ImmutableMap.of(enchantment, level), book);

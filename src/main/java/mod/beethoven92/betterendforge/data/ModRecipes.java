@@ -172,6 +172,14 @@ public class ModRecipes
 		return null;
 	}
 
+	private static Object retroChain(){
+		Item chain = ForgeRegistries.ITEMS.getValue(new ResourceLocation("retrofuturecore", "iron_chain"));
+		if (chain == null) {
+			chain = ForgeRegistries.ITEMS.getValue(new ResourceLocation("retrofuturenetherupdate", "chain"));
+		}
+		return chain != null ? chain : Blocks.IRON_BARS;
+	}
+
 	public static void registerRecipes()
 	{
 		Object consumer = null;
@@ -208,11 +216,17 @@ public class ModRecipes
 	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_STAIRS, 4).key('#', Blocks.END_STONE).patternLine("#  ").patternLine("## ").patternLine("###").setGroup("stairs").addCriterion("has_end_stone", hasItem(Blocks.END_STONE)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_SLAB, 6).key('#', Blocks.END_STONE).patternLine("###").setGroup("slab").addCriterion("has_end_stone", hasItem(Blocks.END_STONE)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_WALL, 6).key('#', Blocks.END_STONE).patternLine("###").patternLine("###").setGroup("wall").addCriterion("has_end_stone", hasItem(Blocks.END_STONE)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_FLOWER_POT, 3).key('#', Blocks.END_BRICKS).patternLine("# #").patternLine(" # ").setGroup("end_pots").addCriterion("has_end_stone", hasItem(Blocks.END_STONE)).build(consumer);
 	    GameRegistry.addSmelting(Blocks.END_BRICKS, new ItemStack(ModBlocks.END_STONE_BRICK_CRACKED, 1, 0), 0.1F);
 	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_BRICK_CRACKED_STAIRS, 4).key('#', ModBlocks.END_STONE_BRICK_CRACKED).patternLine("#  ").patternLine("## ").patternLine("###").setGroup("stairs").addCriterion("has_end_stone_brick_cracked", hasItem(ModBlocks.END_STONE_BRICK_CRACKED)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_BRICK_CRACKED_SLAB, 6).key('#', ModBlocks.END_STONE_BRICK_CRACKED).patternLine("###").setGroup("slab").addCriterion("has_end_stone_brick_cracked", hasItem(ModBlocks.END_STONE_BRICK_CRACKED)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_BRICK_CRACKED_WALL, 6).key('#', ModBlocks.END_STONE_BRICK_CRACKED).patternLine("###").patternLine("###").setGroup("wall").addCriterion("has_end_stone_brick_cracked", hasItem(ModBlocks.END_STONE_BRICK_CRACKED)).build(consumer);
-	    ShapelessRecipeBuilder.shapelessRecipe(ModBlocks.END_STONE_BRICK_WEATHERED).addIngredient(Blocks.END_BRICKS).addIngredient(ModBlocks.END_MOSS).setGroup("mossy").addCriterion("has_end_stone_bricks", hasItem(Blocks.END_BRICKS)).build(consumer, rl("end_stone_brick_weathered_from_moss"));
+	    Block retroMossBlock = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("retrofuturelushcave", "moss_block"));
+	    if (retroMossBlock != null && retroMossBlock != Blocks.AIR) {
+	        ShapelessRecipeBuilder.shapelessRecipe(ModBlocks.END_STONE_BRICK_WEATHERED).addIngredient(Blocks.END_BRICKS).addIngredient(retroMossBlock).setGroup("mossy").addCriterion("has_end_stone_bricks", hasItem(Blocks.END_BRICKS)).build(consumer, rl("end_stone_brick_weathered_from_moss_block"));
+	    } else {
+	        ShapelessRecipeBuilder.shapelessRecipe(ModBlocks.END_STONE_BRICK_WEATHERED).addIngredient(Blocks.END_BRICKS).addIngredient(ModBlocks.END_MOSS).setGroup("mossy").addCriterion("has_end_stone_bricks", hasItem(Blocks.END_BRICKS)).build(consumer, rl("end_stone_brick_weathered_from_moss"));
+	    }
 	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_BRICK_WEATHERED_STAIRS, 4).key('#', ModBlocks.END_STONE_BRICK_WEATHERED).patternLine("#  ").patternLine("## ").patternLine("###").setGroup("stairs").addCriterion("has_end_stone_brick_weathered", hasItem(ModBlocks.END_STONE_BRICK_WEATHERED)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_BRICK_WEATHERED_SLAB, 6).key('#', ModBlocks.END_STONE_BRICK_WEATHERED).patternLine("###").setGroup("slab").addCriterion("has_end_stone_brick_weathered", hasItem(ModBlocks.END_STONE_BRICK_WEATHERED)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_BRICK_WEATHERED_WALL, 6).key('#', ModBlocks.END_STONE_BRICK_WEATHERED).patternLine("###").patternLine("###").setGroup("wall").addCriterion("has_end_stone_brick_weathered", hasItem(ModBlocks.END_STONE_BRICK_WEATHERED)).build(consumer);
@@ -246,10 +260,23 @@ public class ModRecipes
 		ShapelessRecipeBuilder.shapelessRecipe(Items.STICK, 2).addIngredient(ModBlocks.NEEDLEGRASS).addCriterion("has_needlegrass", hasItem(ModBlocks.NEEDLEGRASS)).build(consumer, rl("stick_from_needlegrass"));
 		ShapelessRecipeBuilder.shapelessRecipe(ModBlocks.SHADOW_BERRY, 4).addIngredient(ModItems.SHADOW_BERRY_RAW).addCriterion("has_shadow_berry_raw", hasItem(ModItems.SHADOW_BERRY_RAW)).build(consumer, rl("shadow_berry_from_shadow_berry_raw"));
 		ShapelessRecipeBuilder.shapelessRecipe(ModItems.BLOSSOM_BERRY_JELLY).addIngredient(ModItems.GELATINE).addIngredient(Items.POTIONITEM).addIngredient(Items.SUGAR).addIngredient(ModItems.BLOSSOM_BERRY).addCriterion("has_gelatine", hasItem(ModItems.GELATINE)).build(consumer, rl("blossom_berry_jelly"));
-//		ShapelessRecipeBuilder.shapelessRecipe(ModItems.SWEET_BERRY_JELLY).addIngredient(ModItems.GELATINE).addIngredient(PotionUtils.addPotionToItemStack(new ItemStack(Items.POTION), Potions.WATER).getItem()).addIngredient(Items.SUGAR).addIngredient(Items.SWEET_BERRIES).addCriterion("has_gelatine", hasItem(ModItems.GELATINE)).build(consumer);
-//		ShapelessRecipeBuilder.shapelessRecipe(ModItems.SHADOW_BERRY_JELLY).addIngredient(ModItems.GELATINE).addIngredient(PotionUtils.addPotionToItemStack(new ItemStack(Items.POTION), Potions.WATER).getItem()).addIngredient(Items.SUGAR).addIngredient(ModItems.SHADOW_BERRY_COOKED).addCriterion("has_gelatine", hasItem(ModItems.GELATINE)).build(consumer);
+	    Item sweetBerries = ForgeRegistries.ITEMS.getValue(new ResourceLocation("retrofuturevillageandpillage", "sweet_berries"));
+	    if (sweetBerries != null) {
+	        ItemStack waterBottle = PotionUtils.addPotionToItemStack(new ItemStack(Items.POTIONITEM), Potions.WATER);
+	        ShapelessRecipeBuilder.shapelessRecipe(ModItems.SWEET_BERRY_JELLY).addIngredient(ModItems.GELATINE).addIngredient(waterBottle).addIngredient(Items.SUGAR).addIngredient(sweetBerries).addCriterion("has_gelatine", hasItem(ModItems.GELATINE)).build(consumer, rl("sweet_berry_jelly"));
+	        ShapelessRecipeBuilder.shapelessRecipe(ModItems.SHADOW_BERRY_JELLY).addIngredient(ModItems.GELATINE).addIngredient(waterBottle).addIngredient(Items.SUGAR).addIngredient(ModItems.SHADOW_BERRY_COOKED).addCriterion("has_gelatine", hasItem(ModItems.GELATINE)).build(consumer, rl("shadow_berry_jelly"));
+	    }
 	    ShapedRecipeBuilder.shapedRecipe(ModItems.AMBER_GEM).key('#', ModItems.RAW_AMBER).patternLine("##").patternLine("##").addCriterion("has_raw_amber", hasItem(ModItems.RAW_AMBER)).build(consumer);
 	    ShapelessRecipeBuilder.shapelessRecipe(Items.GUNPOWDER).addIngredient(ModItems.CRYSTALLINE_SULPHUR).addIngredient(Items.COAL).addIngredient(new ItemStack(Items.DYE, 1, EnumDyeColor.WHITE.getDyeDamage())).addCriterion("has_crystalline_sulphur", hasItem(ModItems.CRYSTALLINE_SULPHUR)).build(consumer, rl("gunpowder_from_sulphur"));
+	    Block sulfurSpikeBlock = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("retrofuturegamedrops", "sulfur_spike"));
+	    if (sulfurSpikeBlock != null && sulfurSpikeBlock != Blocks.AIR) {
+	        ShapedRecipeBuilder.shapedRecipe(Item.getItemFromBlock(sulfurSpikeBlock)).key('O', ModItems.CRYSTALLINE_SULPHUR).patternLine("OO").patternLine("OO").addCriterion("has_crystalline_sulphur", hasItem(ModItems.CRYSTALLINE_SULPHUR)).build(consumer);
+	        ShapelessRecipeBuilder.shapelessRecipe(ModItems.CRYSTALLINE_SULPHUR, 4).addIngredient(sulfurSpikeBlock).addCriterion("has_sulfur_spike", hasItem(sulfurSpikeBlock)).build(consumer, rl("sulfur_spike_to_crystalline_sulphur"));
+	    }
+	    Block tintedGlassBlock = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("retrofuturelushcave", "tinted_glass"));
+	    if (tintedGlassBlock != null && tintedGlassBlock != Blocks.AIR) {
+	        ShapedRecipeBuilder.shapedRecipe(Item.getItemFromBlock(tintedGlassBlock)).key('#', Item.getItemFromBlock(ModBlocks.SMARAGDANT_CRYSTAL_SHARD)).key('G', Blocks.GLASS).patternLine(" # ").patternLine("#G#").patternLine(" # ").addCriterion("has_smaragdant_crystal_shard", hasItem(ModBlocks.SMARAGDANT_CRYSTAL_SHARD)).build(consumer, rl("tinted_glass_from_smaragdant"));
+	    }
 	    //ShapedRecipeBuilder.shapedRecipe(ModItems.GUIDE_BOOK).key('D', ModItems.ENDER_DUST).key('B', Items.BOOK).key('C', ModItems.CRYSTAL_SHARDS).patternLine("D").patternLine("B").patternLine("C").addCriterion("has_crystal_shards", hasItem(ModItems.CRYSTAL_SHARDS)).build(consumer);
 	    ShapelessRecipeBuilder.shapelessRecipe(ModItems.LEATHER_STRIPE, 3).addIngredient(Items.LEATHER).addCriterion("has_leather", hasItem(Items.LEATHER)).build(consumer, rl("leather_to_stripes"));
 	    ShapelessRecipeBuilder.shapelessRecipe(Items.LEATHER).addIngredient(ModItems.LEATHER_STRIPE).addIngredient(ModItems.LEATHER_STRIPE).addIngredient(ModItems.LEATHER_STRIPE).addCriterion("has_leather_stripe", hasItem(ModItems.LEATHER_STRIPE)).build(consumer, rl("stripes_to_leather"));
@@ -355,6 +382,11 @@ public class ModRecipes
 		makeWoodenMaterialRecipes(ModBlocks.JELLYSHROOM);
 		makeWoodenMaterialRecipes(ModBlocks.LUCERNIA);
 
+		ShapedRecipeBuilder.shapedRecipe(ModBlocks.LUCERNIA_JELLYSHROOM_CHAIR).key('#', ModBlocks.LUCERNIA.slab).key('I', Items.STICK).patternLine("I ").patternLine("##").patternLine("II").setGroup("chair").addCriterion("has_planks", hasItem(ModBlocks.LUCERNIA.planks)).build(consumer);
+		ShapedRecipeBuilder.shapedRecipe(ModBlocks.LUCERNIA_JELLYSHROOM_TABURET).key('#', ModBlocks.LUCERNIA.slab).key('I', Items.STICK).patternLine("##").patternLine("II").setGroup("taburet").addCriterion("has_planks", hasItem(ModBlocks.LUCERNIA.planks)).build(consumer);
+		ShapedRecipeBuilder.shapedRecipe(ModBlocks.LUCERNIA_JELLYSHROOM_BAR_STOOL).key('#', ModBlocks.LUCERNIA.slab).key('I', Items.STICK).patternLine("##").patternLine("II").patternLine("II").setGroup("bar_stool").addCriterion("has_planks", hasItem(ModBlocks.LUCERNIA.planks)).build(consumer);
+		ShapedRecipeBuilder.shapedRecipe(ModBlocks.LUCERNIA_JELLYSHROOM_HANGING_SIGN_ITEM, 3).key('I', retroChain()).key('#', ModBlocks.LUCERNIA.log_stripped).key('o', ModBlocks.JELLYSHROOM.log).patternLine("I I").patternLine("o#o").patternLine("o#o").setGroup("hanging_sign").addCriterion("has_planks", hasItem(ModBlocks.LUCERNIA.planks)).build(consumer);
+
 		// STONE MATERIALS
 		makeStoneMaterialRecipes(ModBlocks.FLAVOLITE);
 		makeStoneMaterialRecipes(ModBlocks.VIOLECITE);
@@ -388,8 +420,16 @@ public class ModRecipes
 		ShapedRecipeBuilder.shapedRecipe(material.stairs, 4).key('#', material.planks).patternLine("#  ").patternLine("## ").patternLine("###").setGroup("end_planks__stairs").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
 		ShapedRecipeBuilder.shapedRecipe(material.slab, 6).key('#', material.planks).patternLine("###").setGroup("end_planks_slabs").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.fence, 3).key('#', Items.STICK).key('W', material.planks).patternLine("W#W").patternLine("W#W").setGroup("end_planks_fences").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
-	    //ShapedRecipeBuilder.shapedRecipe(material.gate).key('#', Items.STICK).key('W', material.planks).patternLine("#W#").patternLine("#W#").setGroup("end_planks_gates").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
-	    //ShapelessRecipeBuilder.shapelessRecipe(material.button).addIngredient(material.planks).setGroup("end_planks_buttons").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(material.wall, 6).key('#', material.planks).patternLine("###").patternLine("###").setGroup("end_wall").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(material.chair).key('#', material.slab).key('I', Items.STICK).patternLine("I ").patternLine("##").patternLine("II").setGroup("chair").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(material.taburet).key('#', material.slab).key('I', Items.STICK).patternLine("##").patternLine("II").setGroup("taburet").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(material.bar_stool).key('#', material.slab).key('I', Items.STICK).patternLine("##").patternLine("II").patternLine("II").setGroup("bar_stool").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(material.composter).key('#', material.slab).patternLine("# #").patternLine("# #").patternLine("###").setGroup("composter").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(material.hanging_sign_item, 3).key('I', retroChain()).key('#', material.log_stripped).patternLine("I I").patternLine("###").patternLine("###").setGroup("hanging_sign").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(material.shelf_block, 6).key('#', material.log_stripped).patternLine("###").patternLine("   ").patternLine("###").setGroup("shelf").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(material.chiseled_bookshelf).key('#', material.planks).key('S', material.slab).patternLine("###").patternLine("SSS").patternLine("###").setGroup("chiseled_bookshelf").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(material.gate).key('#', Items.STICK).key('W', material.planks).patternLine("#W#").patternLine("#W#").setGroup("end_planks_gates").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
+	    ShapelessRecipeBuilder.shapelessRecipe(material.button).addIngredient(material.planks).setGroup("end_planks_buttons").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.pressurePlate).key('#', material.planks).patternLine("##").setGroup("end_planks_plates").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.trapdoor, 2).key('#', material.planks).patternLine("###").patternLine("###").setGroup("end_trapdoors").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.door, 3).key('#', material.planks).patternLine("##").patternLine("##").patternLine("##").setGroup("end_doors").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
@@ -401,7 +441,7 @@ public class ModRecipes
 	    ShapedRecipeBuilder.shapedRecipe(material.ladder, 3).key('#', material.planks).key('I', Items.STICK).patternLine("I I").patternLine("I#I").patternLine("I I").setGroup("end_ladders").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.chest, 1).key('#', material.planks).patternLine("###").patternLine("# #").patternLine("###").setGroup("end_chests").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.sign, 3).key('#', material.planks).key('I', Items.STICK).patternLine("###").patternLine("###").patternLine(" I ").setGroup("end_signs").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
-//	    ShapedRecipeBuilder.shapedRecipe(material.barrel, 1).key('#', material.planks).key('S', material.slab).patternLine("#S#").patternLine("# #").patternLine("#S#").setGroup("end_barrels").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(material.barrel, 1).key('#', material.planks).key('S', material.slab).patternLine("#S#").patternLine("# #").patternLine("#S#").setGroup("end_barrels").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.shelf, 1).key('#', material.planks).key('P', Items.BOOK).patternLine("###").patternLine("PPP").patternLine("###").setGroup("end_bookshelves").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
 	}
 
@@ -424,6 +464,7 @@ public class ModRecipes
 	    registerLantern(material.lantern, material.slab, material.name);
 	    registerPedestal(material.pedestal, material.slab, material.pillar, material.name);
 	    ShapedRecipeBuilder.shapedRecipe(material.furnace).key('#', material.stone).patternLine("###").patternLine("# #").patternLine("###").setGroup("end_stone_furnaces").addCriterion("has_" + material.stone.getRegistryName().getPath(), hasItem(material.stone)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(material.flower_pot, 3).key('#', material.bricks).patternLine("# #").patternLine(" # ").setGroup("end_pots").addCriterion("has_" + material.bricks.getRegistryName().getPath(), hasItem(material.bricks)).build(consumer);
 
 //		// Stonecutting
 //		SingleItemRecipeBuilder.stonecuttingRecipe(Ingredient.fromItems(material.stone), material.bricks).addCriterion("has_" + material.stone.getRegistryName().getPath(), hasItem(material.stone)).build(consumer, rl(material.name + "_bricks_from_" + material.name + "_stonecutting"));

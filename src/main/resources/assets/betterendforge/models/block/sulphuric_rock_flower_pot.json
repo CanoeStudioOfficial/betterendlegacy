@@ -1,0 +1,6 @@
+{
+  "parent": "betterendforge:block/flower_pot",
+  "textures": {
+    "texture": "betterendforge:block/sulphuric_rock_flower_pot"
+  }
+}

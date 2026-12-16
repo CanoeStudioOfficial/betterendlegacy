@@ -32,6 +32,7 @@ public class LushAuroraCaveBiome extends BetterEndCaveBiome
 		this.addFloorFeature(ModFeatures.CAVE_BUSH, 5);
 		this.addFloorFeature(ModFeatures.CAVE_GRASS, 40);
 		this.addFloorFeature(ModFeatures.END_STONE_STALAGMITE_CAVEMOSS, 5);		
+		this.addFloorFeature(ModFeatures.STALACTITE_CLUSTER_CAVEMOSS, 3);
 		this.addCeilFeature(ModFeatures.CAVE_BUSH, 1);
 		this.addCeilFeature(ModFeatures.RUBINEA, 3);
 		this.addCeilFeature(ModFeatures.MAGNULA, 1);

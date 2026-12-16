@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "betterendforge:block/umbrella_tree_planks"
+  }
+}

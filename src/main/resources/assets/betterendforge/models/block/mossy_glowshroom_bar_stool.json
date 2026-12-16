@@ -1,0 +1,7 @@
+{
+  "parent": "betterendforge:block/bar_stool",
+  "textures": {
+    "cloth": "minecraft:blocks/wool_colored_gray",
+    "texture": "betterendforge:block/mossy_glowshroom_planks"
+  }
+}

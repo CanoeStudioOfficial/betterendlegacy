@@ -407,6 +407,10 @@ public class ModConfiguredFeatures
 	public static final ConfiguredFeature<?, ?> SULPHURIC_CAVE = 
 			new ConfiguredFeature<>(ModFeatures.SULPHURIC_CAVE,IFeatureConfig.NO_FEATURE_CONFIG).
 			decorated(Placement.COUNT.configure(new FeatureSpreadConfig(2)));
+
+	public static final ConfiguredFeature<?, ?> SULPHUR_HILL =
+			new ConfiguredFeature<>(ModFeatures.SULPHUR_HILL, IFeatureConfig.NO_FEATURE_CONFIG).
+			decorated(Placement.CHANCE.configure(new ChanceConfig(8)));
 	
 	public static final ConfiguredFeature<?, ?> SURFACE_VENT = 
 			new ConfiguredFeature<>(ModFeatures.SURFACE_VENT,IFeatureConfig.NO_FEATURE_CONFIG).

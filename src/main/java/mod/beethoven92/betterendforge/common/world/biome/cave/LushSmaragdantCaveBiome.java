@@ -26,6 +26,7 @@ public class LushSmaragdantCaveBiome extends BetterEndCaveBiome
 		
 		this.addFloorFeature(ModFeatures.SMARAGDANT_CRYSTAL, 1);
 		this.addFloorFeature(ModFeatures.SMARAGDANT_CRYSTAL_SHARD, 20);		
+		this.addFloorFeature(ModFeatures.STALACTITE_CLUSTER_CAVEMOSS, 3);
 		this.addCeilFeature(ModFeatures.END_STONE_STALACTITE, 1);
 		this.addCeilFeature(ModFeatures.MAGNULA, 1);
 	}

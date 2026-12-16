@@ -1,0 +1,6 @@
+{
+  "parent": "betterendforge:block/template_chiseled_bookshelf_slot_top_right",
+  "textures": {
+    "texture": "betterendforge:block/end_lotus_chiseled_bookshelf_empty"
+  }
+}

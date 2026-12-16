@@ -1,0 +1,7 @@
+{
+  "parent": "betterendforge:block/hanging_sign_wall_template",
+  "textures": {
+    "all": "betterendforge:block/mossy_glowshroom_hanging_sign",
+    "particle": "betterendforge:block/mossy_glowshroom_stripped_log_side"
+  }
+}

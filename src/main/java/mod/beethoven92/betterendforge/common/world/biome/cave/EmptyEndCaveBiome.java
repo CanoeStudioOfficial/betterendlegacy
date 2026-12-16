@@ -16,6 +16,7 @@ public class EmptyEndCaveBiome extends BetterEndCaveBiome
 				.setAmbientSound(ModSoundEvents.AMBIENT_CAVES));
 		
 		this.addFloorFeature(ModFeatures.END_STONE_STALAGMITE, 1);
+		this.addFloorFeature(ModFeatures.STALACTITE_CLUSTER, 2);
 		this.addCeilFeature(ModFeatures.END_STONE_STALACTITE, 1);
 	}
 	

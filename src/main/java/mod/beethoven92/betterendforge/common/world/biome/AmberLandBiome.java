@@ -23,7 +23,6 @@ public class AmberLandBiome extends BetterEndBiome {
 				.setParticles(EndParticleType.AMBER_SPHERE, 0.001F)
 				.setSurface(ModBlocks.AMBER_MOSS)
 				.addFeature(Decoration.UNDERGROUND_ORES, ModConfiguredFeatures.AMBER_ORE)
-				.addFeature(Decoration.LAKES, ModConfiguredFeatures.END_LAKE_RARE)
 				.addFeature(Decoration.VEGETAL_DECORATION, ModConfiguredFeatures.HELIX_TREE)
 				.addFeature(Decoration.VEGETAL_DECORATION, ModConfiguredFeatures.LANCELEAF)
 				.addFeature(Decoration.VEGETAL_DECORATION, ModConfiguredFeatures.GLOW_PILLAR)

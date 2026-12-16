@@ -23,7 +23,6 @@ public class GlowingGrasslandsBiome extends BetterEndBiome
 				.setAmbientSound(ModSoundEvents.AMBIENT_GLOWING_GRASSLANDS)
 				.setParticles(EndParticleType.FIREFLY, 0.001F)
 				.setSurface(ModBlocks.END_MOSS)
-				.addFeature(Decoration.LAKES, ModConfiguredFeatures.END_LAKE_RARE)
 				.addFeature(Decoration.VEGETAL_DECORATION, ModConfiguredFeatures.LUMECORN)
 				.addFeature(Decoration.VEGETAL_DECORATION, ModConfiguredFeatures.BLOOMING_COOKSONIA)
 				.addFeature(Decoration.VEGETAL_DECORATION, ModConfiguredFeatures.SALTEAGO)

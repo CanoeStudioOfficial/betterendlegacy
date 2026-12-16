@@ -15,6 +15,7 @@ import mod.beethoven92.betterendforge.common.block.BlockProperties.TripleShape;
 import mod.beethoven92.betterendforge.common.block.material.*;
 import mod.beethoven92.betterendforge.common.block.template.*;
 import mod.beethoven92.betterendforge.common.item.FlamaleaItem;
+import mod.beethoven92.betterendforge.common.item.HangingSignItem;
 import mod.beethoven92.betterendforge.common.item.ModArmorMaterial;
 import mod.beethoven92.betterendforge.common.item.ModItemTier;
 import mod.beethoven92.betterendforge.core.duck.BlockAccessor;
@@ -1164,6 +1165,8 @@ public class ModBlocks {
         }
     }.setHardness(3.0F).setResistance(9.0F));
 
+    public static final Block END_STONE_FLOWER_POT = registerBlockWithDefaultItem("end_stone_flower_pot", () -> new EndFlowerPotBlock().setHardness(3.0F).setResistance(9.0F));
+
 //    // FLOWER POT BLOCKS
 //    public static final Block POTTED_MOSSY_GLOWSHROOM_SAPLING = registerFlowerPotBlock("potted_mossy_glowshroom_sapling", MOSSY_GLOWSHROOM_SAPLING);
 //    public static final Block POTTED_LACUGROVE_SAPLING = registerFlowerPotBlock("potted_lacugrove_sapling", LACUGROVE_SAPLING);
@@ -1181,6 +1184,7 @@ public class ModBlocks {
     }
 
     public static final WoodenMaterial MOSSY_GLOWSHROOM = createWoodenMaterial("mossy_glowshroom", MapColor.GRAY, MapColor.WOOD);
+
     public static final WoodenMaterial LACUGROVE = createWoodenMaterial("lacugrove", MapColor.BROWN, MapColor.YELLOW);
     public static final WoodenMaterial END_LOTUS = createWoodenMaterial("end_lotus", MapColor.LIGHT_BLUE, MapColor.CYAN);
     public static final WoodenMaterial PYTHADENDRON = createWoodenMaterial("pythadendron", MapColor.MAGENTA, MapColor.PURPLE);
@@ -1190,6 +1194,19 @@ public class ModBlocks {
     public static final WoodenMaterial UMBRELLA_TREE = createWoodenMaterial("umbrella_tree", MapColor.BLUE, MapColor.GREEN);
     public static final WoodenMaterial JELLYSHROOM = createWoodenMaterial("jellyshroom", MapColor.PURPLE, MapColor.LIGHT_BLUE);
     public static final WoodenMaterial LUCERNIA = createWoodenMaterial("lucernia", MapColor.ADOBE, MapColor.ADOBE);
+
+    public static final Block LUCERNIA_JELLYSHROOM_CHAIR = registerBlockWithDefaultItem("lucernia_jellyshroom_chair",
+            () -> ((BlockAccessor)new ChairBlock().setHardness(2.0F).setResistance(2.0F)).invokeSetSoundType(SoundType.WOOD));
+    public static final Block LUCERNIA_JELLYSHROOM_TABURET = registerBlockWithDefaultItem("lucernia_jellyshroom_taburet",
+            () -> ((BlockAccessor)new SeatBlock(SeatBlock.TABURET_SHAPE, 6.0D / 16.0D).setHardness(2.0F).setResistance(2.0F)).invokeSetSoundType(SoundType.WOOD));
+    public static final Block LUCERNIA_JELLYSHROOM_BAR_STOOL = registerBlockWithDefaultItem("lucernia_jellyshroom_bar_stool",
+            () -> ((BlockAccessor)new SeatBlock(SeatBlock.BAR_STOOL_SHAPE, 12.0D / 16.0D).setHardness(2.0F).setResistance(2.0F)).invokeSetSoundType(SoundType.WOOD));
+    public static final Block LUCERNIA_JELLYSHROOM_HANGING_SIGN = registerBlock("lucernia_jellyshroom_hanging_sign",
+            () -> ((BlockAccessor)new HangingSignBlock().setHardness(1.0F)).invokeSetSoundType(SoundType.WOOD));
+    public static final Block LUCERNIA_JELLYSHROOM_HANGING_WALL_SIGN = registerBlock("lucernia_jellyshroom_hanging_wall_sign",
+            () -> ((BlockAccessor)new HangingWallSignBlock().setHardness(1.0F)).invokeSetSoundType(SoundType.WOOD));
+    public static final Item LUCERNIA_JELLYSHROOM_HANGING_SIGN_ITEM = ModItems.registerItem("lucernia_jellyshroom_hanging_sign",
+            () -> new HangingSignItem((HangingSignBlock) LUCERNIA_JELLYSHROOM_HANGING_SIGN, (HangingWallSignBlock) LUCERNIA_JELLYSHROOM_HANGING_WALL_SIGN).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 
     public static final Block LUCERNIA_SAPLING = registerBlockWithDefaultItem("lucernia_sapling", () -> new LucerniaSaplingBlock(Material.PLANTS).setHardness(0).setResistance(0).setTickRandomly(true));
 

@@ -2,6 +2,7 @@ package mod.beethoven92.betterendforge.common.world.biome.cave;
 
 import mod.beethoven92.betterendforge.client.audio.BetterEndMusicNames;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
+import mod.beethoven92.betterendforge.common.init.ModFeatures;
 import mod.beethoven92.betterendforge.common.init.ModSoundEvents;
 import mod.beethoven92.betterendforge.common.world.biome.BetterEndCaveBiome;
 import mod.beethoven92.betterendforge.common.world.biome.BiomeTemplate;
@@ -29,6 +30,7 @@ public class JadeCaveBiome extends BetterEndCaveBiome {
 		JADE[0] = ModBlocks.VIRID_JADESTONE.stone.getDefaultState();
 		JADE[1] = ModBlocks.AZURE_JADESTONE.stone.getDefaultState();
 		JADE[2] = ModBlocks.SANDY_JADESTONE.stone.getDefaultState();
+		this.addFloorFeature(ModFeatures.STALACTITE_CLUSTER, 2);
 	}
 	
 	@Override

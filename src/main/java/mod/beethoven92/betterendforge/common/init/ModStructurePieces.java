@@ -18,6 +18,8 @@ public class ModStructurePieces
         registerStructurePiece(PaintedMountainPiece.class, new ResourceLocation(BetterEnd.MOD_ID, "painted_mountain_piece"));
         registerStructurePiece(NBTPiece.class, new ResourceLocation(BetterEnd.MOD_ID, "nbt_piece"));
         registerStructurePiece(EndBridgePiece.class, new ResourceLocation(BetterEnd.MOD_ID, "end_bridge_piece"));
+        registerStructurePiece(SulphuricCavePiece.class, new ResourceLocation(BetterEnd.MOD_ID, "sulphuric_cave_piece"));
+        registerStructurePiece(EndVillagePiece.class, new ResourceLocation(BetterEnd.MOD_ID, "end_village_piece"));
     }
 
     static void registerStructurePiece(Class<? extends StructureComponent> cl, ResourceLocation rl)

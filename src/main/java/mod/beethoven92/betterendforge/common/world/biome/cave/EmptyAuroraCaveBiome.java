@@ -23,6 +23,7 @@ public class EmptyAuroraCaveBiome extends BetterEndCaveBiome
 				.setParticles(EndParticleType.GLOWING_SPHERE, 0.001F));
 		
 		this.addFloorFeature(ModFeatures.BIG_AURORA_CRYSTAL, 1);		
+		this.addFloorFeature(ModFeatures.STALACTITE_CLUSTER, 2);
 		this.addCeilFeature(ModFeatures.END_STONE_STALACTITE, 1);
 	}
 	

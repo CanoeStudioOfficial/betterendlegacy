@@ -3,6 +3,7 @@ package mod.beethoven92.betterendforge.common.init;
 import mod.beethoven92.betterendforge.BetterEnd;
 import mod.beethoven92.betterendforge.common.entity.CubozoaEntity;
 import mod.beethoven92.betterendforge.common.entity.DragonflyEntity;
+import mod.beethoven92.betterendforge.common.entity.EntityChair;
 import mod.beethoven92.betterendforge.common.entity.EndFishEntity;
 import mod.beethoven92.betterendforge.common.entity.EndSlimeEntity;
 import mod.beethoven92.betterendforge.common.entity.ShadowWalkerEntity;
@@ -24,6 +25,7 @@ public class ModEntityTypes
 		EntityRegistry.registerModEntity(new ResourceLocation(BetterEnd.MOD_ID, "end_slime"), EndSlimeEntity.class, "end_slime", 3, BetterEnd.instance, 64, 3, true);
 		EntityRegistry.registerModEntity(new ResourceLocation(BetterEnd.MOD_ID, "cubozoa"), CubozoaEntity.class,"cubozoa", 4, BetterEnd.instance, 64, 3, true);
 		EntityRegistry.registerModEntity(new ResourceLocation(BetterEnd.MOD_ID, "silk_moth"), SilkMothEntity.class, "silk_moth", 5, BetterEnd.instance, 64, 3, true);
+		EntityRegistry.registerModEntity(new ResourceLocation(BetterEnd.MOD_ID, "chair"), EntityChair.class, "chair", 6, BetterEnd.instance, 64, 1, false);
 
 		EntityRegistry.registerEgg(new ResourceLocation(BetterEnd.MOD_ID, "end_fish"), ModMathHelper.getColor(3, 50, 76), ModMathHelper.getColor(120, 206, 255));
 		EntityRegistry.registerEgg(new ResourceLocation(BetterEnd.MOD_ID, "dragonfly"), ModMathHelper.getColor(32, 42, 176), ModMathHelper.getColor(115, 225, 249));

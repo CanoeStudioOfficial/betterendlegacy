@@ -25,7 +25,6 @@ public class ShadowForestBiome extends BetterEndBiome
 				setAmbientSound(ModSoundEvents.AMBIENT_CHORUS_FOREST).
 				setMusic(BetterEndMusicNames.MUSIC_DARK).
 				addFeature(Decoration.UNDERGROUND_ORES, ModConfiguredFeatures.VIOLECITE_LAYER).
-				addFeature(Decoration.LAKES, ModConfiguredFeatures.END_LAKE_RARE).
 				addFeature(Decoration.VEGETAL_DECORATION, ModConfiguredFeatures.DRAGON_TREE).
 				addFeature(Decoration.VEGETAL_DECORATION, ModConfiguredFeatures.DRAGON_TREE_BUSH).
 				addFeature(Decoration.VEGETAL_DECORATION, ModConfiguredFeatures.SHADOW_PLANT).

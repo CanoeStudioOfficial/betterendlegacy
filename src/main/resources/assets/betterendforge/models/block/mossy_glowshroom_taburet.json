@@ -1,0 +1,6 @@
+{
+  "parent": "betterendforge:block/taburet",
+  "textures": {
+    "texture": "betterendforge:block/mossy_glowshroom_planks"
+  }
+}

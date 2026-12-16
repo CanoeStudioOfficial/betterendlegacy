@@ -28,7 +28,7 @@ public class SulphurSpringsBiome extends BetterEndBiome
 				setParticles(EndParticleType.SULPHUR, 0.001F).
 				addFeature(Decoration.RAW_GENERATION, ModConfiguredFeatures.GEYSER).
 				addFeature(Decoration.LAKES, ModConfiguredFeatures.SULPHURIC_LAKE).
-				addFeature(Decoration.RAW_GENERATION, ModConfiguredFeatures.SULPHURIC_CAVE).
+				addFeature(Decoration.SURFACE_STRUCTURES, ModConfiguredFeatures.SULPHUR_HILL).
 				addFeature(Decoration.SURFACE_STRUCTURES, ModConfiguredFeatures.SURFACE_VENT).
 				addFeature(Decoration.VEGETAL_DECORATION, ModConfiguredFeatures.HYDRALUX).
 				addFeature(Decoration.VEGETAL_DECORATION, ModConfiguredFeatures.CHARNIA_ORANGE).

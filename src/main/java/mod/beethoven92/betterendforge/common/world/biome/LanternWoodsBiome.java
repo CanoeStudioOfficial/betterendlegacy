@@ -19,7 +19,6 @@ public class LanternWoodsBiome extends BetterEndBiome {
 				.setSurface(ModBlocks.RUTISCUS)
 				.setMusic(BetterEndMusicNames.MUSIC_FOREST)
 				.setParticles(EndParticleType.GLOWING_SPHERE, 0.001F)
-				.addFeature(Decoration.LAKES, ModConfiguredFeatures.END_LAKE_NORMAL)
 				.addFeature(Decoration.VEGETAL_DECORATION, ModConfiguredFeatures.FLAMAEA)
 				.addFeature(Decoration.VEGETAL_DECORATION, ModConfiguredFeatures.LUCERNIA)
 				.addFeature(Decoration.VEGETAL_DECORATION, ModConfiguredFeatures.LUCERNIA_BUSH)

@@ -24,6 +24,7 @@ public class EmptySmaragdantCaveBiome extends BetterEndCaveBiome
 		
 		this.addFloorFeature(ModFeatures.SMARAGDANT_CRYSTAL, 1);
 		this.addFloorFeature(ModFeatures.SMARAGDANT_CRYSTAL_SHARD, 20);		
+		this.addFloorFeature(ModFeatures.STALACTITE_CLUSTER, 2);
 		this.addCeilFeature(ModFeatures.END_STONE_STALACTITE, 1);
 	}
 	

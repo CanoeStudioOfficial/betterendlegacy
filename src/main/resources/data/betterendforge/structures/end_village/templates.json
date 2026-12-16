@@ -1,0 +1,2087 @@
+{
+  "templates": {
+    "center/light_pyramid_01": {
+      "size": [
+        9,
+        6,
+        9
+      ],
+      "connectors": [
+        {
+          "pos": [
+            0,
+            1,
+            4
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:air"
+        },
+        {
+          "pos": [
+            4,
+            1,
+            0
+          ],
+          "front": "north",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:air"
+        },
+        {
+          "pos": [
+            4,
+            1,
+            8
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:air"
+        },
+        {
+          "pos": [
+            8,
+            1,
+            4
+          ],
+          "front": "east",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:air"
+        }
+      ]
+    },
+    "center/light_pyramid_02": {
+      "size": [
+        9,
+        6,
+        9
+      ],
+      "connectors": [
+        {
+          "pos": [
+            0,
+            1,
+            4
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            4,
+            1,
+            0
+          ],
+          "front": "north",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            4,
+            1,
+            8
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            8,
+            1,
+            4
+          ],
+          "front": "east",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "decoration/fountain_01": {
+      "size": [
+        10,
+        6,
+        9
+      ],
+      "connectors": [
+        {
+          "pos": [
+            4,
+            2,
+            8
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "minecraft:street_entrance",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "decoration/pond_01": {
+      "size": [
+        8,
+        6,
+        8
+      ],
+      "connectors": [
+        {
+          "pos": [
+            7,
+            1,
+            4
+          ],
+          "front": "east",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "minecraft:street_entrance",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "decoration/respawn_01": {
+      "size": [
+        9,
+        9,
+        9
+      ],
+      "connectors": [
+        {
+          "pos": [
+            0,
+            1,
+            4
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "minecraft:street_entrance",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            8,
+            1,
+            6
+          ],
+          "front": "east",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "decoration/respawn_02": {
+      "size": [
+        9,
+        8,
+        9
+      ],
+      "connectors": [
+        {
+          "pos": [
+            4,
+            1,
+            8
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "minecraft:street_entrance",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "betterend:mossy_glowshroom_slab[type=bottom,waterlogged=false]"
+        }
+      ]
+    },
+    "decoration/stable_01": {
+      "size": [
+        12,
+        9,
+        11
+      ],
+      "connectors": [
+        {
+          "pos": [
+            6,
+            2,
+            10
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "minecraft:street_entrance",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "decoration/work_01": {
+      "size": [
+        7,
+        3,
+        7
+      ],
+      "connectors": [
+        {
+          "pos": [
+            0,
+            1,
+            6
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:street_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            4,
+            1,
+            0
+          ],
+          "front": "north",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "minecraft:street_entrance",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "houses/animal_pen_01": {
+      "size": [
+        15,
+        7,
+        17
+      ],
+      "connectors": [
+        {
+          "pos": [
+            0,
+            1,
+            6
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "minecraft:street_entrance",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            0,
+            1,
+            13
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            0,
+            1,
+            16
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            4,
+            1,
+            16
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            5,
+            1,
+            16
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "minecraft:street_entrance",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "houses/small_house_01": {
+      "size": [
+        11,
+        9,
+        10
+      ],
+      "connectors": [
+        {
+          "pos": [
+            10,
+            1,
+            5
+          ],
+          "front": "east",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "minecraft:empty",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "houses/small_house_02": {
+      "size": [
+        10,
+        9,
+        10
+      ],
+      "connectors": [
+        {
+          "pos": [
+            9,
+            1,
+            4
+          ],
+          "front": "east",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "houses/small_house_03": {
+      "size": [
+        8,
+        9,
+        8
+      ],
+      "connectors": [
+        {
+          "pos": [
+            3,
+            1,
+            7
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "betterend:sandy_jadestone_plate[powered=false]"
+        }
+      ]
+    },
+    "houses/small_house_04": {
+      "size": [
+        9,
+        11,
+        9
+      ],
+      "connectors": [
+        {
+          "pos": [
+            8,
+            1,
+            4
+          ],
+          "front": "east",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "houses/small_house_05": {
+      "size": [
+        10,
+        8,
+        9
+      ],
+      "connectors": [
+        {
+          "pos": [
+            9,
+            1,
+            4
+          ],
+          "front": "east",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "houses/small_house_06": {
+      "size": [
+        8,
+        9,
+        9
+      ],
+      "connectors": [
+        {
+          "pos": [
+            4,
+            1,
+            0
+          ],
+          "front": "north",
+          "top": "up",
+          "name": "betterend:bottom",
+          "target": "betterend:bottom",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "houses/small_house_07": {
+      "size": [
+        8,
+        9,
+        8
+      ],
+      "connectors": [
+        {
+          "pos": [
+            7,
+            1,
+            4
+          ],
+          "front": "east",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "minecraft:street_entrance",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "houses/small_house_08": {
+      "size": [
+        8,
+        10,
+        8
+      ],
+      "connectors": [
+        {
+          "pos": [
+            3,
+            1,
+            7
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "minecraft:empty",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "houses/small_house_09": {
+      "size": [
+        11,
+        9,
+        11
+      ],
+      "connectors": [
+        {
+          "pos": [
+            6,
+            1,
+            0
+          ],
+          "front": "north",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "minecraft:empty",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "houses/small_house_10": {
+      "size": [
+        8,
+        9,
+        9
+      ],
+      "connectors": [
+        {
+          "pos": [
+            0,
+            1,
+            4
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "minecraft:empty",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "houses/small_house_11": {
+      "size": [
+        9,
+        9,
+        11
+      ],
+      "connectors": [
+        {
+          "pos": [
+            0,
+            1,
+            5
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "minecraft:empty",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "betterend:dragon_tree_door[facing=west,half=lower,hinge=left,open=false,powered=false]"
+        }
+      ]
+    },
+    "houses/small_house_12": {
+      "size": [
+        11,
+        9,
+        9
+      ],
+      "connectors": []
+    },
+    "houses/small_house_13": {
+      "size": [
+        12,
+        8,
+        12
+      ],
+      "connectors": [
+        {
+          "pos": [
+            10,
+            1,
+            5
+          ],
+          "front": "east",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "minecraft:empty",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "houses/small_house_14": {
+      "size": [
+        13,
+        9,
+        13
+      ],
+      "connectors": [
+        {
+          "pos": [
+            0,
+            1,
+            6
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "minecraft:empty",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "houses/small_house_15": {
+      "size": [
+        13,
+        9,
+        11
+      ],
+      "connectors": [
+        {
+          "pos": [
+            0,
+            1,
+            5
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "minecraft:empty",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "houses/small_house_16": {
+      "size": [
+        8,
+        6,
+        9
+      ],
+      "connectors": [
+        {
+          "pos": [
+            3,
+            1,
+            8
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "minecraft:street_entrance",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "houses/small_house_17": {
+      "size": [
+        16,
+        11,
+        17
+      ],
+      "connectors": [
+        {
+          "pos": [
+            0,
+            1,
+            8
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "minecraft:street_entrance",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "streets/curve_01": {
+      "size": [
+        8,
+        6,
+        6
+      ],
+      "connectors": [
+        {
+          "pos": [
+            1,
+            0,
+            2
+          ],
+          "front": "up",
+          "top": "west",
+          "name": "betterend:bottom",
+          "target": "betterend:bottom",
+          "pool": "betterend:village/street_decorations",
+          "joint": "rollable",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            5,
+            0,
+            3
+          ],
+          "front": "up",
+          "top": "west",
+          "name": "betterend:bottom",
+          "target": "betterend:bottom",
+          "pool": "betterend:village/street_decorations",
+          "joint": "rollable",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            1,
+            1,
+            5
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            3,
+            1,
+            0
+          ],
+          "front": "north",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            7,
+            1,
+            1
+          ],
+          "front": "east",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "streets/curve_02": {
+      "size": [
+        15,
+        12,
+        16
+      ],
+      "connectors": [
+        {
+          "pos": [
+            2,
+            0,
+            2
+          ],
+          "front": "up",
+          "top": "west",
+          "name": "betterend:bottom_street",
+          "target": "betterend:bottom",
+          "pool": "betterend:village/street_decorations",
+          "joint": "rollable",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            0,
+            1,
+            15
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            3,
+            1,
+            15
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:street_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            6,
+            1,
+            9
+          ],
+          "front": "north",
+          "top": "up",
+          "name": "betterend:street_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            8,
+            1,
+            7
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:street_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            8,
+            1,
+            14
+          ],
+          "front": "east",
+          "top": "up",
+          "name": "betterend:street_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            13,
+            1,
+            0
+          ],
+          "front": "north",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "streets/street_01": {
+      "size": [
+        5,
+        6,
+        9
+      ],
+      "connectors": [
+        {
+          "pos": [
+            4,
+            0,
+            6
+          ],
+          "front": "up",
+          "top": "east",
+          "name": "betterend:bottom",
+          "target": "betterend:bottom",
+          "pool": "betterend:village/street_decorations",
+          "joint": "rollable",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            1,
+            1,
+            5
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            1,
+            1,
+            8
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:air"
+        },
+        {
+          "pos": [
+            2,
+            1,
+            0
+          ],
+          "front": "north",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:air"
+        },
+        {
+          "pos": [
+            4,
+            1,
+            2
+          ],
+          "front": "east",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "streets/street_02": {
+      "size": [
+        13,
+        6,
+        5
+      ],
+      "connectors": [
+        {
+          "pos": [
+            0,
+            1,
+            2
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            4,
+            1,
+            0
+          ],
+          "front": "north",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:air"
+        },
+        {
+          "pos": [
+            6,
+            1,
+            1
+          ],
+          "front": "up",
+          "top": "south",
+          "name": "betterend:bottom",
+          "target": "betterend:bottom",
+          "pool": "betterend:village/street_decorations",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            6,
+            1,
+            4
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:air"
+        },
+        {
+          "pos": [
+            7,
+            1,
+            4
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:air"
+        },
+        {
+          "pos": [
+            11,
+            1,
+            0
+          ],
+          "front": "north",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:air"
+        },
+        {
+          "pos": [
+            12,
+            1,
+            0
+          ],
+          "front": "east",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "streets/street_03": {
+      "size": [
+        20,
+        11,
+        14
+      ],
+      "connectors": [
+        {
+          "pos": [
+            6,
+            0,
+            5
+          ],
+          "front": "up",
+          "top": "west",
+          "name": "betterend:bottom_street",
+          "target": "betterend:bottom",
+          "pool": "betterend:village/street_decorations",
+          "joint": "rollable",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            9,
+            0,
+            10
+          ],
+          "front": "up",
+          "top": "west",
+          "name": "betterend:bottom_street",
+          "target": "betterend:bottom",
+          "pool": "betterend:village/street_decorations",
+          "joint": "rollable",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            15,
+            0,
+            4
+          ],
+          "front": "up",
+          "top": "west",
+          "name": "betterend:bottom_street",
+          "target": "betterend:bottom",
+          "pool": "betterend:village/street_decorations",
+          "joint": "rollable",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            15,
+            0,
+            12
+          ],
+          "front": "up",
+          "top": "west",
+          "name": "betterend:bottom_street",
+          "target": "betterend:bottom",
+          "pool": "betterend:village/street_decorations",
+          "joint": "rollable",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            0,
+            1,
+            2
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:street_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            0,
+            1,
+            9
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            4,
+            1,
+            0
+          ],
+          "front": "north",
+          "top": "up",
+          "name": "betterend:street_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            4,
+            1,
+            13
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:street_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            12,
+            1,
+            13
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:street_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            17,
+            1,
+            0
+          ],
+          "front": "north",
+          "top": "up",
+          "name": "betterend:street_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            19,
+            1,
+            11
+          ],
+          "front": "east",
+          "top": "up",
+          "name": "betterend:street_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            19,
+            1,
+            13
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "streets/street_04": {
+      "size": [
+        20,
+        13,
+        20
+      ],
+      "connectors": [
+        {
+          "pos": [
+            4,
+            0,
+            0
+          ],
+          "front": "up",
+          "top": "west",
+          "name": "betterend:bottom_street",
+          "target": "betterend:bottom",
+          "pool": "betterend:village/street_decorations",
+          "joint": "rollable",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            0,
+            1,
+            0
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            8,
+            1,
+            2
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:street_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            10,
+            1,
+            0
+          ],
+          "front": "north",
+          "top": "up",
+          "name": "betterend:street_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            11,
+            1,
+            2
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:street_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            17,
+            1,
+            0
+          ],
+          "front": "north",
+          "top": "up",
+          "name": "betterend:street_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            19,
+            1,
+            1
+          ],
+          "front": "east",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "streets/t_crossing_01": {
+      "size": [
+        9,
+        6,
+        16
+      ],
+      "connectors": [
+        {
+          "pos": [
+            1,
+            0,
+            9
+          ],
+          "front": "up",
+          "top": "west",
+          "name": "betterend:bottom_street",
+          "target": "betterend:bottom",
+          "pool": "betterend:village/street_decorations",
+          "joint": "rollable",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            8,
+            0,
+            11
+          ],
+          "front": "up",
+          "top": "east",
+          "name": "betterend:bottom",
+          "target": "betterend:bottom",
+          "pool": "betterend:village/street_decorations",
+          "joint": "rollable",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            0,
+            1,
+            5
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:street_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            0,
+            1,
+            12
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            5,
+            1,
+            0
+          ],
+          "front": "north",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            6,
+            1,
+            15
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:street_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            8,
+            1,
+            6
+          ],
+          "front": "east",
+          "top": "up",
+          "name": "betterend:street_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            8,
+            1,
+            15
+          ],
+          "front": "east",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "streets/t_crossing_02": {
+      "size": [
+        21,
+        12,
+        22
+      ],
+      "connectors": [
+        {
+          "pos": [
+            1,
+            0,
+            10
+          ],
+          "front": "up",
+          "top": "north",
+          "name": "betterend:bottom",
+          "target": "betterend:bottom",
+          "pool": "betterend:village/street_decorations",
+          "joint": "rollable",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            6,
+            0,
+            6
+          ],
+          "front": "up",
+          "top": "east",
+          "name": "betterend:bottom",
+          "target": "betterend:bottom",
+          "pool": "betterend:village/street_decorations",
+          "joint": "rollable",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            6,
+            0,
+            16
+          ],
+          "front": "up",
+          "top": "south",
+          "name": "betterend:bottom",
+          "target": "betterend:bottom",
+          "pool": "betterend:village/street_decorations",
+          "joint": "rollable",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            16,
+            0,
+            5
+          ],
+          "front": "up",
+          "top": "west",
+          "name": "betterend:bottom_street",
+          "target": "betterend:bottom",
+          "pool": "betterend:village/street_decorations",
+          "joint": "rollable",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            0,
+            1,
+            7
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            0,
+            1,
+            8
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            0,
+            1,
+            16
+          ],
+          "front": "west",
+          "top": "up",
+          "name": "betterend:building_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            3,
+            1,
+            0
+          ],
+          "front": "north",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            4,
+            1,
+            21
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            15,
+            1,
+            9
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "betterend:street_entrance",
+          "target": "betterend:building_entrance",
+          "pool": "betterend:village/houses",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        },
+        {
+          "pos": [
+            20,
+            1,
+            6
+          ],
+          "front": "east",
+          "top": "up",
+          "name": "betterend:street",
+          "target": "betterend:street",
+          "pool": "betterend:village/streets",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "street_decoration/lamp_02": {
+      "size": [
+        1,
+        5,
+        1
+      ],
+      "connectors": [
+        {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "front": "down",
+          "top": "north",
+          "name": "betterend:bottom",
+          "target": "betterend:bottom",
+          "pool": "minecraft:empty",
+          "joint": "rollable",
+          "final": "betterend:flavolite_pedestal[has_item=false,has_light=false,state=bottom]"
+        }
+      ]
+    },
+    "street_decoration/lamp_05": {
+      "size": [
+        3,
+        5,
+        3
+      ],
+      "connectors": [
+        {
+          "pos": [
+            1,
+            0,
+            1
+          ],
+          "front": "down",
+          "top": "west",
+          "name": "betterend:bottom",
+          "target": "minecraft:bottom_street",
+          "pool": "minecraft:empty",
+          "joint": "rollable",
+          "final": "betterend:violecite_pillar[axis=y]"
+        }
+      ]
+    },
+    "street_decoration/lamp_06": {
+      "size": [
+        1,
+        5,
+        1
+      ],
+      "connectors": [
+        {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "front": "down",
+          "top": "west",
+          "name": "betterend:bottom",
+          "target": "minecraft:bottom_street",
+          "pool": "minecraft:empty",
+          "joint": "rollable",
+          "final": "betterend:violecite_pedestal[has_item=false,has_light=false,state=bottom]"
+        }
+      ]
+    },
+    "street_decoration/obsidian_01": {
+      "size": [
+        3,
+        3,
+        3
+      ],
+      "connectors": [
+        {
+          "pos": [
+            1,
+            0,
+            1
+          ],
+          "front": "down",
+          "top": "west",
+          "name": "betterend:bottom",
+          "target": "minecraft:bottom_street",
+          "pool": "minecraft:empty",
+          "joint": "rollable",
+          "final": "minecraft:obsidian"
+        }
+      ]
+    },
+    "street_decoration/obsidian_02": {
+      "size": [
+        3,
+        1,
+        3
+      ],
+      "connectors": [
+        {
+          "pos": [
+            1,
+            0,
+            2
+          ],
+          "front": "down",
+          "top": "west",
+          "name": "betterend:bottom",
+          "target": "minecraft:bottom_street",
+          "pool": "minecraft:empty",
+          "joint": "rollable",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "street_decoration/obsidian_03": {
+      "size": [
+        3,
+        2,
+        3
+      ],
+      "connectors": [
+        {
+          "pos": [
+            2,
+            0,
+            0
+          ],
+          "front": "down",
+          "top": "west",
+          "name": "betterend:bottom",
+          "target": "minecraft:bottom_street",
+          "pool": "minecraft:empty",
+          "joint": "rollable",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    },
+    "street_decoration/obsidian_04": {
+      "size": [
+        3,
+        2,
+        2
+      ],
+      "connectors": [
+        {
+          "pos": [
+            1,
+            0,
+            0
+          ],
+          "front": "down",
+          "top": "west",
+          "name": "betterend:bottom",
+          "target": "minecraft:bottom_street",
+          "pool": "minecraft:empty",
+          "joint": "rollable",
+          "final": "betterend:tail_moss[facing=west]"
+        }
+      ]
+    },
+    "street_decoration/obsidian_05": {
+      "size": [
+        3,
+        4,
+        3
+      ],
+      "connectors": [
+        {
+          "pos": [
+            2,
+            0,
+            0
+          ],
+          "front": "down",
+          "top": "west",
+          "name": "betterend:bottom",
+          "target": "minecraft:bottom_street",
+          "pool": "minecraft:empty",
+          "joint": "rollable",
+          "final": "minecraft:obsidian"
+        }
+      ]
+    },
+    "terminators/street_terminator_01": {
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "connectors": [
+        {
+          "pos": [
+            0,
+            1,
+            0
+          ],
+          "front": "south",
+          "top": "up",
+          "name": "minecraft:bottom",
+          "target": "minecraft:bottom",
+          "pool": "minecraft:empty",
+          "joint": "aligned",
+          "final": "minecraft:structure_void"
+        }
+      ]
+    }
+  },
+  "pools": {
+    "betterend:village/center_piece": [
+      [
+        "center/light_pyramid_01",
+        2
+      ],
+      [
+        "center/light_pyramid_02",
+        1
+      ]
+    ],
+    "betterend:village/decorations": [],
+    "betterend:village/houses": [
+      [
+        "houses/small_house_01",
+        4
+      ],
+      [
+        "houses/small_house_02",
+        4
+      ],
+      [
+        "houses/small_house_03",
+        2
+      ],
+      [
+        "houses/small_house_04",
+        4
+      ],
+      [
+        "houses/small_house_05",
+        4
+      ],
+      [
+        "houses/small_house_06",
+        4
+      ],
+      [
+        "houses/small_house_07",
+        4
+      ],
+      [
+        "houses/small_house_08",
+        4
+      ],
+      [
+        "houses/small_house_09",
+        4
+      ],
+      [
+        "houses/small_house_10",
+        2
+      ],
+      [
+        "houses/small_house_11",
+        1
+      ],
+      [
+        "houses/small_house_12",
+        4
+      ],
+      [
+        "houses/small_house_13",
+        4
+      ],
+      [
+        "houses/small_house_14",
+        4
+      ],
+      [
+        "houses/small_house_15",
+        4
+      ],
+      [
+        "houses/small_house_16",
+        2
+      ],
+      [
+        "houses/small_house_17",
+        4
+      ],
+      [
+        "houses/animal_pen_01",
+        3
+      ],
+      [
+        "decoration/stable_01",
+        2
+      ],
+      [
+        "decoration/pond_01",
+        1
+      ],
+      [
+        "decoration/respawn_01",
+        1
+      ],
+      [
+        "decoration/respawn_02",
+        1
+      ],
+      [
+        "decoration/fountain_01",
+        1
+      ],
+      [
+        "street_decoration/work_01",
+        1
+      ]
+    ],
+    "betterend:village/streets": [
+      [
+        "streets/street_01",
+        6
+      ],
+      [
+        "streets/street_02",
+        5
+      ],
+      [
+        "streets/street_03",
+        7
+      ],
+      [
+        "streets/street_04",
+        6
+      ],
+      [
+        "streets/curve_01",
+        8
+      ],
+      [
+        "streets/curve_02",
+        8
+      ],
+      [
+        "streets/t_crossing_01",
+        4
+      ],
+      [
+        "streets/t_crossing_02",
+        4
+      ]
+    ],
+    "betterend:village/street_decorations": [
+      [
+        "street_decoration/lamp_02",
+        4
+      ],
+      [
+        "street_decoration/lamp_05",
+        2
+      ],
+      [
+        "street_decoration/lamp_06",
+        3
+      ],
+      [
+        "street_decoration/obsidian_01",
+        2
+      ],
+      [
+        "street_decoration/obsidian_02",
+        3
+      ],
+      [
+        "street_decoration/obsidian_03",
+        2
+      ],
+      [
+        "street_decoration/obsidian_04",
+        2
+      ],
+      [
+        "street_decoration/obsidian_05",
+        1
+      ]
+    ],
+    "betterend:village/terminators": [
+      [
+        "terminators/street_terminator_01",
+        1
+      ]
+    ]
+  }
+}

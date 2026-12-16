@@ -1,0 +1,7 @@
+{
+  "parent": "betterendforge:block/shelf_template_unpowered",
+  "textures": {
+    "all": "betterendforge:block/tenanea_shelf",
+    "particle": "betterendforge:block/tenanea_planks"
+  }
+}

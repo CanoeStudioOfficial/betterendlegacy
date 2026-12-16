@@ -5,7 +5,9 @@ import java.util.List;
 
 import com.google.common.collect.Iterables;
 
+import mod.beethoven92.betterendforge.common.block.EndFlowerPotBlock;
 import mod.beethoven92.betterendforge.common.block.ModLanternBlock;
+import mod.beethoven92.betterendforge.common.block.StoneButtonBlock;
 import mod.beethoven92.betterendforge.common.block.template.EndFurnaceBlock;
 import mod.beethoven92.betterendforge.common.block.template.PedestalBlock;
 import mod.beethoven92.betterendforge.common.block.template.PillarBlockTemplate;
@@ -42,6 +44,7 @@ public class StoneMaterial
 	public Block brick_wall;
 	
 	public Block furnace;
+	public Block flower_pot;
 	
 	public StoneMaterial(String name, MapColor color)
 	{
@@ -66,8 +69,8 @@ public class StoneMaterial
 						items.add(new ItemStack(this));
 					}
 				}.setHardness(3.0F).setResistance(9.0F));
-//		button = ModBlocks.registerBlockWithDefaultItem(name + "_button",
-//				() -> new BlockButton(Material.ROCK).setHardness(3.0F).setResistance(9.0F));
+		button = ModBlocks.registerBlockWithDefaultItem(name + "_button",
+				() -> new StoneButtonBlock().setHardness(0.5F).setResistance(0.5F));
 
 		// 26.3 id 为 <stone>_plate；参数对齐原版/26.3 压力板
 		pressure_plate = ModBlocks.registerBlockWithDefaultItem(name + "_plate", 
@@ -93,6 +96,9 @@ public class StoneMaterial
 		
 //		furnace = ModBlocks.registerBlockWithDefaultItem(name + "_furnace",
 //				() -> new EndFurnaceBlock(false).setLightLevel(0));
+		
+		flower_pot = ModBlocks.registerBlockWithDefaultItem(name + "_flower_pot",
+				() -> new EndFlowerPotBlock().setHardness(3.0F).setResistance(9.0F));
 		
 		MATERIALS.add(this);
 	}
