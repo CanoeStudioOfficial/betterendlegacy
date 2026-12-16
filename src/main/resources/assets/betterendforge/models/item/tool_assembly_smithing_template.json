@@ -1,0 +1,6 @@
+{
+	"parent": "item/generated",
+	"textures": {
+		"layer0": "betterendforge:item/tool_assembly_smithing_template"
+	}
+}

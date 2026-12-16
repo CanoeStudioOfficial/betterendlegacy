@@ -31,9 +31,18 @@ import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.IShearable;
 import net.minecraftforge.fluids.Fluid;
 
+import com.canoestudio.retrofuturecore.waterlog.Waterloggable;
+import git.jbredwards.fluidlogged_api.api.block.IFluidloggable;
+
+import mod.beethoven92.betterendforge.common.integration.WaterlogCompat;
+
 import javax.annotation.Nullable;
 
-public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantable, IShearable
+@net.minecraftforge.fml.common.Optional.InterfaceList({
+		@net.minecraftforge.fml.common.Optional.Interface(iface = "com.canoestudio.retrofuturecore.waterlog.Waterloggable", modid = "retrofuturecore", striprefs = true),
+		@net.minecraftforge.fml.common.Optional.Interface(iface = "git.jbredwards.fluidlogged_api.api.block.IFluidloggable", modid = "fluidlogged_api", striprefs = true)
+})
+public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantable, IShearable, Waterloggable, IFluidloggable
 {
 	public static final PropertyInteger AGE = PropertyInteger.create("age", 0, 3);
 	private static final AxisAlignedBB SHAPE = new AxisAlignedBB(0.25D, 0.0D, 0.25D, 0.75D, 0.875D, 0.75D);
@@ -59,7 +68,7 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 	public boolean canBlockStay(World worldIn, BlockPos pos, IBlockState state)
 	{
 		IBlockState down = worldIn.getBlockState(pos.down());
-		return isValidTerrain(down) && worldIn.getBlockState(pos).getMaterial() == Material.WATER;
+		return isValidTerrain(down) && WaterlogCompat.hasWater(worldIn, pos);
 	}
 
 	@Override
@@ -112,7 +121,7 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 	public boolean searchForAirAbove(World worldIn, BlockPos pos)
 	{
 		MutableBlockPos bpos = new MutableBlockPos(pos);
-		while (worldIn.getBlockState(bpos).getMaterial() == Material.WATER)
+		while (WaterlogCompat.hasWaterSource(worldIn, bpos))
 		{
 			bpos.move(EnumFacing.UP);
 		}
@@ -133,7 +142,7 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 			worldIn.setBlockState(pos, roots, 3);
 			MutableBlockPos bpos = new MutableBlockPos(pos);
 			bpos.move(EnumFacing.UP);
-			while (worldIn.getBlockState(bpos).getMaterial() == Material.WATER)
+			while (WaterlogCompat.hasWaterSource(worldIn, bpos))
 			{
 				worldIn.setBlockState(bpos, stem, 3);
 				bpos.move(EnumFacing.UP);

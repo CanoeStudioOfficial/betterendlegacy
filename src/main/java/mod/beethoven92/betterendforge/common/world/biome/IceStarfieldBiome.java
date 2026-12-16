@@ -1,6 +1,7 @@
 package mod.beethoven92.betterendforge.common.world.biome;
 
 import mod.beethoven92.betterendforge.common.init.ModConfiguredFeatures;
+import mod.beethoven92.betterendforge.common.particles.EndParticleType;
 import mod.beethoven92.betterendforge.common.world.moderngen.decorator.Decoration;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.monster.EntityEnderman;
@@ -14,7 +15,7 @@ public class IceStarfieldBiome extends BetterEndBiome
 				setFogDensity(2.2F).
 				setFoliageColor(193, 244, 244).
 				setGenChance(0.25f).
-				//setParticles(ModParticleTypes.SNOWFLAKE_PARTICLE, 0.002F).
+				setParticles(EndParticleType.SNOWFLAKE, 0.002F).
 				//addStructure(ModConfiguredStructures.GIANT_ICE_STAR).
 				addFeature(Decoration.RAW_GENERATION, ModConfiguredFeatures.ICE_STAR).
 				addFeature(Decoration.RAW_GENERATION, ModConfiguredFeatures.ICE_STAR_SMALL).

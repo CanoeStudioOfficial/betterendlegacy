@@ -59,6 +59,9 @@ public class ModBlocks {
 
             setHardness(3.0f).setResistance(9.0f).setTickRandomly(true));
 
+    public static final Block CRYSTAL_MOSS_COVER = registerBlockWithDefaultItem("crystal_moss_cover",
+            () -> new CrystalMossCoverBlock().setHardness(0.0F).setResistance(0.0F).setTickRandomly(true));
+
     public static final Block END_MYCELIUM = registerBlockWithDefaultItem("end_mycelium", () -> new TerrainBlock().
 
             setHardness(3.0f).setResistance(9.0f).setTickRandomly(true));
@@ -114,6 +117,8 @@ public class ModBlocks {
     public static final Block ENDSTONE_DUST = registerBlockWithDefaultItem("endstone_dust", () -> new EndstoneDustBlock(Material.SAND).setHardness(0.5f).setResistance(0.5f));
 
     public static final Block SILK_MOTH_NEST = registerBlockWithDefaultItem("silk_moth_nest", () -> new SilkMothNestBlock().setHardness(0.5f).setResistance(0.1f).setTickRandomly(true));
+
+    public static final Block SILK_MOTH_HIVE = registerBlockWithDefaultItem("silk_moth_hive", () -> new SilkMothHiveBlock().setHardness(0.5f).setResistance(0.1f).setTickRandomly(true));
 
     //PATHS
     public static final Block CRYSTAL_MOSS_PATH = registerBlockWithDefaultItem("crystal_moss_path", () -> new PathBlock(CRYSTAL_MOSS));
@@ -196,6 +201,24 @@ public class ModBlocks {
         }
     }.setHardness(1f).setResistance(1f).setLightLevel(1));
 
+    public static final Block BUDDING_SMARAGDANT_CRYSTAL = registerBlockWithDefaultItem("budding_smaragdant_crystal", () -> new BuddingSmaragdantCrystalBlock() {
+                @Nullable
+                @Override
+                public String getHarvestTool(IBlockState state) {
+                    return "pickaxe";
+                }
+
+                @Override
+                public SoundType getSoundType(IBlockState state, World world, BlockPos pos, @Nullable Entity entity) {
+                    return SoundType.GLASS;
+                }
+
+                @Override
+                public net.minecraft.item.Item getItemDropped(IBlockState state, Random rand, int fortune) {
+                    return net.minecraft.init.Items.AIR;
+                }
+            }.setHardness(1f).setResistance(1f).setLightLevel(1));
+
     public static final Block SMARAGDANT_CRYSTAL_SHARD = registerBlockWithDefaultItem("smaragdant_crystal_shard", () -> new SmaragdantCrystalShardBlock() {
                 @Nullable
                 @Override
@@ -210,6 +233,165 @@ public class ModBlocks {
             }.setLightLevel(1)
 
     );
+
+    // SMARAGDANT CRYSTAL SUBBLOCKS
+    public static final Block SMARAGDANT_CRYSTAL_POLISHED = registerBlockWithDefaultItem("smaragdant_crystal_polished", () -> new CustomBlock(Material.ROCK, MapColor.GREEN) {
+        @Nullable
+        @Override
+        public String getHarvestTool(IBlockState state) {
+            return "pickaxe";
+        }
+
+        @Override
+        public SoundType getSoundType(IBlockState state, World world, BlockPos pos, @Nullable Entity entity) {
+            return SoundType.GLASS;
+        }
+    }.setHardness(1f).setResistance(1f).setLightLevel(1));
+
+    public static final Block SMARAGDANT_CRYSTAL_TILES = registerBlockWithDefaultItem("smaragdant_crystal_tiles", () -> new CustomBlock(Material.ROCK, MapColor.GREEN) {
+        @Nullable
+        @Override
+        public String getHarvestTool(IBlockState state) {
+            return "pickaxe";
+        }
+
+        @Override
+        public SoundType getSoundType(IBlockState state, World world, BlockPos pos, @Nullable Entity entity) {
+            return SoundType.GLASS;
+        }
+    }.setHardness(1f).setResistance(1f).setLightLevel(1));
+
+    public static final Block SMARAGDANT_CRYSTAL_PILLAR = registerBlockWithDefaultItem("smaragdant_crystal_pillar", () -> new PillarBlockTemplate(Material.ROCK) {
+        @Nullable
+        @Override
+        public String getHarvestTool(IBlockState state) {
+            return "pickaxe";
+        }
+
+        @Override
+        public SoundType getSoundType(IBlockState state, World world, BlockPos pos, @Nullable Entity entity) {
+            return SoundType.GLASS;
+        }
+    }.setHardness(1f).setResistance(1f).setLightLevel(1));
+
+    public static final Block SMARAGDANT_CRYSTAL_STAIRS = registerBlockWithDefaultItem("smaragdant_crystal_stairs", () -> new CustomBlockStairs(SMARAGDANT_CRYSTAL.getDefaultState()) {
+        @Nullable
+        @Override
+        public String getHarvestTool(IBlockState state) {
+            return "pickaxe";
+        }
+
+        @Override
+        public SoundType getSoundType(IBlockState state, World world, BlockPos pos, @Nullable Entity entity) {
+            return SoundType.GLASS;
+        }
+    }.setHardness(1f).setResistance(1f).setLightLevel(1));
+
+    public static final Block SMARAGDANT_CRYSTAL_SLAB = registerBlockWithDefaultItem("smaragdant_crystal_slab", () -> new CustomBlockSlab(Material.ROCK) {
+        @Nullable
+        @Override
+        public String getHarvestTool(IBlockState state) {
+            return "pickaxe";
+        }
+
+        @Override
+        public SoundType getSoundType(IBlockState state, World world, BlockPos pos, @Nullable Entity entity) {
+            return SoundType.GLASS;
+        }
+    }.setHardness(1f).setResistance(1f).setLightLevel(1));
+
+    public static final Block SMARAGDANT_CRYSTAL_WALL = registerBlockWithDefaultItem("smaragdant_crystal_wall", () -> new BlockWall(SMARAGDANT_CRYSTAL) {
+        @Nullable
+        @Override
+        public String getHarvestTool(IBlockState state) {
+            return "pickaxe";
+        }
+
+        @Override
+        public SoundType getSoundType(IBlockState state, World world, BlockPos pos, @Nullable Entity entity) {
+            return SoundType.GLASS;
+        }
+
+        @Override
+        public void getSubBlocks(CreativeTabs itemIn, NonNullList<ItemStack> items) {
+            items.add(new ItemStack(this));
+        }
+    }.setHardness(1f).setResistance(1f).setLightLevel(1));
+
+    public static final Block SMARAGDANT_CRYSTAL_PEDESTAL = registerBlockWithDefaultItem("smaragdant_crystal_pedestal", () -> new PedestalBlock() {
+        @Nullable
+        @Override
+        public String getHarvestTool(IBlockState state) {
+            return "pickaxe";
+        }
+
+        @Override
+        public SoundType getSoundType(IBlockState state, World world, BlockPos pos, @Nullable Entity entity) {
+            return SoundType.GLASS;
+        }
+
+        @Override
+        public int getLightValue(IBlockState state, IBlockAccess world, BlockPos pos) {
+            return 15;
+        }
+    }.setHardness(1f).setResistance(1f).setLightLevel(1));
+
+    public static final Block SMARAGDANT_CRYSTAL_BRICKS = registerBlockWithDefaultItem("smaragdant_crystal_bricks", () -> new CustomBlock(Material.ROCK, MapColor.GREEN) {
+        @Nullable
+        @Override
+        public String getHarvestTool(IBlockState state) {
+            return "pickaxe";
+        }
+
+        @Override
+        public SoundType getSoundType(IBlockState state, World world, BlockPos pos, @Nullable Entity entity) {
+            return SoundType.GLASS;
+        }
+    }.setHardness(1f).setResistance(1f).setLightLevel(1));
+
+    public static final Block SMARAGDANT_CRYSTAL_BRICKS_STAIRS = registerBlockWithDefaultItem("smaragdant_crystal_bricks_stairs", () -> new CustomBlockStairs(SMARAGDANT_CRYSTAL_BRICKS.getDefaultState()) {
+        @Nullable
+        @Override
+        public String getHarvestTool(IBlockState state) {
+            return "pickaxe";
+        }
+
+        @Override
+        public SoundType getSoundType(IBlockState state, World world, BlockPos pos, @Nullable Entity entity) {
+            return SoundType.GLASS;
+        }
+    }.setHardness(1f).setResistance(1f).setLightLevel(1));
+
+    public static final Block SMARAGDANT_CRYSTAL_BRICKS_SLAB = registerBlockWithDefaultItem("smaragdant_crystal_bricks_slab", () -> new CustomBlockSlab(Material.ROCK) {
+        @Nullable
+        @Override
+        public String getHarvestTool(IBlockState state) {
+            return "pickaxe";
+        }
+
+        @Override
+        public SoundType getSoundType(IBlockState state, World world, BlockPos pos, @Nullable Entity entity) {
+            return SoundType.GLASS;
+        }
+    }.setHardness(1f).setResistance(1f).setLightLevel(1));
+
+    public static final Block SMARAGDANT_CRYSTAL_BRICKS_WALL = registerBlockWithDefaultItem("smaragdant_crystal_bricks_wall", () -> new BlockWall(SMARAGDANT_CRYSTAL_BRICKS) {
+        @Nullable
+        @Override
+        public String getHarvestTool(IBlockState state) {
+            return "pickaxe";
+        }
+
+        @Override
+        public SoundType getSoundType(IBlockState state, World world, BlockPos pos, @Nullable Entity entity) {
+            return SoundType.GLASS;
+        }
+
+        @Override
+        public void getSubBlocks(CreativeTabs itemIn, NonNullList<ItemStack> items) {
+            items.add(new ItemStack(this));
+        }
+    }.setHardness(1f).setResistance(1f).setLightLevel(1));
 
     // LANTERNS
     public static final Block ANDESITE_LANTERN = registerBlockWithDefaultItem("andesite_lantern", () -> new ModLanternBlock().setLightLevel(1));
@@ -669,6 +851,14 @@ public class ModBlocks {
         }
     }.setHardness(0).setResistance(0).setTickRandomly(true));
 
+    public static final Block CAVE_PUMPKIN_SEED = registerBlockWithDefaultItem("cave_pumpkin_seed", () -> new CavePumpkinVineBlock().
+
+            setHardness(0).setResistance(0).setTickRandomly(true));
+
+    public static final Block CAVE_PUMPKIN = registerBlockWithDefaultItem("cave_pumpkin", () -> new CavePumpkinBlock().
+
+            setHardness(1.0F).setResistance(1.0F));
+
 //	public static final Block PEARLBERRY = registerBlockWithDefaultItem("pearlberry_seed",
 //			() -> new EndCropBlock(Material.PLANTS).
 //                                                            setHardness(0).setResistance(0).
@@ -741,6 +931,11 @@ public class ModBlocks {
     public static final Block JUNGLE_VINE = registerBlockWithDefaultItem("jungle_vine", () -> new EndVineBlock(Material.PLANTS).setHardness(0).setResistance(0));
 
     public static final Block RUBINEA = registerBlockWithDefaultItem("rubinea", () -> new EndVineBlock(Material.PLANTS).setHardness(0).setResistance(0));
+
+    public static final Block MAGNULA = registerBlockWithDefaultItem("magnula", () -> new EndVineBlock(Material.PLANTS).setHardness(0).setResistance(0));
+
+    // 26.3 里只有贴图/模型/语言资源，没有任何方块或世界生成代码（孤儿资源），此处按同类悬挂藤本还原
+    public static final Block IVIS_VINE = registerBlockWithDefaultItem("ivis_vine", () -> new EndVineBlock(Material.PLANTS).setHardness(0).setResistance(0));
 
     // TREES
     public static final Block MOSSY_GLOWSHROOM_SAPLING = registerBlockWithDefaultItem("mossy_glowshroom_sapling", () -> new MossyGlowshroomSaplingBlock().setHardness(0).setResistance(0).setLightLevel(7f/15f).setTickRandomly(true));
@@ -896,7 +1091,7 @@ public class ModBlocks {
     public static final Block END_STONE_FURNACE_LIT = registerBlock("end_stone_furnace_lit", () -> new EndFurnaceBlock(true).setHardness(3.0F).setResistance(15.0F));
 
     // MISC
-//    public static final Block AETERNIUM_ANVIL = registerBlock("aeternium_anvil", () -> new AeterniumAnvil().setHardness(5.0F).setResistance(1200.0F));
+    public static final Block AETERNIUM_ANVIL = registerBlock("aeternium_anvil", () -> new AeterniumAnvil().setHardness(5.0F).setResistance(1200.0F));
 
     public static final Block DENSE_SNOW = registerBlockWithDefaultItem("dense_snow", () -> new CustomBlock(Material.CRAFTED_SNOW).setSoundType(SoundType.SNOW).setHardness(0.2F).setResistance(0.2F));
 
@@ -1009,7 +1204,6 @@ public class ModBlocks {
     public static final StoneMaterial SANDY_JADESTONE = createStoneMaterial("sandy_jadestone", MapColor.YELLOW);
     public static final StoneMaterial UMBRALITH = new StoneMaterial("umbralith", MapColor.BLACK);
 
-
     // METAL MATERIALS
     private static List<MetalMaterial> metalMaterials;
 
@@ -1019,7 +1213,6 @@ public class ModBlocks {
 
     public static final MetalMaterial THALLASIUM = createMetalMaterial("thallasium", true, Material.IRON,ModItemTier.THALLASIUM,ModArmorMaterial.THALLASIUM);
     public static final MetalMaterial TERMINITE = createMetalMaterial("terminite", false, Material.IRON,ModItemTier.TERMINITE,ModArmorMaterial.TERMINITE);
-
 
     // COLORED MATERIALS
     public static final ColoredMaterial HYDRALUX_PETAL_BLOCK_COLORED = new ColoredMaterial("hydralux_petal_block", () -> new HydraluxPetalBlockColored(), HYDRALUX_PETAL_BLOCK, true);

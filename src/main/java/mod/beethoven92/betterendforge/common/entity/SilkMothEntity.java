@@ -2,9 +2,11 @@ package mod.beethoven92.betterendforge.common.entity;
 
 import mod.beethoven92.betterendforge.BetterEnd;
 import mod.beethoven92.betterendforge.common.block.BlockProperties;
+import mod.beethoven92.betterendforge.common.block.SilkMothHiveBlock;
 import mod.beethoven92.betterendforge.common.block.SilkMothNestBlock;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.util.BlockHelper;
+import mod.beethoven92.betterendforge.common.util.ModMathHelper;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.EntityLiving;
@@ -19,6 +21,7 @@ import net.minecraft.nbt.NBTUtil;
 import net.minecraft.pathfinding.PathNavigate;
 import net.minecraft.pathfinding.PathNavigateFlying;
 import net.minecraft.pathfinding.PathNodeType;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
@@ -212,17 +215,17 @@ public class SilkMothEntity extends EntityAnimal implements EntityFlying {
 		@Override
 		public boolean shouldContinueExecuting() {
 			return !SilkMothEntity.this.navigator.noPath() && world.getBlockState(entrance).getBlock()==Blocks.AIR
-					&& world.getBlockState(hivePos).getBlock() == ModBlocks.SILK_MOTH_NEST;
+					&& isHive(world.getBlockState(hivePos));
 		}
 
 		@Override
 		public void startExecuting() {
 			IBlockState state = SilkMothEntity.this.world.getBlockState(SilkMothEntity.this.hivePos);
-			if (state.getBlock() != ModBlocks.SILK_MOTH_NEST) {
+			if (!isHive(state)) {
 				SilkMothEntity.this.hivePos = null;
 				SilkMothEntity.this.entrance = null;
 			} else {
-				SilkMothEntity.this.entrance = SilkMothEntity.this.hivePos.offset(state.getValue(SilkMothNestBlock.FACING));
+				SilkMothEntity.this.entrance = SilkMothEntity.this.hivePos.offset(getHiveFacing(state));
 				SilkMothEntity.this.navigator.setPath(SilkMothEntity.this.navigator.getPathToPos(entrance), 1.0D);
 			}
 		}
@@ -236,17 +239,35 @@ public class SilkMothEntity extends EntityAnimal implements EntityFlying {
 				double dz = Math.abs(SilkMothEntity.this.entrance.getZ() - SilkMothEntity.this.posZ);
 				if (dx + dy + dz < 1) {
 					IBlockState state = SilkMothEntity.this.world.getBlockState(hivePos);
-					if (state.getBlock() == ModBlocks.SILK_MOTH_NEST) {
+					if (isHive(state)) {
 						int fullness = state.getValue(BlockProperties.FULLNESS);
-						if (fullness < 3 && SilkMothEntity.this.rand.nextBoolean()) {
-							fullness++;
+						// 26.3：巢（nest）每次只涨 1 点且 50% 概率，蚕蛾巢（hive）必涨且涨 1~2 点
+						boolean hive = state.getBlock() == ModBlocks.SILK_MOTH_HIVE;
+						if (fullness < 3 && (hive || SilkMothEntity.this.rand.nextBoolean())) {
+							fullness += hive ? ModMathHelper.randRange(1, 2, SilkMothEntity.this.rand) : 1;
+							if (fullness > 3) {
+								fullness = 3;
+							}
 							BlockHelper.setWithUpdate(SilkMothEntity.this.hiveWorld, SilkMothEntity.this.hivePos, state.withProperty(BlockProperties.FULLNESS, fullness));
 						}
 						SilkMothEntity.this.world.playSound(null, SilkMothEntity.this.entrance, SoundEvents.BLOCK_LAVA_POP, SoundCategory.BLOCKS, 1, 1);
 						SilkMothEntity.this.setDead();
+					} else {
+						SilkMothEntity.this.hivePos = null;
 					}
 				}
 			}
 		}
+	}
+
+	/**
+	 * 26.3 里蚕蛾同时认 SILK_MOTH_NEST 和 SILK_MOTH_HIVE；这里把判断集中到一处，FULLNESS 累加逻辑复用。
+	 */
+	private static boolean isHive(IBlockState state) {
+		return state.getBlock() == ModBlocks.SILK_MOTH_NEST || state.getBlock() == ModBlocks.SILK_MOTH_HIVE;
+	}
+
+	private static EnumFacing getHiveFacing(IBlockState state) {
+		return state.getBlock() == ModBlocks.SILK_MOTH_HIVE ? state.getValue(SilkMothHiveBlock.FACING) : state.getValue(SilkMothNestBlock.FACING);
 	}
 }

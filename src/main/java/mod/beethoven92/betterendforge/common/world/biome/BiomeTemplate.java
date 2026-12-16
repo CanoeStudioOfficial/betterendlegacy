@@ -9,6 +9,7 @@ import com.google.common.collect.Lists;
 
 import mod.beethoven92.betterendforge.BetterEnd;
 import mod.beethoven92.betterendforge.common.event.forge.BiomeModification;
+import mod.beethoven92.betterendforge.common.particles.EndParticleType;
 import mod.beethoven92.betterendforge.common.util.ModMathHelper;
 import mod.beethoven92.betterendforge.common.world.moderngen.decorator.ConfiguredFeature;
 import mod.beethoven92.betterendforge.common.world.moderngen.decorator.Decoration;
@@ -57,7 +58,8 @@ public class BiomeTemplate
 //	private SoundAdditionsAmbience additions;
 	private String music;
 
-//	private ParticleEffectAmbience particle;
+	private EndParticleType particle;
+	private float particleChance;
 
 	private final ResourceLocation id;
 	private float genChance = 1F;
@@ -97,11 +99,12 @@ public class BiomeTemplate
 		return this;
 	}
 
-//	public BiomeTemplate setParticles(IParticleData particle, float probability)
-//	{
-//		this.particle = new ParticleEffectAmbience(particle, probability);
-//		return this;
-//	}
+	public BiomeTemplate setParticles(EndParticleType particle, float probability)
+	{
+		this.particle = particle;
+		this.particleChance = probability;
+		return this;
+	}
 
 	public BiomeTemplate setFogDensity(float density)
 	{
@@ -335,6 +338,7 @@ public class BiomeTemplate
 		biome.setFogColor(fogColor);
 		biome.setMusicType(music);
 		biome.setAmbientSound(ambient);
+		biome.setAmbientParticle(particle, particleChance);
 
 		for (SpawnInfo info : mobs)
 		{

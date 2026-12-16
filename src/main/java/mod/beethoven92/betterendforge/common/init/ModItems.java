@@ -3,6 +3,8 @@ package mod.beethoven92.betterendforge.common.init;
 import java.util.ArrayList;
 import java.util.function.Supplier;
 
+import com.canoestudio.retrofuturetrickytrials.spear.SpearTier;
+
 import mod.beethoven92.betterendforge.BetterEnd;
 import mod.beethoven92.betterendforge.common.entity.CubozoaEntity;
 import mod.beethoven92.betterendforge.common.entity.EndFishEntity;
@@ -30,6 +32,11 @@ public class ModItems
 	
 	// MATERIAL ITEMS
 	public final static Item AETERNIUM_INGOT = registerItem("aeternium_ingot",() -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item AETERNIUM_FORGED_PLATE = registerItem("aeternium_forged_plate", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item TERMINITE_FORGED_PLATE = registerItem("terminite_forged_plate", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item THALLASIUM_FORGED_PLATE = registerItem("thallasium_forged_plate", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item THALLASIUM_HAMMER_HEAD = registerItem("thallasium_hammer_head", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item TERMINITE_HAMMER_HEAD = registerItem("terminite_hammer_head", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item ENDER_DUST = registerItem("ender_dust",() -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item END_LILY_LEAF = registerItem("end_lily_leaf",() -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item END_LILY_LEAF_DRIED = registerItem("end_lily_leaf_dried",() -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
@@ -51,6 +58,7 @@ public class ModItems
 	public final static Item LEATHER_STRIPE = registerItem("leather_stripe", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item LEATHER_WRAPPED_STICK = registerItem("leather_wrapped_stick", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item SILK_FIBER = registerItem("silk_fiber", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item SILK_MOTH_MATRIX = registerItem("silk_moth_matrix", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item LUMECORN_ROD = registerItem("lumecorn_rod", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	
 	// ARMOR ITEMS
@@ -80,7 +88,20 @@ public class ModItems
 	public static final Item IRON_HAMMER = registerItem("iron_hammer", () -> new HammerItem(Item.ToolMaterial.IRON, 5.0F, -3.2F, 0.2D).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public static final Item GOLDEN_HAMMER = registerItem("golden_hammer", () -> new HammerItem(Item.ToolMaterial.GOLD, 4.5F, -3.4F, 0.3D).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public static final Item DIAMOND_HAMMER = registerItem("diamond_hammer", () -> new HammerItem(Item.ToolMaterial.DIAMOND, 5.5F, -3.1F, 0.2D).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
-	//public static final HammerItem NETHERITE_HAMMER = registerItem("netherite_hammer", () -> new HammerItem(Item.ToolMaterial.NETHERITE, 5.0F, -3.0F, 0.2D, new Item.Properties().group(ModCreativeTabs.CREATIVE_TAB)));
+	public static final Item NETHERITE_HAMMER = registerItem("netherite_hammer", () -> new HammerItem(ModItemTier.NETHERITE, 5.0F, -3.0F, 0.2D).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public static final Item THALLASIUM_SPEAR = registerItem("thallasium_spear", () -> new SpearItem(SpearTier.IRON, () -> ModBlocks.THALLASIUM.ingot, ModItemTier.THALLASIUM.getMaxUses(), ModItemTier.THALLASIUM.getEnchantability()).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public static final Item TERMINITE_SPEAR = registerItem("terminite_spear", () -> new SpearItem(SpearTier.DIAMOND, () -> ModBlocks.TERMINITE.ingot, ModItemTier.TERMINITE.getMaxUses(), ModItemTier.TERMINITE.getEnchantability()).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public static final Item AETERNIUM_SPEAR = registerItem("aeternium_spear", () -> new SpearItem(SpearTier.NETHERITE, () -> ModItems.AETERNIUM_INGOT, ModItemTier.AETERNIUM.getMaxUses(), ModItemTier.AETERNIUM.getEnchantability()).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	
+	// SMITHING TEMPLATES
+	public final static Item LEATHER_HANDLE_ATTACHMENT_SMITHING_TEMPLATE = registerItem("leather_handle_attachment_smithing_template", () -> new SmithingTemplateItem("leather_handle_attachment").setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item TOOL_ASSEMBLY_SMITHING_TEMPLATE = registerItem("tool_assembly_smithing_template", () -> new SmithingTemplateItem("tool_assembly").setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item HANDLE_ATTACHMENT_SMITHING_TEMPLATE = registerItem("handle_attachment_smithing_template", () -> new SmithingTemplateItem("handle_attachment").setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item PLATE_UPGRADE_SMITHING_TEMPLATE = registerItem("plate_upgrade_smithing_template", () -> new SmithingTemplateItem("plate_upgrade").setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item THALLASIUM_UPGRADE_SMITHING_TEMPLATE = registerItem("thallasium_upgrade_smithing_template", () -> new SmithingTemplateItem("thallasium_upgrade").setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item TERMINITE_UPGRADE_SMITHING_TEMPLATE = registerItem("terminite_upgrade_smithing_template", () -> new SmithingTemplateItem("terminite_upgrade").setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item AETERNIUM_UPGRADE_SMITHING_TEMPLATE = registerItem("aeternium_upgrade_smithing_template", () -> new SmithingTemplateItem("aeternium_upgrade").setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item NETHERITE_UPGRADE_SMITHING_TEMPLATE = registerItem("netherite_upgrade_smithing_template", () -> new SmithingTemplateItem("netherite_upgrade").setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	
 	// TOOLPARTS
 	public final static Item AETERNIUM_SHOVEL_HEAD = registerItem("aeternium_shovel_head", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
@@ -90,6 +111,9 @@ public class ModItems
 	public final static Item AETERNIUM_HAMMER_HEAD = registerItem("aeternium_hammer_head", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item AETERNIUM_SWORD_BLADE = registerItem("aeternium_sword_blade", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item AETERNIUM_SWORD_HANDLE = registerItem("aeternium_sword_handle", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item AETERNIUM_SPEAR_TIP = registerItem("aeternium_spear_tip", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item THALLASIUM_SPEAR_TIP = registerItem("thallasium_spear_tip", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item TERMINITE_SPEAR_TIP = registerItem("terminite_spear_tip", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 
 	// FOOD ITEMS
     public final static Item SHADOW_BERRY_RAW = registerItem("shadow_berry_raw", () -> new ItemFood(4, 0.5f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
@@ -102,6 +126,7 @@ public class ModItems
 	public final static Item AMBER_ROOT_RAW = registerItem("amber_root_raw", () -> new ItemFood(2, 0.8f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item CHORUS_MUSHROOM_RAW = registerItem("chorus_mushroom_raw", () -> new ItemFood(3, 0.5f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item CHORUS_MUSHROOM_COOKED = registerItem("chorus_mushroom_cooked", () -> new ItemFood(6, 0.6f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item CAVE_PUMPKIN_PIE = registerItem("cave_pumpkin_pie", () -> new ItemFood(8, 0.3f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	
 	// DRINK ITEMS
 	public final static Item UMBRELLA_CLUSTER_JUICE = registerItem("umbrella_cluster_juice", () -> new UmbrellaClusterJuiceItem().setCreativeTab(ModCreativeTabs.CREATIVE_TAB).setMaxStackSize(1));
@@ -112,7 +137,7 @@ public class ModItems
 	//public final static Item GUIDE_BOOK = registerItem("guidebook", () -> new GuideBookItem().setCreativeTab(ModCreativeTabs.CREATIVE_TAB).setMaxStackSize(1));
 
 	
-	//public final static Item AETERNIUM_ANVIL = registerItem("aeternium_anvil", () -> new EndAnvilItem(ModBlocks.AETERNIUM_ANVIL).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public static Item AETERNIUM_ANVIL;
 
 	
 	// MUSIC DISCS
@@ -146,6 +171,8 @@ public class ModItems
 	@SubscribeEvent
 	public static void registerItems(RegistryEvent.Register<Item> evt)
 	{
+		// ModBlocks 与 ModItems 存在静态初始化循环，字段初始化阶段取到的 ModBlocks.AETERNIUM_ANVIL 还是 null，延后到注册事件里创建
+		AETERNIUM_ANVIL = registerItem("aeternium_anvil", () -> new EndAnvilItem(ModBlocks.AETERNIUM_ANVIL).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 		evt.getRegistry().registerAll(ITEMS.toArray(new Item[0]));
 	}
 

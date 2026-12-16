@@ -133,6 +133,10 @@ public class ModConfiguredFeatures
 	public static final ConfiguredFeature<?, ?> CRYSTAL_GRASS = 
 			new ConfiguredFeature<>(ModFeatures.CRYSTAL_GRASS,IFeatureConfig.NO_FEATURE_CONFIG).
 			decorated(Placement.SQUARE.configure(NoPlacementConfig.NO_PLACEMENT_CONFIG).count(5));
+
+	public static final ConfiguredFeature<?, ?> CRYSTAL_MOSS_COVER =
+			new ConfiguredFeature<>(ModFeatures.CRYSTAL_MOSS_COVER, IFeatureConfig.NO_FEATURE_CONFIG).
+			decorated(Placement.SQUARE.configure(NoPlacementConfig.NO_PLACEMENT_CONFIG).count(FeatureSpread.of(16, 16)));
 	
 	public static final ConfiguredFeature<?, ?> AMBER_GRASS = 
 			new ConfiguredFeature<>(ModFeatures.AMBER_GRASS,IFeatureConfig.NO_FEATURE_CONFIG).
@@ -559,5 +563,11 @@ public class ModConfiguredFeatures
 	
 	public static final ConfiguredFeature<?, ?> RUBINEA = 
 			new ConfiguredFeature<>(ModFeatures.RUBINEA,IFeatureConfig.NO_FEATURE_CONFIG);
+	
+	public static final ConfiguredFeature<?, ?> MAGNULA = 
+			new ConfiguredFeature<>(ModFeatures.MAGNULA,IFeatureConfig.NO_FEATURE_CONFIG);
+	
+	public static final ConfiguredFeature<?, ?> CAVE_PUMPKIN = 
+			new ConfiguredFeature<>(ModFeatures.CAVE_PUMPKIN,IFeatureConfig.NO_FEATURE_CONFIG);
 
 }

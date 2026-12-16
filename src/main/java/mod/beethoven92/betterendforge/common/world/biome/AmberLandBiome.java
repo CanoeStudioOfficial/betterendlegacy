@@ -5,6 +5,7 @@ import mod.beethoven92.betterendforge.common.entity.EndSlimeEntity;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.init.ModConfiguredFeatures;
 import mod.beethoven92.betterendforge.common.init.ModSoundEvents;
+import mod.beethoven92.betterendforge.common.particles.EndParticleType;
 import mod.beethoven92.betterendforge.common.world.moderngen.decorator.Decoration;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.monster.EntityEnderman;
@@ -19,7 +20,7 @@ public class AmberLandBiome extends BetterEndBiome {
 				.setWaterFogColor(145, 108, 72)
 				.setMusic(BetterEndMusicNames.MUSIC_FOREST)
 				.setAmbientSound(ModSoundEvents.AMBIENT_AMBER_LAND)
-				//.setParticles(ModParticleTypes.AMBER_SPHERE, 0.001F)
+				.setParticles(EndParticleType.AMBER_SPHERE, 0.001F)
 				.setSurface(ModBlocks.AMBER_MOSS)
 				.addFeature(Decoration.UNDERGROUND_ORES, ModConfiguredFeatures.AMBER_ORE)
 				.addFeature(Decoration.LAKES, ModConfiguredFeatures.END_LAKE_RARE)

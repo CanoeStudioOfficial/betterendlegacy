@@ -2,6 +2,7 @@ package mod.beethoven92.betterendforge.common.world.biome;
 
 import mod.beethoven92.betterendforge.client.audio.BetterEndMusicNames;
 import mod.beethoven92.betterendforge.common.init.*;
+import mod.beethoven92.betterendforge.common.particles.EndParticleType;
 import mod.beethoven92.betterendforge.common.world.moderngen.decorator.Decoration;
 //import ru.bclib.world.biomes.BCLBiomeDef;
 //import ru.betterend.BetterEnd;
@@ -22,7 +23,7 @@ public class UmbraValleyBiome extends BetterEndBiome
 			.setFogDensity(1.5F)
 			.setSurface(ModConfiguredSurfaceBuilders.UMBRA_SURFACE)
 			//.setSurface(ModConfiguredSurfaceBuilders.get(ModConfiguredSurfaceBuilders.UMBRA_SURFACE))
-				//.setParticles(ModParticleTypes.AMBER_SPHERE, 0.0001F)
+				.setParticles(EndParticleType.AMBER_SPHERE, 0.0001F)
 			.setMusic(BetterEndMusicNames.MUSIC_UMBRA_VALLEY)
 			.addFeature(Decoration.VEGETAL_DECORATION, ModConfiguredFeatures.INFLEXIA)
 			.addFeature(Decoration.VEGETAL_DECORATION, ModConfiguredFeatures.FLAMMALIX)

@@ -2,6 +2,9 @@ package mod.beethoven92.betterendforge.common.block;
 
 import java.util.Random;
 
+import com.canoestudio.retrofuturecore.waterlog.Waterloggable;
+import git.jbredwards.fluidlogged_api.api.block.IFluidloggable;
+
 import mod.beethoven92.betterendforge.common.util.AdvMathHelper;
 import mod.beethoven92.betterendforge.common.util.BlockHelper;
 import net.minecraft.block.Block;
@@ -26,7 +29,11 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-public class StalactiteBlock extends Block {
+@net.minecraftforge.fml.common.Optional.InterfaceList({
+		@net.minecraftforge.fml.common.Optional.Interface(iface = "com.canoestudio.retrofuturecore.waterlog.Waterloggable", modid = "retrofuturecore", striprefs = true),
+		@net.minecraftforge.fml.common.Optional.Interface(iface = "git.jbredwards.fluidlogged_api.api.block.IFluidloggable", modid = "fluidlogged_api", striprefs = true)
+})
+public class StalactiteBlock extends Block implements Waterloggable, IFluidloggable {
 	public static final PropertyBool IS_FLOOR = PropertyBool.create("is_floor");
 	public static final PropertyInteger SIZE = PropertyInteger.create("size", 0, 7);
 	private static final AxisAlignedBB[] SHAPES;

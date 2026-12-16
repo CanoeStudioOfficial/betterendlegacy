@@ -4,6 +4,9 @@ import java.util.Map;
 
 import com.google.common.collect.Maps;
 
+import com.canoestudio.retrofuturecore.waterlog.Waterloggable;
+import git.jbredwards.fluidlogged_api.api.block.IFluidloggable;
+
 import mod.beethoven92.betterendforge.common.block.BlockProperties.TripleShape;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -28,7 +31,11 @@ import net.minecraftforge.common.IShearable;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-public class EndLotusStemBlock extends Block implements IShearable
+@net.minecraftforge.fml.common.Optional.InterfaceList({
+		@net.minecraftforge.fml.common.Optional.Interface(iface = "com.canoestudio.retrofuturecore.waterlog.Waterloggable", modid = "retrofuturecore", striprefs = true),
+		@net.minecraftforge.fml.common.Optional.Interface(iface = "git.jbredwards.fluidlogged_api.api.block.IFluidloggable", modid = "fluidlogged_api", striprefs = true)
+})
+public class EndLotusStemBlock extends Block implements IShearable, Waterloggable, IFluidloggable
 {
 	public static final PropertyDirection FACING = PropertyDirection.create("facing");
 	public static final PropertyBool LEAF = PropertyBool.create("leaf");

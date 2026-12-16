@@ -85,7 +85,7 @@ public class MetalMaterial
 		anvil = new EndAnvilBlock(0).setHardness(3.0F);
 		bars = new MetalPaneBlock(blockMaterial, true).setHardness(3.0F);
 		chain = new ChainBlock().setHardness(5.0F).setResistance(10.0F);
-		pressure_plate = new CustomPressurePlate(Material.IRON, BlockPressurePlate.Sensitivity.EVERYTHING).setSoundType(SoundType.METAL).setHardness(3.0F);
+		pressure_plate = new CustomPressurePlate(Material.IRON, BlockPressurePlate.Sensitivity.EVERYTHING).setSoundType(SoundType.METAL).setHardness(0.5F).setResistance(0.5F).setLightOpacity(0);
 
 		chandelier = new ChandelierBlock(blockMaterial).setHardness(3.0F);
 		bulb_lantern = new BulbVineLanternBlock(EnumDyeColor.WHITE).setHardness(3.0F);//blockMaterial);
@@ -122,10 +122,10 @@ public class MetalMaterial
 		//ModBlocks.registerBlockWithDefaultItem(slab, name + "_slab");
 //		ModBlocks.registerBlockWithDefaultItem(door, name + "_door");
 		ModBlocks.registerBlockWithDefaultItem(trapdoor, name + "_trapdoor");
-//		ModBlocks.registerBlockWithDefaultItem(anvil, name + "_anvil");
+		ModBlocks.registerBlockWithDefaultItem(anvil, name + "_anvil");
 		ModBlocks.registerBlockWithDefaultItem(bars, name + "_bars");
 		ModBlocks.registerBlockWithDefaultItem(chain, name + "_chain");
-		ModBlocks.registerBlockWithDefaultItem(pressure_plate, name + "_pressure_plate");
+		ModBlocks.registerBlockWithDefaultItem(pressure_plate, name + "_plate");
 
 		ModBlocks.registerBlockWithDefaultItem(chandelier, name + "_chandelier");
 		ModBlocks.registerBlockWithDefaultItem(bulb_lantern, name + "_bulb_lantern");

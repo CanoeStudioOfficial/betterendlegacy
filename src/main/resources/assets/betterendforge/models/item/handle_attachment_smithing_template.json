@@ -1,0 +1,6 @@
+{
+	"parent": "item/generated",
+	"textures": {
+		"layer0": "betterendforge:item/handle_attachment_smithing_template"
+	}
+}

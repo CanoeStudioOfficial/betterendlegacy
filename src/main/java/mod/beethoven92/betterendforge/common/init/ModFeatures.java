@@ -108,6 +108,7 @@ public class ModFeatures
 	public static final WorldGenerator CHORUS_GRASS = new SinglePlantFeature(ModBlocks.CHORUS_GRASS, 4);
 	public static final WorldGenerator CHORUS_MUSHROOM = new SinglePlantFeature(ModBlocks.CHORUS_MUSHROOM, 5, 5);
 	public static final WorldGenerator CRYSTAL_GRASS = new SinglePlantFeature(ModBlocks.CRYSTAL_GRASS, 8, false);
+	public static final WorldGenerator CRYSTAL_MOSS_COVER = new CrystalMossCoverFeature(ModBlocks.CRYSTAL_MOSS_COVER, 8, true, true, true, 0.75F, ModBlocks.CRYSTAL_MOSS, Blocks.END_STONE);
 	public static final WorldGenerator AMBER_GRASS = new SinglePlantFeature(ModBlocks.AMBER_GRASS, 6);
 	public static final WorldGenerator AMBER_ROOT = new SinglePlantFeature(ModBlocks.AMBER_ROOT, 5, 5);
 	public static final WorldGenerator SHADOW_PLANT = new SinglePlantFeature(ModBlocks.SHADOW_PLANT, 6);
@@ -236,6 +237,8 @@ public class ModFeatures
 	public static final WorldGenerator CAVE_BUSH = new BushFeature(ModBlocks.CAVE_BUSH, ModBlocks.CAVE_BUSH);
 	public static final WorldGenerator CAVE_GRASS = new SingleBlockFeature(ModBlocks.CAVE_GRASS);
 	public static final WorldGenerator RUBINEA = new VineFeature(ModBlocks.RUBINEA, 8);
+	public static final WorldGenerator MAGNULA = new VineFeature(ModBlocks.MAGNULA, 8);
+	public static final WorldGenerator CAVE_PUMPKIN = new CavePumpkinFeature();
 
 	//Integration
 

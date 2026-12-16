@@ -1,0 +1,12 @@
+{
+	"parent": "block/cube",
+	"textures": {
+		"down": "betterendforge:block/budding_smaragdant_crystal_top",
+		"east": "betterendforge:block/budding_smaragdant_crystal_side",
+		"north": "betterendforge:block/budding_smaragdant_crystal_side",
+		"particle": "betterendforge:block/budding_smaragdant_crystal_side",
+		"south": "betterendforge:block/budding_smaragdant_crystal_side",
+		"up": "betterendforge:block/budding_smaragdant_crystal_top",
+		"west": "betterendforge:block/budding_smaragdant_crystal_side"
+	}
+}

@@ -10,6 +10,7 @@ import mod.beethoven92.betterendforge.common.block.material.WoodenMaterial;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.init.ModItems;
 import mod.beethoven92.betterendforge.common.init.ModTags;
+import mod.beethoven92.betterendforge.common.recipes.AnvilSmithingRecipe;
 import mod.beethoven92.betterendforge.common.util.Pair;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
@@ -242,11 +243,31 @@ public class ModRecipes
 	    ShapedRecipeBuilder.shapedRecipe(Items.ENDER_EYE).key('S', ModItems.CRYSTAL_SHARDS).key('A', ModItems.AMBER_GEM).key('P', Items.ENDER_PEARL).patternLine("SAS").patternLine("APA").patternLine("SAS").addCriterion("has_amber_gem", hasItem(ModItems.AMBER_GEM)).build(consumer, rl("ender_eye_from_amber_gem"));
 	    ShapedRecipeBuilder.shapedRecipe(Items.STRING, 6).key('#', ModItems.SILK_FIBER).patternLine("#").patternLine("#").patternLine("#").addCriterion("has_silk_fiber", hasItem(ModItems.SILK_FIBER)).build(consumer, rl("fiber_string"));
 
-		ShapelessRecipeBuilder.shapelessRecipe(ModItems.AETERNIUM_HELMET, 1).addIngredient(ModItems.AETERNIUM_INGOT).addIngredient(ModBlocks.TERMINITE.helmet).build(consumer, rl("aeternium_helmet"));
-		ShapelessRecipeBuilder.shapelessRecipe(ModItems.AETERNIUM_CHESTPLATE, 1).addIngredient(ModItems.AETERNIUM_INGOT).addIngredient(ModBlocks.TERMINITE.chestplate).build(consumer, rl("aeternium_chestplate"));
-		ShapelessRecipeBuilder.shapelessRecipe(ModItems.AETERNIUM_LEGGINGS, 1).addIngredient(ModItems.AETERNIUM_INGOT).addIngredient(ModBlocks.TERMINITE.leggings).build(consumer, rl("aeternium_leggings"));
-		ShapelessRecipeBuilder.shapelessRecipe(ModItems.AETERNIUM_BOOTS, 1).addIngredient(ModItems.AETERNIUM_INGOT).addIngredient(ModBlocks.TERMINITE.boots).build(consumer, rl("aeternium_boots"));
-		ShapelessRecipeBuilder.shapelessRecipe(ModItems.ARMORED_ELYTRA, 1).addIngredient(ModItems.AETERNIUM_INGOT).addIngredient(Items.ELYTRA).build(consumer, rl("armored_elytra"));
+		// Aeternium armor and the armored elytra are upgraded at the smithing table (see ModSmithing).
+//		ShapelessRecipeBuilder.shapelessRecipe(ModItems.AETERNIUM_HELMET, 1).addIngredient(ModItems.AETERNIUM_INGOT).addIngredient(ModBlocks.TERMINITE.helmet).build(consumer, rl("aeternium_helmet"));
+//		ShapelessRecipeBuilder.shapelessRecipe(ModItems.AETERNIUM_CHESTPLATE, 1).addIngredient(ModItems.AETERNIUM_INGOT).addIngredient(ModBlocks.TERMINITE.chestplate).build(consumer, rl("aeternium_chestplate"));
+//		ShapelessRecipeBuilder.shapelessRecipe(ModItems.AETERNIUM_LEGGINGS, 1).addIngredient(ModItems.AETERNIUM_INGOT).addIngredient(ModBlocks.TERMINITE.leggings).build(consumer, rl("aeternium_leggings"));
+//		ShapelessRecipeBuilder.shapelessRecipe(ModItems.AETERNIUM_BOOTS, 1).addIngredient(ModItems.AETERNIUM_INGOT).addIngredient(ModBlocks.TERMINITE.boots).build(consumer, rl("aeternium_boots"));
+//		ShapelessRecipeBuilder.shapelessRecipe(ModItems.ARMORED_ELYTRA, 1).addIngredient(ModItems.AETERNIUM_INGOT).addIngredient(Items.ELYTRA).build(consumer, rl("armored_elytra"));
+
+		// SMITHING TEMPLATES (duplication) and forged plates
+		makeTemplateCopyRecipe("copy_leather_handle_attachment", ModItems.LEATHER_HANDLE_ATTACHMENT_SMITHING_TEMPLATE, Items.LEATHER, Items.DIAMOND);
+		makeTemplateCopyRecipe("copy_tool_assembly", ModItems.TOOL_ASSEMBLY_SMITHING_TEMPLATE, Blocks.IRON_BLOCK, Items.STICK);
+		makeTemplateCopyRecipe("copy_handle_attachment", ModItems.HANDLE_ATTACHMENT_SMITHING_TEMPLATE, Items.DIAMOND, Items.STICK);
+		makeTemplateCopyRecipe("copy_plate_upgrade", ModItems.PLATE_UPGRADE_SMITHING_TEMPLATE, Items.IRON_INGOT, Items.DIAMOND);
+		makeTemplateCopyRecipe("copy_thallasium_upgrade", ModItems.THALLASIUM_UPGRADE_SMITHING_TEMPLATE, ModBlocks.THALLASIUM.ingot, Items.STICK);
+		makeTemplateCopyRecipe("copy_terminite_upgrade", ModItems.TERMINITE_UPGRADE_SMITHING_TEMPLATE, ModBlocks.TERMINITE.ingot, Items.STICK);
+		makeTemplateCopyRecipe("copy_aeternium_upgrade", ModItems.AETERNIUM_UPGRADE_SMITHING_TEMPLATE, Blocks.LAPIS_BLOCK, Items.DIAMOND);
+		makeTemplateCopyRecipe("copy_netherite_upgrade", ModItems.NETHERITE_UPGRADE_SMITHING_TEMPLATE, Blocks.NETHERRACK, Items.DIAMOND);
+		makeAnvilSmithingRecipe("thallasium_forged_plate", ModBlocks.THALLASIUM.ingot, ModItems.THALLASIUM_FORGED_PLATE, 2, 2, 2);
+		makeAnvilSmithingRecipe("terminite_forged_plate", ModBlocks.TERMINITE.ingot, ModItems.TERMINITE_FORGED_PLATE, 3, 3, 3);
+		makeAnvilSmithingRecipe("aeternium_forged_plate", ModItems.AETERNIUM_INGOT, ModItems.AETERNIUM_FORGED_PLATE, 4, 6, 4);
+		makeAnvilSmithingRecipe("thallasium_hammer_head", ModBlocks.THALLASIUM.ingot, ModItems.THALLASIUM_HAMMER_HEAD, 2, 2, 2);
+		makeAnvilSmithingRecipe("terminite_hammer_head", ModBlocks.TERMINITE.ingot, ModItems.TERMINITE_HAMMER_HEAD, 3, 3, 3);
+		// Spear tips follow the 1.21 head recipes: 2 ingots for thallasium/terminite, 1 for aeternium.
+		makeAnvilSmithingRecipe("thallasium_spear_tip", ModBlocks.THALLASIUM.ingot, ModItems.THALLASIUM_SPEAR_TIP, 2, 2, 2, 2);
+		makeAnvilSmithingRecipe("terminite_spear_tip", ModBlocks.TERMINITE.ingot, ModItems.TERMINITE_SPEAR_TIP, 2, 3, 3, 3);
+		makeAnvilSmithingRecipe("aeternium_spear_tip", ModItems.AETERNIUM_INGOT, ModItems.AETERNIUM_SPEAR_TIP, 1, 4, 6, 5);
 		// LANTERNS
 //	    registerLantern(ModBlocks.ANDESITE_LANTERN, Blocks.ANDESITE_SLAB, "andesite");
 //	    registerLantern(ModBlocks.DIORITE_LANTERN, Blocks.DIORITE_SLAB, "diorite");
@@ -327,6 +348,14 @@ public class ModRecipes
 		makeStoneMaterialRecipes(ModBlocks.SANDY_JADESTONE);
 		makeStoneMaterialRecipes(ModBlocks.UMBRALITH);
 
+		// SMARAGDANT CRYSTAL SUBBLOCKS
+		makeSmaragdantCrystalRecipes();
+
+		// CAVE PUMPKIN & SILK MOTH HIVE
+		ShapedRecipeBuilder.shapedRecipe(ModItems.CAVE_PUMPKIN_PIE).key('P', ModBlocks.CAVE_PUMPKIN).key('B', ModItems.BLOSSOM_BERRY).key('S', Items.SUGAR).patternLine("SBS").patternLine("BPB").patternLine("SBS").addCriterion("has_cave_pumpkin", hasItem(ModBlocks.CAVE_PUMPKIN)).build(consumer);
+		ShapelessRecipeBuilder.shapelessRecipe(ModBlocks.CAVE_PUMPKIN_SEED, 4).addIngredient(ModBlocks.CAVE_PUMPKIN).addCriterion("has_cave_pumpkin", hasItem(ModBlocks.CAVE_PUMPKIN)).build(consumer, rl("cave_pumpkin_seeds"));
+		ShapedRecipeBuilder.shapedRecipe(ModBlocks.SILK_MOTH_HIVE).key('#', ModBlocks.TENANEA.planks).key('L', ModBlocks.TENANEA_LEAVES).key('M', ModItems.SILK_MOTH_MATRIX).patternLine("#L#").patternLine("LML").patternLine("#L#").addCriterion("has_silk_moth_matrix", hasItem(ModItems.SILK_MOTH_MATRIX)).build(consumer);
+
 		// METAL MATERIALS
 		makeMetalMaterialRecipes(ModBlocks.THALLASIUM);
 		makeMetalMaterialRecipes(ModBlocks.TERMINITE);
@@ -395,6 +424,24 @@ public class ModRecipes
 //		SingleItemRecipeBuilder.stonecuttingRecipe(Ingredient.fromItems(material.bricks), material.brick_stairs).addCriterion("has_" + material.bricks.getRegistryName().getPath(), hasItem(material.bricks)).build(consumer, rl(material.name + "_bricks_stairs_from_" + material.name + "_bricks_stonecutting"));
 //		SingleItemRecipeBuilder.stonecuttingRecipe(Ingredient.fromItems(material.bricks), material.brick_slab, 2).addCriterion("has_" + material.bricks.getRegistryName().getPath(), hasItem(material.bricks)).build(consumer, rl(material.name + "_bricks_slab_from_" + material.name + "_bricks_stonecutting"));
 //		SingleItemRecipeBuilder.stonecuttingRecipe(Ingredient.fromItems(material.bricks), material.brick_wall).addCriterion("has_" + material.bricks.getRegistryName().getPath(), hasItem(material.bricks)).build(consumer, rl(material.name + "_bricks_wall_from_" + material.name + "_bricks_stonecutting"));
+	}
+
+	private static void makeSmaragdantCrystalRecipes()
+	{
+		Object consumer = null;
+		Block source = ModBlocks.SMARAGDANT_CRYSTAL;
+		Block bricks = ModBlocks.SMARAGDANT_CRYSTAL_BRICKS;
+		ShapedRecipeBuilder.shapedRecipe(bricks, 4).key('#', source).patternLine("##").patternLine("##").setGroup("end_bricks").addCriterion("has_smaragdant_crystal", hasItem(source)).build(consumer);
+		ShapedRecipeBuilder.shapedRecipe(ModBlocks.SMARAGDANT_CRYSTAL_POLISHED, 4).key('#', bricks).patternLine("##").patternLine("##").setGroup("end_tile").addCriterion("has_smaragdant_crystal_bricks", hasItem(bricks)).build(consumer);
+		ShapedRecipeBuilder.shapedRecipe(ModBlocks.SMARAGDANT_CRYSTAL_TILES, 4).key('#', ModBlocks.SMARAGDANT_CRYSTAL_POLISHED).patternLine("##").patternLine("##").setGroup("end_small_tile").addCriterion("has_smaragdant_crystal_polished", hasItem(ModBlocks.SMARAGDANT_CRYSTAL_POLISHED)).build(consumer);
+		ShapedRecipeBuilder.shapedRecipe(ModBlocks.SMARAGDANT_CRYSTAL_PILLAR).key('#', ModBlocks.SMARAGDANT_CRYSTAL_SLAB).patternLine("#").patternLine("#").setGroup("end_pillar").addCriterion("has_smaragdant_crystal_slab", hasItem(ModBlocks.SMARAGDANT_CRYSTAL_SLAB)).build(consumer);
+		ShapedRecipeBuilder.shapedRecipe(ModBlocks.SMARAGDANT_CRYSTAL_STAIRS, 4).key('#', source).patternLine("#  ").patternLine("## ").patternLine("###").setGroup("end_stone_stairs").addCriterion("has_smaragdant_crystal", hasItem(source)).build(consumer);
+		ShapedRecipeBuilder.shapedRecipe(ModBlocks.SMARAGDANT_CRYSTAL_SLAB, 6).key('#', source).patternLine("###").setGroup("end_stone_slabs").addCriterion("has_smaragdant_crystal", hasItem(source)).build(consumer);
+		ShapedRecipeBuilder.shapedRecipe(ModBlocks.SMARAGDANT_CRYSTAL_BRICKS_STAIRS, 4).key('#', bricks).patternLine("#  ").patternLine("## ").patternLine("###").setGroup("end_stone_stairs").addCriterion("has_smaragdant_crystal_bricks", hasItem(bricks)).build(consumer);
+		ShapedRecipeBuilder.shapedRecipe(ModBlocks.SMARAGDANT_CRYSTAL_BRICKS_SLAB, 6).key('#', bricks).patternLine("###").setGroup("end_stone_slabs").addCriterion("has_smaragdant_crystal_bricks", hasItem(bricks)).build(consumer);
+		ShapedRecipeBuilder.shapedRecipe(ModBlocks.SMARAGDANT_CRYSTAL_WALL, 6).key('#', source).patternLine("###").patternLine("###").setGroup("end_wall").addCriterion("has_smaragdant_crystal", hasItem(source)).build(consumer);
+		ShapedRecipeBuilder.shapedRecipe(ModBlocks.SMARAGDANT_CRYSTAL_BRICKS_WALL, 6).key('#', bricks).patternLine("###").patternLine("###").setGroup("end_wall").addCriterion("has_smaragdant_crystal_bricks", hasItem(bricks)).build(consumer);
+		registerPedestal(ModBlocks.SMARAGDANT_CRYSTAL_PEDESTAL, ModBlocks.SMARAGDANT_CRYSTAL_SLAB, ModBlocks.SMARAGDANT_CRYSTAL_PILLAR, "smaragdant_crystal");
 	}
 
 	private static void makeMetalMaterialRecipes(MetalMaterial material)
@@ -470,6 +517,31 @@ public class ModRecipes
 	private static void makeSmithingRecipe(Item base, Item addition, Item output)
 	{
 		//SmithingRecipeBuilder.smithingRecipe(Ingredient.fromItems(base), Ingredient.fromItems(addition), output).addCriterion("has_" + addition.getRegistryName().getPath(), hasItem(addition)).build(null, rl(output.getRegistryName().getPath() + "_smithing"));
+	}
+
+	private static void makeTemplateCopyRecipe(String name, Item template, Object center, Object ring)
+	{
+		ShapedRecipeBuilder.shapedRecipe(template, 2)
+				.key('#', ring)
+				.key('S', template)
+				.key('C', center)
+				.patternLine("#S#")
+				.patternLine("#C#")
+				.patternLine("###")
+				.addCriterion("has_" + template.getRegistryName().getPath(), hasItem(template))
+				.build(null, rl(name));
+	}
+
+	private static void makeAnvilSmithingRecipe(String name, Item input, Item output, int level, int damage, int anvilLevel)
+	{
+		makeAnvilSmithingRecipe(name, input, output, 1, level, damage, anvilLevel);
+	}
+
+	private static void makeAnvilSmithingRecipe(String name, Item input, Item output, int inputCount, int level, int damage, int anvilLevel)
+	{
+		ResourceLocation id = rl(name);
+		AnvilSmithingRecipe recipe = new AnvilSmithingRecipe(id, Ingredient.fromItem(input), new ItemStack(output), inputCount, level, damage, anvilLevel);
+		ForgeRegistries.RECIPES.register(recipe.setRegistryName(id));
 	}
 
 	private static void makeIngotAndBlockRecipes(Block block, Item ingot, String material)

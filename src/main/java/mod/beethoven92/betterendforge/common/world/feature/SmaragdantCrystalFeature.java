@@ -2,12 +2,15 @@ package mod.beethoven92.betterendforge.common.world.feature;
 
 import java.util.Random;
 
+import mod.beethoven92.betterendforge.common.block.BuddingSmaragdantCrystalBlock;
+import mod.beethoven92.betterendforge.common.block.template.AttachedBlock;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.init.ModTags;
 import mod.beethoven92.betterendforge.common.util.BlockHelper;
 import mod.beethoven92.betterendforge.common.util.ModMathHelper;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
@@ -27,6 +30,7 @@ public class SmaragdantCrystalFeature extends WorldGenerator
 		int count = ModMathHelper.randRange(15, 30, rand);
 		IBlockState crystal = ModBlocks.SMARAGDANT_CRYSTAL.getDefaultState();
 		IBlockState shard = ModBlocks.SMARAGDANT_CRYSTAL_SHARD.getDefaultState();
+		IBlockState budding = ModBlocks.BUDDING_SMARAGDANT_CRYSTAL.getDefaultState();
 		for (int i = 0; i < count; i++) 
 		{
 			mut.setPos(pos).add(ModMathHelper.floor(rand.nextGaussian() * 2 + 0.5), 5, ModMathHelper.floor(rand.nextGaussian() * 2 + 0.5));
@@ -43,11 +47,26 @@ public class SmaragdantCrystalFeature extends WorldGenerator
 				{
 					for (int j = 0; j <= dist; j++) 
 					{
-						BlockHelper.setWithoutUpdate(world, mut, crystal);
+						if (rand.nextInt(8) == 0)
+						{
+							// 26.3：偶发一根"母岩"晶体，四周随机长横向晶簇
+							BlockHelper.setWithoutUpdate(world, mut, budding);
+							for (EnumFacing dir : BlockHelper.HORIZONTAL_DIRECTIONS)
+							{
+								BlockPos side = mut.offset(dir);
+								if (BuddingSmaragdantCrystalBlock.canShardGrowAt(world, side) && rand.nextBoolean())
+								{
+									BlockHelper.setWithoutUpdate(world, side, shard.withProperty(AttachedBlock.FACING, dir));
+								}
+							}
+						}
+						else
+						{
+							BlockHelper.setWithoutUpdate(world, mut, crystal);
+						}
 						mut.setY(mut.getY() + 1);
 					}
-//					boolean waterlogged = !world.getFluidState(mut).isEmpty(); TODO CHECK
-//					BlockHelper.setWithoutUpdate(world, mut, shard.withProperty(BlockStateProperties.WATERLOGGED, waterlogged));
+					BlockHelper.setWithoutUpdate(world, mut, shard.withProperty(AttachedBlock.FACING, EnumFacing.UP));
 				}
 			}
 		}

@@ -8,6 +8,7 @@ import mod.beethoven92.betterendforge.common.entity.EndSlimeEntity;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.init.ModConfiguredFeatures;
 import mod.beethoven92.betterendforge.common.init.ModSoundEvents;
+import mod.beethoven92.betterendforge.common.particles.EndParticleType;
 import mod.beethoven92.betterendforge.common.world.moderngen.decorator.Decoration;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.monster.EntityEnderman;
@@ -23,7 +24,7 @@ public class MegalakeGroveBiome extends BetterEndBiome
 				setWaterColor(96, 163, 255).
 				setWaterFogColor(96, 163, 255).
 				setFogDensity(2.0F).
-				//setParticles(ModParticleTypes.GLOWING_SPHERE, 0.001F).
+				setParticles(EndParticleType.GLOWING_SPHERE, 0.001F).
 				setMusic(BetterEndMusicNames.MUSIC_WATER).
 				setAmbientSound(ModSoundEvents.AMBIENT_MEGALAKE_GROVE).
 				setSurface(ModBlocks.END_MOSS).

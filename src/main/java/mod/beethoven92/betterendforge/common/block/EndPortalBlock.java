@@ -3,6 +3,7 @@ package mod.beethoven92.betterendforge.common.block;
 import java.util.Random;
 
 import mod.beethoven92.betterendforge.common.interfaces.TeleportingEntity;
+import mod.beethoven92.betterendforge.common.particles.EndParticles;
 import mod.beethoven92.betterendforge.common.teleporter.BetterEndTeleporter;
 import mod.beethoven92.betterendforge.common.teleporter.EndPortals;
 import net.minecraft.block.Block;
@@ -17,7 +18,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumFacing.Axis;
 import net.minecraft.util.EnumFacing.AxisDirection;
-import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.Rotation;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
@@ -87,7 +87,7 @@ public class EndPortalBlock extends BlockPortal
 			z = pos.getZ() + 0.5D + 0.25D * k;
 		}
 
-		worldIn.spawnParticle(EnumParticleTypes.PORTAL, x, y, z, 0, 0, 0);
+		EndParticles.portalSphere(worldIn, x, y, z);
 	}
 
 	@Override

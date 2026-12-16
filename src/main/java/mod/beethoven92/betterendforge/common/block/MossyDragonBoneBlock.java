@@ -1,5 +1,7 @@
 package mod.beethoven92.betterendforge.common.block;
 
+import mod.beethoven92.betterendforge.common.integration.WaterlogCompat;
+
 import java.util.Random;
 
 import net.minecraft.block.Block;
@@ -34,7 +36,7 @@ public class MossyDragonBoneBlock extends BlockRotatedPillar {
 		IBlockState blockState = world.getBlockState(blockPos);
 		if (blockState.getBlock() == Blocks.SNOW && blockState.getValue(BlockSnow.LAYERS) == 1) {
 			return true;
-		} else if (blockState.getMaterial() == Material.WATER && blockState.getValue(BlockLiquid.LEVEL) == 0) {
+		} else if (WaterlogCompat.hasWaterSource(world, blockPos)) {
 			return false;
 		} else {
 			int lightLevel = world.getLightFor(EnumSkyBlock.SKY, pos);

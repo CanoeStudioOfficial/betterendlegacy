@@ -69,8 +69,9 @@ public class StoneMaterial
 //		button = ModBlocks.registerBlockWithDefaultItem(name + "_button",
 //				() -> new BlockButton(Material.ROCK).setHardness(3.0F).setResistance(9.0F));
 
-		pressure_plate = ModBlocks.registerBlockWithDefaultItem(name + "_pressure_plate", 
-				() -> new CustomPressurePlate(Material.ROCK, BlockPressurePlate.Sensitivity.MOBS).setHardness(3.0F).setResistance(9.0F));
+		// 26.3 id 为 <stone>_plate；参数对齐原版/26.3 压力板
+		pressure_plate = ModBlocks.registerBlockWithDefaultItem(name + "_plate", 
+				() -> new CustomPressurePlate(Material.ROCK, BlockPressurePlate.Sensitivity.MOBS).setHardness(0.5F).setResistance(0.5F).setLightOpacity(0));
 		pedestal = ModBlocks.registerBlockWithDefaultItem(name + "_pedestal", 
 				() -> new PedestalBlock().setHardness(3.0F).setResistance(9.0F));
 		lantern = ModBlocks.registerBlockWithDefaultItem(name + "_lantern", 

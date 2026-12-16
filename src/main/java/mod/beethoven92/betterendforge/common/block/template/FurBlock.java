@@ -3,7 +3,9 @@ package mod.beethoven92.betterendforge.common.block.template;
 import java.util.EnumMap;
 import java.util.Random;
 
+import com.canoestudio.retrofuturecore.waterlog.Waterloggable;
 import com.google.common.collect.Maps;
+import git.jbredwards.fluidlogged_api.api.block.IFluidloggable;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
@@ -25,7 +27,11 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 import javax.annotation.Nullable;
 
-public class FurBlock extends AttachedBlock implements IShearable {
+@net.minecraftforge.fml.common.Optional.InterfaceList({
+		@net.minecraftforge.fml.common.Optional.Interface(iface = "com.canoestudio.retrofuturecore.waterlog.Waterloggable", modid = "retrofuturecore", striprefs = true),
+		@net.minecraftforge.fml.common.Optional.Interface(iface = "git.jbredwards.fluidlogged_api.api.block.IFluidloggable", modid = "fluidlogged_api", striprefs = true)
+})
+public class FurBlock extends AttachedBlock implements IShearable, Waterloggable, IFluidloggable {
 	private static final EnumMap<EnumFacing, AxisAlignedBB> BOUNDING_SHAPES = Maps.newEnumMap(EnumFacing.class);
 
 	static {

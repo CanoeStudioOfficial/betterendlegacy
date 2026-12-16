@@ -1,5 +1,10 @@
 package mod.beethoven92.betterendforge.common.block.template;
 
+import com.canoestudio.retrofuturecore.waterlog.Waterloggable;
+import git.jbredwards.fluidlogged_api.api.block.IFluidloggable;
+
+import mod.beethoven92.betterendforge.common.integration.WaterlogCompat;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.BlockStateContainer;
@@ -11,8 +16,11 @@ import net.minecraft.world.World;
 import net.minecraft.world.IBlockAccess;
 import net.minecraftforge.fml.common.Optional;
 
-@Optional.Interface(iface = "git.jbredwards.fluidlogged_api.api.block.IFluidloggable", modid = "fluidlogged_api", striprefs = true)
-public class UnderwaterWallPlantBlock extends WallPlantBlock
+@Optional.InterfaceList({
+		@Optional.Interface(iface = "com.canoestudio.retrofuturecore.waterlog.Waterloggable", modid = "retrofuturecore", striprefs = true),
+		@Optional.Interface(iface = "git.jbredwards.fluidlogged_api.api.block.IFluidloggable", modid = "fluidlogged_api", striprefs = true)
+})
+public class UnderwaterWallPlantBlock extends WallPlantBlock implements Waterloggable, IFluidloggable
 {
 	public static final PropertyBool WATERLOGGED = PropertyBool.create("waterlogged");
 
@@ -24,13 +32,13 @@ public class UnderwaterWallPlantBlock extends WallPlantBlock
 
 	public boolean isValidPosition(IBlockState state, World worldIn, BlockPos pos)
 	{
-		return worldIn.getBlockState(pos).getMaterial() == Material.WATER && super.isValidPosition(state, worldIn, pos);
+		return WaterlogCompat.hasWater(worldIn, pos) && super.isValidPosition(state, worldIn, pos);
 	}
 
 	@Override
 	public boolean canPlaceBlockAt(World worldIn, BlockPos pos)
 	{
-		return worldIn.getBlockState(pos).getMaterial() == Material.WATER && super.canPlaceBlockAt(worldIn, pos);
+		return WaterlogCompat.hasWater(worldIn, pos) && super.canPlaceBlockAt(worldIn, pos);
 	}
 
 //	@Override

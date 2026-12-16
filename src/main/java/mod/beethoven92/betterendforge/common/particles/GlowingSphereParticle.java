@@ -2,17 +2,12 @@ package mod.beethoven92.betterendforge.common.particles;
 
 import mod.beethoven92.betterendforge.common.util.AdvMathHelper;
 import mod.beethoven92.betterendforge.common.util.ModMathHelper;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.particle.IParticleFactory;
-import net.minecraft.client.particle.Particle;
-import net.minecraft.client.particle.ParticleManager;
-import net.minecraft.client.particle.ParticleSimpleAnimated;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
-import net.minecraft.util.math.MathHelper;
 
-public class GlowingSphereParticle extends ParticleSimpleAnimated {
-	protected static final TextureAtlasSprite PARTICLE_ATLAS = Minecraft.getMinecraft().getTextureMapBlocks().getAtlasSprite("betterendforge:particle/spritesheet");
+/** 对应 26.3 的 {@code ParticleGlowingSphere}（glowing_sphere 与 amber_sphere 共用）。 */
+public class GlowingSphereParticle extends EndParticle
+{
 	private int ticks;
 	private double preVX;
 	private double preVY;
@@ -21,12 +16,12 @@ public class GlowingSphereParticle extends ParticleSimpleAnimated {
 	private double nextVY;
 	private double nextVZ;
 
-	protected GlowingSphereParticle(World world, double x, double y, double z) {
-		super(world, x, y, z, 0, 0, 0);
-		this.setParticleTexture(PARTICLE_ATLAS);
+	public GlowingSphereParticle(World world, double x, double y, double z, ResourceLocation[] frames)
+	{
+		super(world, x, y, z, frames);
 		this.particleMaxAge = ModMathHelper.randRange(150, 300, rand);
 		this.particleScale = ModMathHelper.randRange(0.05F, 0.15F, rand);
-		this.setColorFade(15916745);
+		this.setFadeColor(15916745);
 
 		preVX = rand.nextGaussian() * 0.02;
 		preVY = rand.nextGaussian() * 0.02;
@@ -38,9 +33,11 @@ public class GlowingSphereParticle extends ParticleSimpleAnimated {
 	}
 
 	@Override
-	public void onUpdate() {
+	public void onUpdate()
+	{
 		ticks++;
-		if (ticks > 30) {
+		if (ticks > 30)
+		{
 			preVX = nextVX;
 			preVY = nextVY;
 			preVZ = nextVZ;
@@ -55,14 +52,8 @@ public class GlowingSphereParticle extends ParticleSimpleAnimated {
 		this.motionY = AdvMathHelper.lerp(delta, preVY, nextVY);
 		this.motionZ = AdvMathHelper.lerp(delta, preVZ, nextVZ);
 
+		this.updateFadeColor();
+		this.updateSprite();
 		super.onUpdate();
-	}
-
-	public static class Factory implements IParticleFactory {
-
-		@Override
-		public Particle createParticle(int particleID, World world, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, int... parameters) {
-			return new GlowingSphereParticle(world, x, y, z);
-		}
 	}
 }

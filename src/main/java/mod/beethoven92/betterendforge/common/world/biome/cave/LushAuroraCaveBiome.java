@@ -6,6 +6,7 @@ import mod.beethoven92.betterendforge.common.block.BlockProperties.TripleShape;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.init.ModFeatures;
 import mod.beethoven92.betterendforge.common.init.ModSoundEvents;
+import mod.beethoven92.betterendforge.common.particles.EndParticleType;
 import mod.beethoven92.betterendforge.common.world.biome.BetterEndCaveBiome;
 import mod.beethoven92.betterendforge.common.world.biome.BiomeTemplate;
 import net.minecraft.block.state.IBlockState;
@@ -24,7 +25,7 @@ public class LushAuroraCaveBiome extends BetterEndCaveBiome
 				.setWaterFogColor(186, 77, 237)
 				.setMusic(BetterEndMusicNames.MUSIC_CAVES)
 				.setAmbientSound(ModSoundEvents.AMBIENT_CAVES)
-				//.setParticles(ModParticleTypes.GLOWING_SPHERE, 0.001F)
+				.setParticles(EndParticleType.GLOWING_SPHERE, 0.001F)
 				.setSurface(ModBlocks.CAVE_MOSS));
 		
 		this.addFloorFeature(ModFeatures.BIG_AURORA_CRYSTAL, 1);
@@ -33,6 +34,8 @@ public class LushAuroraCaveBiome extends BetterEndCaveBiome
 		this.addFloorFeature(ModFeatures.END_STONE_STALAGMITE_CAVEMOSS, 5);		
 		this.addCeilFeature(ModFeatures.CAVE_BUSH, 1);
 		this.addCeilFeature(ModFeatures.RUBINEA, 3);
+		this.addCeilFeature(ModFeatures.MAGNULA, 1);
+		this.addCeilFeature(ModFeatures.CAVE_PUMPKIN, 1);
 		this.addCeilFeature(ModFeatures.END_STONE_STALACTITE_CAVEMOSS, 10);
 	}
 	

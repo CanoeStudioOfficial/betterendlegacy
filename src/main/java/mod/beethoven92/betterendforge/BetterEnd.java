@@ -82,6 +82,7 @@ public class BetterEnd {
 		BiomeNBTStructures.loadStructures();
 		ModTags.initTags();
 		OreDictRegistry.registerOres();
+		ModSmithing.registerTransforms();
 		if(event.getSide()==Side.CLIENT) {
 			PhysicalClientSide.registerTileRenderers();
 			MusicRegister.INSTANCE.registerMusic();

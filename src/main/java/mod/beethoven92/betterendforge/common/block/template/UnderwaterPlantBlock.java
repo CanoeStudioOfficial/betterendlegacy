@@ -2,8 +2,12 @@ package mod.beethoven92.betterendforge.common.block.template;
 
 import java.util.Random;
 
+import com.canoestudio.retrofuturecore.waterlog.Waterloggable;
+import git.jbredwards.fluidlogged_api.api.block.IFluidloggable;
+
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.init.ModTags;
+import mod.beethoven92.betterendforge.common.integration.WaterlogCompat;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBush;
 import net.minecraft.block.IGrowable;
@@ -22,8 +26,11 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.IShearable;
 import net.minecraftforge.fml.common.Optional;
 
-@Optional.Interface(iface = "git.jbredwards.fluidlogged_api.api.block.IFluidloggable", modid = "fluidlogged_api", striprefs = true)
-public class UnderwaterPlantBlock extends BlockBush implements IGrowable, IShearable {
+@Optional.InterfaceList({
+		@Optional.Interface(iface = "com.canoestudio.retrofuturecore.waterlog.Waterloggable", modid = "retrofuturecore", striprefs = true),
+		@Optional.Interface(iface = "git.jbredwards.fluidlogged_api.api.block.IFluidloggable", modid = "fluidlogged_api", striprefs = true)
+})
+public class UnderwaterPlantBlock extends BlockBush implements IGrowable, IShearable, Waterloggable, IFluidloggable {
 	private static final AxisAlignedBB SHAPE = new AxisAlignedBB(4D/16D, 0D/16D, 4D/16D, 12D/16D, 14D/16D, 12D/16D);
 
 	public UnderwaterPlantBlock(Material material) {
@@ -43,8 +50,7 @@ public class UnderwaterPlantBlock extends BlockBush implements IGrowable, IShear
 	@Override
 	public boolean canPlaceBlockAt(World worldIn, BlockPos pos) {
 		IBlockState down = worldIn.getBlockState(pos.down());
-		IBlockState state = worldIn.getBlockState(pos);
-		return isTerrain(down) && state.getMaterial() == Material.WATER;
+		return isTerrain(down) && WaterlogCompat.hasWater(worldIn, pos);
 	}
 
 	protected boolean isTerrain(IBlockState state) {

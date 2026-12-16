@@ -84,7 +84,7 @@ public class MengerSpongeWetBlock extends Block
 				}
 			}
 		}
-		worldIn.spawnParticle(EnumParticleTypes.WATER_DRIP, x, y, z, 0, 0, 0);
+		worldIn.spawnParticle(EnumParticleTypes.DRIP_WATER, x, y, z, 0, 0, 0);
 	}
 
 	@SideOnly(Side.CLIENT)

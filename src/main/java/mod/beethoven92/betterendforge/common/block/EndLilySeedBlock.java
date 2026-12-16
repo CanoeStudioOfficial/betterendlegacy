@@ -1,5 +1,7 @@
 package mod.beethoven92.betterendforge.common.block;
 
+import mod.beethoven92.betterendforge.common.integration.WaterlogCompat;
+
 import java.util.Random;
 
 import mod.beethoven92.betterendforge.common.block.BlockProperties.TripleShape;
@@ -28,7 +30,7 @@ public class EndLilySeedBlock extends UnderwaterPlantBlockWithAge
 		{
 			BlockHelper.setWithoutUpdate(world, pos, ModBlocks.END_LILY.getDefaultState().withProperty(EndLilyBlock.SHAPE, TripleShape.BOTTOM));
 			BlockPos up = pos.up();
-			while (world.getBlockState(up).getMaterial() == Material.WATER)
+			while (WaterlogCompat.hasWaterSource(world, up))
 			{
 				BlockHelper.setWithoutUpdate(world, up, ModBlocks.END_LILY.getDefaultState().withProperty(EndLilyBlock.SHAPE, TripleShape.MIDDLE));
 				up = up.up();
@@ -40,7 +42,7 @@ public class EndLilySeedBlock extends UnderwaterPlantBlockWithAge
 	private boolean searchForAirAbove(World world, BlockPos pos)
 	{
 		BlockPos up = pos.up();
-		while (world.getBlockState(up).getMaterial() == Material.WATER)
+		while (WaterlogCompat.hasWaterSource(world, up))
 		{
 			up = up.up();
 		}

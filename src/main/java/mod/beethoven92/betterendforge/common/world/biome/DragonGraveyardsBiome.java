@@ -4,6 +4,7 @@ import mod.beethoven92.betterendforge.client.audio.BetterEndMusicNames;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.init.ModConfiguredFeatures;
 import mod.beethoven92.betterendforge.common.init.ModSoundEvents;
+import mod.beethoven92.betterendforge.common.particles.EndParticleType;
 import mod.beethoven92.betterendforge.common.world.moderngen.decorator.Decoration;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.monster.EntityEnderman;
@@ -14,7 +15,7 @@ public class DragonGraveyardsBiome extends BetterEndBiome {
 				.setGenChance(0.1F)
 				.setFogColor(244, 46, 79)
 				.setFogDensity(1.3F)
-				//.setParticles(ModParticleTypes.FIREFLY, 0.0007F)
+				.setParticles(EndParticleType.FIREFLY, 0.0007F)
 				.setMusic(BetterEndMusicNames.MUSIC_OPENSPACE)
 				.setAmbientSound(ModSoundEvents.AMBIENT_GLOWING_GRASSLANDS)
 				.setSurface(ModBlocks.SANGNUM)

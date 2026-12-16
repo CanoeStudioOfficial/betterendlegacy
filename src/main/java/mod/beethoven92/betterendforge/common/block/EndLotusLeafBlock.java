@@ -2,6 +2,7 @@ package mod.beethoven92.betterendforge.common.block;
 
 import mod.beethoven92.betterendforge.common.block.BlockProperties.TripleShape;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
+import mod.beethoven92.betterendforge.common.integration.WaterlogCompat;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyDirection;
@@ -47,8 +48,7 @@ public class EndLotusLeafBlock extends Block implements IShearable
 	@Override
 	public boolean canPlaceBlockAt(World worldIn, BlockPos pos)
 	{
-		IBlockState down = worldIn.getBlockState(pos.down());
-		return down.getMaterial() == Material.WATER;
+		return WaterlogCompat.hasWater(worldIn, pos.down());
 	}
 
 	@Override

@@ -6,6 +6,7 @@ import mod.beethoven92.betterendforge.common.entity.DragonflyEntity;
 import mod.beethoven92.betterendforge.common.entity.EndFishEntity;
 import mod.beethoven92.betterendforge.common.entity.EndSlimeEntity;
 import mod.beethoven92.betterendforge.common.init.*;
+import mod.beethoven92.betterendforge.common.particles.EndParticleType;
 import mod.beethoven92.betterendforge.common.world.moderngen.decorator.Decoration;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.monster.EntityEnderman;
@@ -23,7 +24,7 @@ public class FoggyMushroomlandBiome extends BetterEndBiome
 				setWaterFogColor(119, 227, 250).
 				setSurface(ModConfiguredSurfaceBuilders.MUSHROOMLAND_SURFACE).
 				//setSurface(ModConfiguredSurfaceBuilders.get(ModConfiguredSurfaceBuilders.MUSHROOMLAND_SURFACE)).
-				//setParticles(ModParticleTypes.GLOWING_SPHERE, 0.001F).
+				setParticles(EndParticleType.GLOWING_SPHERE, 0.001F).
 				setAmbientSound(ModSoundEvents.AMBIENT_FOGGY_MUSHROOMLAND).
 				setMusic(BetterEndMusicNames.MUSIC_FOREST).
 				addFeature(Decoration.LAKES, ModConfiguredFeatures.END_LAKE).

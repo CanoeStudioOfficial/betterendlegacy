@@ -90,5 +90,13 @@ public class ModTags
 		for(String s : ModTags.GEN_TERRAIN_STRS){
 			ModTags.GEN_TERRAIN.add(ForgeRegistries.BLOCKS.getValue(new ResourceLocation(s)));
 		}
+
+		ModTags.HAMMERS.add(ModItems.IRON_HAMMER);
+		ModTags.HAMMERS.add(ModItems.GOLDEN_HAMMER);
+		ModTags.HAMMERS.add(ModItems.DIAMOND_HAMMER);
+		ModTags.HAMMERS.add(ModItems.NETHERITE_HAMMER);
+		ModTags.HAMMERS.add(ModItems.AETERNIUM_HAMMER);
+		ModTags.HAMMERS.add(ModBlocks.THALLASIUM.hammer);
+		ModTags.HAMMERS.add(ModBlocks.TERMINITE.hammer);
 	}
 }

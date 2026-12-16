@@ -4,6 +4,7 @@ import mod.beethoven92.betterendforge.client.audio.BetterEndMusicNames;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.init.ModConfiguredFeatures;
 import mod.beethoven92.betterendforge.common.init.ModSoundEvents;
+import mod.beethoven92.betterendforge.common.particles.EndParticleType;
 import mod.beethoven92.betterendforge.common.world.moderngen.decorator.Decoration;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.monster.EntityEnderman;
@@ -21,7 +22,7 @@ public class UmbrellaJungleBiome extends BetterEndBiome
 				setSurface(ModBlocks.JUNGLE_MOSS).
 				setAmbientSound(ModSoundEvents.AMBIENT_UMBRELLA_JUNGLE).
 				setMusic(BetterEndMusicNames.MUSIC_FOREST).
-				//setParticles(ModParticleTypes.JUNGLE_SPORE, 0.001F).
+				setParticles(EndParticleType.JUNGLE_SPORE, 0.001F).
 				addFeature(Decoration.VEGETAL_DECORATION, ModConfiguredFeatures.UMBRELLA_TREE).
 				addFeature(Decoration.VEGETAL_DECORATION, ModConfiguredFeatures.JELLYSHROOM).
 				addFeature(Decoration.LAKES, ModConfiguredFeatures.END_LAKE).

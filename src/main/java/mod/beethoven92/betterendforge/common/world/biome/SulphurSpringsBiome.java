@@ -6,6 +6,7 @@ import mod.beethoven92.betterendforge.common.entity.EndFishEntity;
 import mod.beethoven92.betterendforge.common.init.ModConfiguredFeatures;
 import mod.beethoven92.betterendforge.common.init.ModConfiguredSurfaceBuilders;
 import mod.beethoven92.betterendforge.common.init.ModSoundEvents;
+import mod.beethoven92.betterendforge.common.particles.EndParticleType;
 import mod.beethoven92.betterendforge.common.world.moderngen.decorator.Decoration;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.monster.EntityEnderman;
@@ -24,7 +25,7 @@ public class SulphurSpringsBiome extends BetterEndBiome
 				//setSurface(ModConfiguredSurfaceBuilders.get(ModConfiguredSurfaceBuilders.SULPHURIC_SURFACE)).
 				setAmbientSound(ModSoundEvents.AMBIENT_SULPHUR_SPRINGS).
 				setMusic(BetterEndMusicNames.MUSIC_OPENSPACE).
-				//setParticles(ModParticleTypes.SULPHUR_PARTICLE, 0.001F).
+				setParticles(EndParticleType.SULPHUR, 0.001F).
 				addFeature(Decoration.RAW_GENERATION, ModConfiguredFeatures.GEYSER).
 				addFeature(Decoration.LAKES, ModConfiguredFeatures.SULPHURIC_LAKE).
 				addFeature(Decoration.RAW_GENERATION, ModConfiguredFeatures.SULPHURIC_CAVE).

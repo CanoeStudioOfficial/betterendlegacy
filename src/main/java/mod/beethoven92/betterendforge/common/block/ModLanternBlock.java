@@ -1,5 +1,8 @@
 package mod.beethoven92.betterendforge.common.block;
 
+import com.canoestudio.retrofuturecore.waterlog.Waterloggable;
+import git.jbredwards.fluidlogged_api.api.block.IFluidloggable;
+
 import mod.beethoven92.betterendforge.common.util.AdvMathHelper;
 import mod.beethoven92.betterendforge.common.util.ModMathHelper;
 import net.minecraft.block.Block;
@@ -22,7 +25,11 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-public class ModLanternBlock extends Block {
+@net.minecraftforge.fml.common.Optional.InterfaceList({
+		@net.minecraftforge.fml.common.Optional.Interface(iface = "com.canoestudio.retrofuturecore.waterlog.Waterloggable", modid = "retrofuturecore", striprefs = true),
+		@net.minecraftforge.fml.common.Optional.Interface(iface = "git.jbredwards.fluidlogged_api.api.block.IFluidloggable", modid = "fluidlogged_api", striprefs = true)
+})
+public class ModLanternBlock extends Block implements Waterloggable, IFluidloggable {
 	private static final AxisAlignedBB SHAPE_CEIL = new AxisAlignedBB(3D/16D, 1D/16D, 3D/16D, 13D/16D, 16D/16D, 13D/16D);
 	private static final AxisAlignedBB SHAPE_FLOOR = new AxisAlignedBB(3D/16D, 0D/16D, 3D/16D, 13D/16D, 15D/16D, 13D/16D);
 	private static final Vec3i[] COLORS = AuroraCrystalBlock.COLORS;

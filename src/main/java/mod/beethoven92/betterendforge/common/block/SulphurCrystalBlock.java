@@ -3,7 +3,9 @@ package mod.beethoven92.betterendforge.common.block;
 import java.util.EnumMap;
 import java.util.Random;
 
+import com.canoestudio.retrofuturecore.waterlog.Waterloggable;
 import com.google.common.collect.Maps;
+import git.jbredwards.fluidlogged_api.api.block.IFluidloggable;
 
 import mod.beethoven92.betterendforge.common.block.template.AttachedBlock;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
@@ -24,7 +26,11 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-public class SulphurCrystalBlock extends AttachedBlock {
+@net.minecraftforge.fml.common.Optional.InterfaceList({
+		@net.minecraftforge.fml.common.Optional.Interface(iface = "com.canoestudio.retrofuturecore.waterlog.Waterloggable", modid = "retrofuturecore", striprefs = true),
+		@net.minecraftforge.fml.common.Optional.Interface(iface = "git.jbredwards.fluidlogged_api.api.block.IFluidloggable", modid = "fluidlogged_api", striprefs = true)
+})
+public class SulphurCrystalBlock extends AttachedBlock implements Waterloggable, IFluidloggable {
 	private static final EnumMap<EnumFacing, AxisAlignedBB> BOUNDING_SHAPES = Maps.newEnumMap(EnumFacing.class);
 	public static final int MAX_AGE = 2;
 	public static final PropertyInteger AGE = PropertyInteger.create("age", 0, MAX_AGE);

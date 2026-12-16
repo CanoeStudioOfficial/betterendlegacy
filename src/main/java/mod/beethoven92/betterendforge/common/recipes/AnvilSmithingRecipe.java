@@ -60,7 +60,7 @@ public class AnvilSmithingRecipe implements IRecipe {
 
 		defaultedList.add(Ingredient.fromStacks(ModTags.HAMMERS.stream().filter(hammer -> {
 			return ((HammerItem) hammer).getHarvestLevel() >= level;
-		}).toArray(ItemStack[]::new)));
+		}).map(ItemStack::new).toArray(ItemStack[]::new)));
 
 		// Needed for JEI to display the amount of input items required by this recipe
 		ItemStack amount = new ItemStack(input.getMatchingStacks()[0].getItem(), inputCount);
@@ -72,6 +72,25 @@ public class AnvilSmithingRecipe implements IRecipe {
 	@Override
 	public ItemStack getCraftingResult(InventoryCrafting inv) {
 		return this.output.copy();
+	}
+
+	@Override
+	public NonNullList<ItemStack> getRemainingItems(InventoryCrafting inv) {
+		NonNullList<ItemStack> remaining = NonNullList.withSize(inv.getSizeInventory(), ItemStack.EMPTY);
+		ItemStack hammer = inv.getStackInSlot(0);
+		if (!hammer.isEmpty()) {
+			ItemStack kept = hammer.copy();
+			if (kept.isItemStackDamageable()) {
+				int damage = kept.getItemDamage() + this.damage;
+				if (damage >= kept.getMaxDamage()) {
+					kept = ItemStack.EMPTY;
+				} else {
+					kept.setItemDamage(damage);
+				}
+			}
+			remaining.set(0, kept);
+		}
+		return remaining;
 	}
 
 	public ItemStack craft(InventoryCrafting craftingInventory, EntityPlayer player) {

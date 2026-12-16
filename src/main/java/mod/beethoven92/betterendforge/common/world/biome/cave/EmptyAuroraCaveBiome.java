@@ -3,6 +3,7 @@ package mod.beethoven92.betterendforge.common.world.biome.cave;
 import mod.beethoven92.betterendforge.client.audio.BetterEndMusicNames;
 import mod.beethoven92.betterendforge.common.init.ModFeatures;
 import mod.beethoven92.betterendforge.common.init.ModSoundEvents;
+import mod.beethoven92.betterendforge.common.particles.EndParticleType;
 import mod.beethoven92.betterendforge.common.world.biome.BetterEndCaveBiome;
 import mod.beethoven92.betterendforge.common.world.biome.BiomeTemplate;
 
@@ -18,8 +19,8 @@ public class EmptyAuroraCaveBiome extends BetterEndCaveBiome
 				.setWaterColor(186, 77, 237)
 				.setWaterFogColor(186, 77, 237)
 				.setMusic(BetterEndMusicNames.MUSIC_CAVES)
-				.setAmbientSound(ModSoundEvents.AMBIENT_CAVES));
-				//.setParticles(ModParticleTypes.GLOWING_SPHERE, 0.001F));
+				.setAmbientSound(ModSoundEvents.AMBIENT_CAVES)
+				.setParticles(EndParticleType.GLOWING_SPHERE, 0.001F));
 		
 		this.addFloorFeature(ModFeatures.BIG_AURORA_CRYSTAL, 1);		
 		this.addCeilFeature(ModFeatures.END_STONE_STALACTITE, 1);

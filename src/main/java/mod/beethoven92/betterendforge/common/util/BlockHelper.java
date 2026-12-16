@@ -150,11 +150,11 @@ public class  BlockHelper {
 								break;
 							}
 						}
-					} else if (state.getBlock() == ModBlocks.SMARAGDANT_CRYSTAL) {
+					} else if (state.getBlock() == ModBlocks.SMARAGDANT_CRYSTAL || state.getBlock() == ModBlocks.BUDDING_SMARAGDANT_CRYSTAL) {
 						POS.setY(POS.getY() - 1);
 						if (world.isAirBlock(POS)) {
 							POS.setY(POS.getY() + 1);
-							while (state.getBlock() == ModBlocks.SMARAGDANT_CRYSTAL) {
+							while (state.getBlock() == ModBlocks.SMARAGDANT_CRYSTAL || state.getBlock() == ModBlocks.BUDDING_SMARAGDANT_CRYSTAL) {
 								setWithoutUpdate(world, POS, AIR);
 								POS.setY(POS.getY() + 1);
 								state = world.getBlockState(POS);

@@ -1,5 +1,7 @@
 package mod.beethoven92.betterendforge.common.block;
 
+import mod.beethoven92.betterendforge.common.integration.WaterlogCompat;
+
 import java.util.Random;
 
 import mod.beethoven92.betterendforge.common.block.BlockProperties.TripleShape;
@@ -75,7 +77,7 @@ public class TripleTerrainBlock extends TerrainBlock {
 		IBlockState blockState = world.getBlockState(blockPos);
 		if (isMiddle(blockState)) {
 			return true;
-		} else if (blockState.getMaterial() == Material.WATER && blockState.getValue(BlockLiquid.LEVEL) == 0) {
+		} else if (WaterlogCompat.hasWaterSource(world, blockPos)) {
 			return false;
 		} else {
 			return !blockState.isSideSolid(world, blockPos, EnumFacing.UP);

@@ -2,18 +2,12 @@ package mod.beethoven92.betterendforge.common.particles;
 
 import mod.beethoven92.betterendforge.common.util.AdvMathHelper;
 import mod.beethoven92.betterendforge.common.util.ModMathHelper;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.particle.IParticleFactory;
-import net.minecraft.client.particle.Particle;
-import net.minecraft.client.particle.ParticleManager;
-import net.minecraft.client.particle.ParticleSimpleAnimated;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
-import net.minecraft.util.math.MathHelper;
 
-public class PortalSphereParticle extends ParticleSimpleAnimated
+/** 对应 26.3 的 {@code PaticlePortalSphere}。 */
+public class PortalSphereParticle extends EndParticle
 {
-	protected static final TextureAtlasSprite PARTICLE_ATLAS = Minecraft.getMinecraft().getTextureMapBlocks().getAtlasSprite("betterendforge:particle/spritesheet");
 	private int ticks;
 	private double preVX;
 	private double preVY;
@@ -22,15 +16,13 @@ public class PortalSphereParticle extends ParticleSimpleAnimated
 	private double nextVY;
 	private double nextVZ;
 
-	protected PortalSphereParticle(World world, double x, double y, double z)
+	public PortalSphereParticle(World world, double x, double y, double z)
 	{
-		super(world, x, y, z, 0, 0, 0);
-		setParticleTexture(PARTICLE_ATLAS);
-		particleTextureIndexY = 3;
+		super(world, x, y, z, ParticleSprites.PORTAL_SPHERE);
 		this.particleMaxAge = ModMathHelper.randRange(20, 80, rand);
 		this.particleScale = ModMathHelper.randRange(0.05F, 0.15F, rand);
-		this.setRBGColorF(0xFE, 0xBB, 0xD5);
-		this.setColorFade(0xBBFEE4);
+		this.setRBGColorF(0xFE / 255F, 0xBB / 255F, 0xD5 / 255F);
+		this.setFadeColor(0xBBFEE4);
 
 		preVX = rand.nextGaussian() * 0.02;
 		preVY = rand.nextGaussian() * 0.02;
@@ -61,17 +53,8 @@ public class PortalSphereParticle extends ParticleSimpleAnimated
 		this.motionY = AdvMathHelper.lerp(delta, preVY, nextVY);
 		this.motionZ = AdvMathHelper.lerp(delta, preVZ, nextVZ);
 
+		this.updateFadeColor();
+		this.updateSprite();
 		super.onUpdate();
-	}
-
-	public static class Factory implements IParticleFactory
-	{
-
-		@Override
-		public Particle createParticle(int particleID, World world, double x, double y, double z,
-									   double xSpeed, double ySpeed, double zSpeed, int... args)
-		{
-			return new PortalSphereParticle(world, x, y, z);
-		}
 	}
 }

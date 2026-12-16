@@ -468,7 +468,6 @@ public class BetterEndTransformer implements IClassTransformer {
         InsnList code = new InsnList();
         code.add(new VarInsnNode(Opcodes.ALOAD, 1));
         code.add(new VarInsnNode(Opcodes.ALOAD, 2));
-        code.add(new VarInsnNode(Opcodes.ALOAD, 3));
         code.add(new VarInsnNode(Opcodes.ALOAD, 0));
         code.add(new FieldInsnNode(Opcodes.GETFIELD, cn.name, spike.name, spike.desc));
         code.add(new VarInsnNode(Opcodes.ALOAD, 0));

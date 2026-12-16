@@ -6,6 +6,7 @@ import git.jbredwards.nether_api.api.biome.IAmbienceBiome;
 import git.jbredwards.nether_api.api.biome.IEndBiome;
 import git.jbredwards.nether_api.api.world.INetherAPIChunkGenerator;
 import git.jbredwards.nether_api.mod.common.world.gen.ChunkGeneratorTheEnd;
+import mod.beethoven92.betterendforge.common.particles.EndParticleType;
 import mod.beethoven92.betterendforge.common.particles.FireflyParticle;
 import mod.beethoven92.betterendforge.common.particles.SulphurParticle;
 import mod.beethoven92.betterendforge.common.util.ModMathHelper;
@@ -46,6 +47,9 @@ public class ExtendedBiome extends BiomeEnd implements IEndBiome, IAmbienceBiome
     private SoundEvent ambientSound;
 
     private boolean fogEnabled;
+
+    private EndParticleType ambientParticle;
+    private float ambientParticleChance;
 
     public ExtendedBiome(ResourceLocation id, BiomeProperties p_i46713_1_) {
         super(p_i46713_1_);
@@ -124,6 +128,20 @@ public class ExtendedBiome extends BiomeEnd implements IEndBiome, IAmbienceBiome
 //    public IParticleFactory[] getAmbientParticles() {
 //        return new IParticleFactory[]{new ParticleFlame.Factory()};
 //    }
+
+    /** 26.3 的 {@code Biome#getAmbientParticle()}：客户端按这个类型在附近采样生成。 */
+    public void setAmbientParticle(EndParticleType particle, float chance) {
+        this.ambientParticle = particle;
+        this.ambientParticleChance = chance;
+    }
+
+    public EndParticleType getAmbientParticle() {
+        return ambientParticle;
+    }
+
+    public float getAmbientParticleChance() {
+        return ambientParticleChance;
+    }
 
     @Override
     public void buildSurface(@Nonnull INetherAPIChunkGenerator generator, int i, int i1, @Nonnull ChunkPrimer chunkPrimer, int x, int z, double v) {

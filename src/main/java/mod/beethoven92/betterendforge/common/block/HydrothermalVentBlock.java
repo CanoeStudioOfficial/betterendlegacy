@@ -104,7 +104,8 @@ public class HydrothermalVentBlock extends BlockBush {
 			double y = pos.getY() + 0.9 + rand.nextDouble() * 0.3;
 			double z = pos.getZ() + rand.nextDouble();
 			if (stateIn.getValue(WATERLOGGED)) {
-				//worldIn.spawnParticle(ModParticleTypes.GEYSER_PARTICLE, x, y, z, 0, 0, 0); TODO PARTICLES
+				// 激活时的喷泉粒子在 tile entity 里，这里只处理没激活的冒泡。
+				worldIn.spawnParticle(EnumParticleTypes.WATER_BUBBLE, x, y, z, 0, 0.02, 0);
 			} else {
 				worldIn.spawnParticle(EnumParticleTypes.SMOKE_LARGE, x, y, z, 0, 0, 0);
 			}

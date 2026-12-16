@@ -111,8 +111,10 @@ public class WoodenMaterial
 //				() -> new BlockFenceGate(materialPlanks, planksColor));
 //		button = registerBlockWithDefaultItem(name + "_button",
 //				() -> new BlockButtonWood());
-		pressurePlate = ModBlocks.registerBlockWithDefaultItem(name + "_pressure_plate",
-				() -> ((BlockAccessor)new CustomPressurePlate(materialPlanks, BlockPressurePlate.Sensitivity.EVERYTHING).setHardness(2.0F)).invokeSetSoundType(SoundType.WOOD));
+		// 26.3 id 为 <wood>_plate；参数对齐原版/26.3 压力板
+		pressurePlate = ModBlocks.registerBlockWithDefaultItem(name + "_plate",
+				() -> ((BlockAccessor)new CustomPressurePlate(materialPlanks, BlockPressurePlate.Sensitivity.EVERYTHING).setHardness(0.5F).setResistance(0.5F).setLightOpacity(0)).invokeSetSoundType(SoundType.WOOD));
+		net.minecraft.init.Blocks.FIRE.setFireInfo(pressurePlate, 5, 20);
 		trapdoor = ModBlocks.registerBlockWithDefaultItem(name + "_trapdoor",
 				() -> ((BlockAccessor)new CustomBlockTrapDoor(materialPlanksNotSolid).setHardness(2.0F)).invokeSetSoundType(SoundType.WOOD));
 		door = ModBlocks.registerBlockWithDoorItem(name + "_door",
