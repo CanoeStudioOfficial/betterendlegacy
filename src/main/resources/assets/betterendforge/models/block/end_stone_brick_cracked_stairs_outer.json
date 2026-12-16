@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": { "side": "betterendforge:block/end_stone_brick_cracked", "bottom": "betterendforge:block/end_stone_brick_cracked", "top": "betterendforge:block/end_stone_brick_cracked" }
+}

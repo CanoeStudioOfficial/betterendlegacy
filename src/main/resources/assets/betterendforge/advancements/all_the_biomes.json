@@ -1,0 +1,265 @@
+{
+    "parent":  "betterendforge:enter_end",
+    "criteria":  {
+                     "betterend:amber_land":  {
+                                                  "trigger":  "minecraft:location",
+                                                  "conditions":  {
+                                                                     "biome":  "betterendforge:amber_land"
+                                                                 }
+                                              },
+                     "betterend:blossoming_spires":  {
+                                                         "trigger":  "minecraft:location",
+                                                         "conditions":  {
+                                                                            "biome":  "betterendforge:blossoming_spires"
+                                                                        }
+                                                     },
+                     "betterend:chorus_forest":  {
+                                                     "trigger":  "minecraft:location",
+                                                     "conditions":  {
+                                                                        "biome":  "betterendforge:chorus_forest"
+                                                                    }
+                                                 },
+                     "betterend:crystal_mountains":  {
+                                                         "trigger":  "minecraft:location",
+                                                         "conditions":  {
+                                                                            "biome":  "betterendforge:crystal_mountains"
+                                                                        }
+                                                     },
+                     "betterend:dragon_graveyards":  {
+                                                         "trigger":  "minecraft:location",
+                                                         "conditions":  {
+                                                                            "biome":  "betterendforge:dragon_graveyards"
+                                                                        }
+                                                     },
+                     "betterend:dry_shrubland":  {
+                                                     "trigger":  "minecraft:location",
+                                                     "conditions":  {
+                                                                        "biome":  "betterendforge:dry_shrubland"
+                                                                    }
+                                                 },
+                     "betterend:dust_wastelands":  {
+                                                       "trigger":  "minecraft:location",
+                                                       "conditions":  {
+                                                                          "biome":  "betterendforge:dust_wastelands"
+                                                                      }
+                                                   },
+                     "betterend:empty_aurora_cave":  {
+                                                         "trigger":  "minecraft:location",
+                                                         "conditions":  {
+                                                                            "biome":  "betterendforge:empty_aurora_cave"
+                                                                        }
+                                                     },
+                     "betterend:empty_end_cave":  {
+                                                      "trigger":  "minecraft:location",
+                                                      "conditions":  {
+                                                                         "biome":  "betterendforge:empty_end_cave"
+                                                                     }
+                                                  },
+                     "betterend:empty_smaragdant_cave":  {
+                                                             "trigger":  "minecraft:location",
+                                                             "conditions":  {
+                                                                                "biome":  "betterendforge:empty_smaragdant_cave"
+                                                                            }
+                                                         },
+                     "betterend:flower_islets":  {
+                                                     "trigger":  "minecraft:location",
+                                                     "conditions":  {
+                                                                        "biome":  "betterendforge:flower_islets"
+                                                                    }
+                                                 },
+                     "betterend:foggy_mushroomland":  {
+                                                          "trigger":  "minecraft:location",
+                                                          "conditions":  {
+                                                                             "biome":  "betterendforge:foggy_mushroomland"
+                                                                         }
+                                                      },
+                     "betterend:glowing_grasslands":  {
+                                                          "trigger":  "minecraft:location",
+                                                          "conditions":  {
+                                                                             "biome":  "betterendforge:glowing_grasslands"
+                                                                         }
+                                                      },
+                     "betterend:ice_starfield":  {
+                                                     "trigger":  "minecraft:location",
+                                                     "conditions":  {
+                                                                        "biome":  "betterendforge:ice_starfield"
+                                                                    }
+                                                 },
+                     "betterend:jade_cave":  {
+                                                 "trigger":  "minecraft:location",
+                                                 "conditions":  {
+                                                                    "biome":  "betterendforge:jade_cave"
+                                                                }
+                                             },
+                     "betterend:lantern_woods":  {
+                                                     "trigger":  "minecraft:location",
+                                                     "conditions":  {
+                                                                        "biome":  "betterendforge:lantern_woods"
+                                                                    }
+                                                 },
+                     "betterend:lush_aurora_cave":  {
+                                                        "trigger":  "minecraft:location",
+                                                        "conditions":  {
+                                                                           "biome":  "betterendforge:lush_aurora_cave"
+                                                                       }
+                                                    },
+                     "betterend:lush_smaragdant_cave":  {
+                                                            "trigger":  "minecraft:location",
+                                                            "conditions":  {
+                                                                               "biome":  "betterendforge:lush_smaragdant_cave"
+                                                                           }
+                                                        },
+                     "betterend:megalake":  {
+                                                "trigger":  "minecraft:location",
+                                                "conditions":  {
+                                                                   "biome":  "betterendforge:megalake"
+                                                               }
+                                            },
+                     "betterend:megalake_grove":  {
+                                                      "trigger":  "minecraft:location",
+                                                      "conditions":  {
+                                                                         "biome":  "betterendforge:megalake_grove"
+                                                                     }
+                                                  },
+                     "betterend:neon_oasis":  {
+                                                  "trigger":  "minecraft:location",
+                                                  "conditions":  {
+                                                                     "biome":  "betterendforge:neon_oasis"
+                                                                 }
+                                              },
+                     "betterend:painted_mountains":  {
+                                                         "trigger":  "minecraft:location",
+                                                         "conditions":  {
+                                                                            "biome":  "betterendforge:painted_mountains"
+                                                                        }
+                                                     },
+                     "betterend:shadow_forest":  {
+                                                     "trigger":  "minecraft:location",
+                                                     "conditions":  {
+                                                                        "biome":  "betterendforge:shadow_forest"
+                                                                    }
+                                                 },
+                     "betterend:sulphur_springs":  {
+                                                       "trigger":  "minecraft:location",
+                                                       "conditions":  {
+                                                                          "biome":  "betterendforge:sulphur_springs"
+                                                                      }
+                                                   },
+                     "betterend:umbra_valley":  {
+                                                    "trigger":  "minecraft:location",
+                                                    "conditions":  {
+                                                                       "biome":  "betterendforge:umbra_valley"
+                                                                   }
+                                                },
+                     "betterend:umbrella_jungle":  {
+                                                       "trigger":  "minecraft:location",
+                                                       "conditions":  {
+                                                                          "biome":  "betterendforge:umbrella_jungle"
+                                                                      }
+                                                   },
+                     "betterend:waterfall_ponds":  {
+                                                       "trigger":  "minecraft:location",
+                                                       "conditions":  {
+                                                                          "biome":  "betterendforge:waterfall_ponds"
+                                                                      }
+                                                   }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.betterend.all_the_biomes.description"
+                                    },
+                    "frame":  "challenge",
+                    "icon":  {
+                                 "item":  "betterendforge:aeternium_boots"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.betterend.all_the_biomes.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "betterend:amber_land"
+                         ],
+                         [
+                             "betterend:blossoming_spires"
+                         ],
+                         [
+                             "betterend:chorus_forest"
+                         ],
+                         [
+                             "betterend:crystal_mountains"
+                         ],
+                         [
+                             "betterend:dragon_graveyards"
+                         ],
+                         [
+                             "betterend:dry_shrubland"
+                         ],
+                         [
+                             "betterend:dust_wastelands"
+                         ],
+                         [
+                             "betterend:empty_aurora_cave"
+                         ],
+                         [
+                             "betterend:empty_end_cave"
+                         ],
+                         [
+                             "betterend:empty_smaragdant_cave"
+                         ],
+                         [
+                             "betterend:flower_islets"
+                         ],
+                         [
+                             "betterend:foggy_mushroomland"
+                         ],
+                         [
+                             "betterend:glowing_grasslands"
+                         ],
+                         [
+                             "betterend:ice_starfield"
+                         ],
+                         [
+                             "betterend:jade_cave"
+                         ],
+                         [
+                             "betterend:lantern_woods"
+                         ],
+                         [
+                             "betterend:lush_aurora_cave"
+                         ],
+                         [
+                             "betterend:lush_smaragdant_cave"
+                         ],
+                         [
+                             "betterend:megalake"
+                         ],
+                         [
+                             "betterend:megalake_grove"
+                         ],
+                         [
+                             "betterend:neon_oasis"
+                         ],
+                         [
+                             "betterend:painted_mountains"
+                         ],
+                         [
+                             "betterend:shadow_forest"
+                         ],
+                         [
+                             "betterend:sulphur_springs"
+                         ],
+                         [
+                             "betterend:umbra_valley"
+                         ],
+                         [
+                             "betterend:umbrella_jungle"
+                         ],
+                         [
+                             "betterend:waterfall_ponds"
+                         ]
+                     ],
+    "rewards":  {
+                    "experience":  500
+                }
+}

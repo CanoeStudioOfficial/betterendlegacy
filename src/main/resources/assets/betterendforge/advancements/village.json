@@ -1,0 +1,28 @@
+{
+    "parent":  "betterendforge:all_the_biomes",
+    "criteria":  {
+                     "end_village":  {
+                                         "trigger":  "minecraft:location",
+                                         "conditions":  {
+                                                            "feature":  "betterendforge:end_village"
+                                                        }
+                                     }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.betterend.village.description"
+                                    },
+                    "frame":  "goal",
+                    "icon":  {
+                                 "item":  "betterendforge:tenanea_door"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.betterend.village.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "end_village"
+                         ]
+                     ]
+}

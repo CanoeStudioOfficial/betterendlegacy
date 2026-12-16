@@ -1,0 +1,64 @@
+{
+    "parent":  "betterendforge:terminite_plate",
+    "criteria":  {
+                     "got_terminite_boots":  {
+                                                 "trigger":  "minecraft:inventory_changed",
+                                                 "conditions":  {
+                                                                    "items":  [
+                                                                                  {
+                                                                                      "item":  "betterendforge:terminite_boots"
+                                                                                  }
+                                                                              ]
+                                                                }
+                                             },
+                     "got_terminite_chestplate":  {
+                                                      "trigger":  "minecraft:inventory_changed",
+                                                      "conditions":  {
+                                                                         "items":  [
+                                                                                       {
+                                                                                           "item":  "betterendforge:terminite_chestplate"
+                                                                                       }
+                                                                                   ]
+                                                                     }
+                                                  },
+                     "got_terminite_helmet":  {
+                                                  "trigger":  "minecraft:inventory_changed",
+                                                  "conditions":  {
+                                                                     "items":  [
+                                                                                   {
+                                                                                       "item":  "betterendforge:terminite_helmet"
+                                                                                   }
+                                                                               ]
+                                                                 }
+                                              },
+                     "got_terminite_leggings":  {
+                                                    "trigger":  "minecraft:inventory_changed",
+                                                    "conditions":  {
+                                                                       "items":  [
+                                                                                     {
+                                                                                         "item":  "betterendforge:terminite_leggings"
+                                                                                     }
+                                                                                 ]
+                                                                   }
+                                                }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.betterend.terminite_armor.description"
+                                    },
+                    "icon":  {
+                                 "item":  "betterendforge:terminite_chestplate"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.betterend.terminite_armor.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "got_terminite_helmet",
+                             "got_terminite_chestplate",
+                             "got_terminite_leggings",
+                             "got_terminite_boots"
+                         ]
+                     ]
+}

@@ -1,0 +1,28 @@
+{
+    "parent":  "betterendforge:enter_end",
+    "criteria":  {
+                     "eternal_portal":  {
+                                            "trigger":  "minecraft:location",
+                                            "conditions":  {
+                                                               "feature":  "betterendforge:eternal_portal_structure"
+                                                           }
+                                        }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.betterend.portal.description"
+                                    },
+                    "frame":  "goal",
+                    "icon":  {
+                                 "item":  "betterendforge:eternal_pedestal"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.betterend.portal.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "eternal_portal"
+                         ]
+                     ]
+}

@@ -323,5 +323,23 @@
 				"stream": true
 			}
 		]
+	},
+	"betterendforge.record.ender_hollow": {
+		"category": "record",
+		"sounds": [
+			{
+				"name": "betterendforge:music/dan_henig-eternal_garden",
+				"stream": true
+			}
+		]
+	},
+	"betterendforge.record.moonlit_undercurrents": {
+		"category": "record",
+		"sounds": [
+			{
+				"name": "betterendforge:music/the_tides-somnolent",
+				"stream": true
+			}
+		]
 	}
 }

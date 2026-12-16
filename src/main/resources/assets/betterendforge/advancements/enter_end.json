@@ -1,0 +1,27 @@
+{
+    "parent":  "betterendforge:root",
+    "criteria":  {
+                     "entered_end":  {
+                                         "trigger":  "minecraft:changed_dimension",
+                                         "conditions":  {
+                                                            "to":  "the_end"
+                                                        }
+                                     }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.betterend.enter_end.description"
+                                    },
+                    "icon":  {
+                                 "item":  "betterendforge:cave_moss"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.betterend.enter_end.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "entered_end"
+                         ]
+                     ]
+}

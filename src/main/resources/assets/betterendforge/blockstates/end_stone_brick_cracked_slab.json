@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "half=top": { "model": "betterendforge:block/end_stone_brick_cracked_slab_top" },
+    "half=bottom": { "model": "betterendforge:block/end_stone_brick_cracked_slab" }
+  }
+}

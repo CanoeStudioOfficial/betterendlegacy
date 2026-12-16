@@ -28,6 +28,11 @@ public class NBTPiece extends StructureComponent {
 	private int erosion;
 	private boolean cover;
 
+	public NBTPiece()
+	{
+		super(0);
+	}
+
 	public NBTPiece(ResourceLocation structureID, Template structure, BlockPos pos, int erosion, boolean cover, Random random) {
 		super(0);
 		this.structureID = structureID;

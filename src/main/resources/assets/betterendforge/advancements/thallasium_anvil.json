@@ -1,0 +1,31 @@
+{
+    "parent":  "betterendforge:hammer",
+    "criteria":  {
+                     "got_thallasium_anvil":  {
+                                                  "trigger":  "minecraft:inventory_changed",
+                                                  "conditions":  {
+                                                                     "items":  [
+                                                                                   {
+                                                                                       "item":  "betterendforge:thallasium_anvil"
+                                                                                   }
+                                                                               ]
+                                                                 }
+                                              }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.betterend.thallasium_anvil.description"
+                                    },
+                    "icon":  {
+                                 "item":  "betterendforge:thallasium_anvil"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.betterend.thallasium_anvil.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "got_thallasium_anvil"
+                         ]
+                     ]
+}

@@ -1,0 +1,31 @@
+{
+    "parent":  "betterendforge:enter_end",
+    "criteria":  {
+                     "infusion_pedestal":  {
+                                               "trigger":  "minecraft:inventory_changed",
+                                               "conditions":  {
+                                                                  "items":  [
+                                                                                {
+                                                                                    "item":  "betterendforge:infusion_pedestal"
+                                                                                }
+                                                                            ]
+                                                              }
+                                           }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.betterend.infusion.description"
+                                    },
+                    "icon":  {
+                                 "item":  "betterendforge:infusion_pedestal"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.betterend.infusion.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "infusion_pedestal"
+                         ]
+                     ]
+}

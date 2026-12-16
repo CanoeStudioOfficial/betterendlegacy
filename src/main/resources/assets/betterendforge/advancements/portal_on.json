@@ -1,0 +1,31 @@
+{
+    "parent":  "betterendforge:portal",
+    "criteria":  {
+                     "turn_on":  {
+                                     "trigger":  "minecraft:inventory_changed",
+                                     "conditions":  {
+                                                        "items":  [
+                                                                      {
+                                                                          "item":  "betterendforge:eternal_crystal"
+                                                                      }
+                                                                  ]
+                                                    }
+                                 }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.betterend.portal_on.description"
+                                    },
+                    "icon":  {
+                                 "item":  "betterendforge:eternal_crystal"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.betterend.portal_on.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "turn_on"
+                         ]
+                     ]
+}

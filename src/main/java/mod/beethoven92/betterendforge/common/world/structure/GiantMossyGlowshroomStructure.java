@@ -8,6 +8,7 @@ import git.jbredwards.nether_api.api.world.INetherAPIChunkGenerator;
 import mod.beethoven92.betterendforge.BetterEnd;
 import mod.beethoven92.betterendforge.common.block.MossyGlowshroomCapBlock;
 import mod.beethoven92.betterendforge.common.block.template.FurBlock;
+import mod.beethoven92.betterendforge.common.init.ModBiomes;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.util.BlockHelper;
 import mod.beethoven92.betterendforge.common.util.ModMathHelper;
@@ -48,6 +49,12 @@ public class GiantMossyGlowshroomStructure extends SDFStructure
 	public Decoration getDecorationStage()
 	{
 		return Decoration.SURFACE_STRUCTURES;
+	}
+
+	@Override
+	protected boolean canSpawnStructureAtCoords(int chunkX, int chunkZ)
+	{
+		return isGridChunk(chunkX, chunkZ) && isBiomeAt(chunkX, chunkZ, ModBiomes.FOGGY_MUSHROOMLAND.getBiome());
 	}
 	
 	@Override

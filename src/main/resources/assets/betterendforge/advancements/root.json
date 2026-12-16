@@ -1,0 +1,28 @@
+{
+    "criteria":  {
+                     "welcome":  {
+                                     "trigger":  "minecraft:location",
+                                     "conditions":  {
+
+                                                    }
+                                 }
+                 },
+    "display":  {
+                    "announce_to_chat":  false,
+                    "background":  "minecraft:textures/gui/advancements/backgrounds/end.png",
+                    "description":  {
+                                        "translate":  "advancements.betterend.root.description"
+                                    },
+                    "icon":  {
+                                 "item":  "betterendforge:end_mycelium"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.betterend.root.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "welcome"
+                         ]
+                     ]
+}

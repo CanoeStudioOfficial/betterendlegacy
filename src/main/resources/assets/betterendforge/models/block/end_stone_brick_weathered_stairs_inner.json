@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": { "side": "betterendforge:block/end_stone_brick_weathered", "bottom": "betterendforge:block/end_stone_brick_weathered", "top": "betterendforge:block/end_stone_brick_weathered" }
+}

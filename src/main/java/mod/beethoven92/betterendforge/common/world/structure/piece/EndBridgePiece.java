@@ -2,6 +2,7 @@ package mod.beethoven92.betterendforge.common.world.structure.piece;
 
 import java.util.Random;
 
+import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
@@ -75,8 +76,8 @@ public class EndBridgePiece extends StructureComponent
 	private IBlockState deckMaterial(Random random)
 	{
 		final float r = random.nextFloat();
-		if (r < WEATHERED_CHANCE) return Blocks.END_BRICKS.getDefaultState();
-		if (r < WEATHERED_CHANCE + CRACKED_CHANCE) return Blocks.END_BRICKS.getDefaultState();
+		if (r < WEATHERED_CHANCE) return ModBlocks.END_STONE_BRICK_WEATHERED.getDefaultState();
+		if (r < WEATHERED_CHANCE + CRACKED_CHANCE) return ModBlocks.END_STONE_BRICK_CRACKED.getDefaultState();
 		return Blocks.END_BRICKS.getDefaultState();
 	}
 

@@ -1,0 +1,31 @@
+{
+    "parent":  "betterendforge:aeternium_hammer_head",
+    "criteria":  {
+                     "got_aeternium_hammer":  {
+                                                  "trigger":  "minecraft:inventory_changed",
+                                                  "conditions":  {
+                                                                     "items":  [
+                                                                                   {
+                                                                                       "item":  "betterendforge:aeternium_hammer"
+                                                                                   }
+                                                                               ]
+                                                                 }
+                                              }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.betterend.aeternium_hammer.description"
+                                    },
+                    "icon":  {
+                                 "item":  "betterendforge:aeternium_hammer"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.betterend.aeternium_hammer.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "got_aeternium_hammer"
+                         ]
+                     ]
+}

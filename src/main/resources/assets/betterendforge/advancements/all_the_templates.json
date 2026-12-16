@@ -1,0 +1,126 @@
+{
+    "parent":  "betterendforge:enter_end",
+    "criteria":  {
+                     "got_aeternium":  {
+                                           "trigger":  "minecraft:inventory_changed",
+                                           "conditions":  {
+                                                              "items":  [
+                                                                            {
+                                                                                "item":  "betterendforge:aeternium_upgrade_smithing_template"
+                                                                            }
+                                                                        ]
+                                                          }
+                                       },
+                     "got_handle":  {
+                                        "trigger":  "minecraft:inventory_changed",
+                                        "conditions":  {
+                                                           "items":  [
+                                                                         {
+                                                                             "item":  "betterendforge:handle_attachment_smithing_template"
+                                                                         }
+                                                                     ]
+                                                       }
+                                    },
+                     "got_leather":  {
+                                         "trigger":  "minecraft:inventory_changed",
+                                         "conditions":  {
+                                                            "items":  [
+                                                                          {
+                                                                              "item":  "betterendforge:leather_handle_attachment_smithing_template"
+                                                                          }
+                                                                      ]
+                                                        }
+                                     },
+                     "got_netherite":  {
+                                           "trigger":  "minecraft:inventory_changed",
+                                           "conditions":  {
+                                                              "items":  [
+                                                                            {
+                                                                                "item":  "betterendforge:netherite_upgrade_smithing_template"
+                                                                            }
+                                                                        ]
+                                                          }
+                                       },
+                     "got_plate":  {
+                                       "trigger":  "minecraft:inventory_changed",
+                                       "conditions":  {
+                                                          "items":  [
+                                                                        {
+                                                                            "item":  "betterendforge:plate_upgrade_smithing_template"
+                                                                        }
+                                                                    ]
+                                                      }
+                                   },
+                     "got_terminite":  {
+                                           "trigger":  "minecraft:inventory_changed",
+                                           "conditions":  {
+                                                              "items":  [
+                                                                            {
+                                                                                "item":  "betterendforge:terminite_upgrade_smithing_template"
+                                                                            }
+                                                                        ]
+                                                          }
+                                       },
+                     "got_thallasium":  {
+                                            "trigger":  "minecraft:inventory_changed",
+                                            "conditions":  {
+                                                               "items":  [
+                                                                             {
+                                                                                 "item":  "betterendforge:thallasium_upgrade_smithing_template"
+                                                                             }
+                                                                         ]
+                                                           }
+                                        },
+                     "got_tool":  {
+                                      "trigger":  "minecraft:inventory_changed",
+                                      "conditions":  {
+                                                         "items":  [
+                                                                       {
+                                                                           "item":  "betterendforge:tool_assembly_smithing_template"
+                                                                       }
+                                                                   ]
+                                                     }
+                                  }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.betterend.all_the_templates.description"
+                                    },
+                    "frame":  "challenge",
+                    "icon":  {
+                                 "item":  "betterendforge:tool_assembly_smithing_template"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.betterend.all_the_templates.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "got_handle"
+                         ],
+                         [
+                             "got_tool"
+                         ],
+                         [
+                             "got_leather"
+                         ],
+                         [
+                             "got_plate"
+                         ],
+                         [
+                             "got_terminite"
+                         ],
+                         [
+                             "got_aeternium"
+                         ],
+                         [
+                             "got_thallasium"
+                         ],
+                         [
+                             "got_netherite"
+                         ]
+                     ],
+    "rewards":  {
+                    "experience":  500
+                }
+}

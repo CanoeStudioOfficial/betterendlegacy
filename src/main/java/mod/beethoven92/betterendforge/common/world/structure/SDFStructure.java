@@ -8,7 +8,6 @@ import mod.beethoven92.betterendforge.common.util.sdf.SDF;
 import mod.beethoven92.betterendforge.common.world.structure.piece.VoxelPiece;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
-import net.minecraft.world.gen.structure.MapGenStructure;
 import net.minecraft.world.gen.structure.StructureStart;
 
 public abstract class SDFStructure extends SepMapGenStructure
@@ -16,11 +15,6 @@ public abstract class SDFStructure extends SepMapGenStructure
 	public SDFStructure(INetherAPIChunkGenerator endProviderIn, int spacing, int separation, int salt) {
 		super(endProviderIn, spacing, separation, salt);
 	}
-	
-	/*public SDFStructure() 
-	{
-		super(NoFeatureConfig.field_236558_a_);
-	}*/
 
 	protected abstract SDF getSDF(BlockPos pos, Random random);
 
@@ -30,14 +24,15 @@ public abstract class SDFStructure extends SepMapGenStructure
 		return new SDFStructureStart(this, this.world, this.rand, chunkX, chunkZ);
 	}
 
-	public class SDFStructureStart extends StructureStart
+	public static class SDFStructureStart extends StructureStart
 	{
-		MapGenStructure structure;
+		SDFStructure structure;
+
 		public SDFStructureStart()
 		{
 		}
 
-		public SDFStructureStart(MapGenStructure structure, World worldIn, Random random, int chunkX, int chunkZ)
+		public SDFStructureStart(SDFStructure structure, World worldIn, Random random, int chunkX, int chunkZ)
 		{
 			super(chunkX, chunkZ);
 			this.structure = structure;
@@ -48,15 +43,14 @@ public abstract class SDFStructure extends SepMapGenStructure
 		{
 			int x = (chunkX << 4) + AdvMathHelper.nextInt(rand, 4, 12);
 			int z = (chunkZ << 4) + AdvMathHelper.nextInt(rand, 4, 12);
-			int y = worldIn.getHeight(x, z);
-			if (y > 5) 
+			int y = SepMapGenStructure.getYPosForStructure(chunkX, chunkZ, structure.endProvider);
+			if (y > 5)
 			{
 				BlockPos start = new BlockPos(x, y, z);
-				VoxelPiece piece = new VoxelPiece((world) -> { ((SDFStructure) structure).getSDF(start, rand).fillRecursive(world, start); }, rand.nextInt());
+				VoxelPiece piece = new VoxelPiece((world) -> { structure.getSDF(start, rand).fillRecursive(world, start); }, rand.nextInt());
 				this.components.add(piece);
 			}
 			this.updateBoundingBox();
 		}
-
 	}
 }

@@ -1,0 +1,75 @@
+{
+    "parent":  "betterendforge:terminite_tool_head",
+    "criteria":  {
+                     "got_terminite_axe":  {
+                                               "trigger":  "minecraft:inventory_changed",
+                                               "conditions":  {
+                                                                  "items":  [
+                                                                                {
+                                                                                    "item":  "betterendforge:terminite_axe"
+                                                                                }
+                                                                            ]
+                                                              }
+                                           },
+                     "got_terminite_hoe":  {
+                                               "trigger":  "minecraft:inventory_changed",
+                                               "conditions":  {
+                                                                  "items":  [
+                                                                                {
+                                                                                    "item":  "betterendforge:terminite_hoe"
+                                                                                }
+                                                                            ]
+                                                              }
+                                           },
+                     "got_terminite_pickaxe":  {
+                                                   "trigger":  "minecraft:inventory_changed",
+                                                   "conditions":  {
+                                                                      "items":  [
+                                                                                    {
+                                                                                        "item":  "betterendforge:terminite_pickaxe"
+                                                                                    }
+                                                                                ]
+                                                                  }
+                                               },
+                     "got_terminite_shovel":  {
+                                                  "trigger":  "minecraft:inventory_changed",
+                                                  "conditions":  {
+                                                                     "items":  [
+                                                                                   {
+                                                                                       "item":  "betterendforge:terminite_shovel"
+                                                                                   }
+                                                                               ]
+                                                                 }
+                                              },
+                     "got_terminite_sword":  {
+                                                 "trigger":  "minecraft:inventory_changed",
+                                                 "conditions":  {
+                                                                    "items":  [
+                                                                                  {
+                                                                                      "item":  "betterendforge:terminite_sword"
+                                                                                  }
+                                                                              ]
+                                                                }
+                                             }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.betterend.terminite_tool.description"
+                                    },
+                    "icon":  {
+                                 "item":  "betterendforge:terminite_pickaxe"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.betterend.terminite_tool.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "got_terminite_pickaxe",
+                             "got_terminite_hoe",
+                             "got_terminite_axe",
+                             "got_terminite_shovel",
+                             "got_terminite_sword"
+                         ]
+                     ]
+}

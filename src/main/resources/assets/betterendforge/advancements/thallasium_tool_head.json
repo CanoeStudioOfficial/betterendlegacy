@@ -1,0 +1,78 @@
+{
+    "parent":  "betterendforge:thallasium_anvil",
+    "criteria":  {
+                     "got_thallasium_axe_head":  {
+                                                     "trigger":  "minecraft:inventory_changed",
+                                                     "conditions":  {
+                                                                        "items":  [
+                                                                                      {
+                                                                                          "item":  "betterendforge:thallasium_axe_head"
+                                                                                      }
+                                                                                  ]
+                                                                    }
+                                                 },
+                     "got_thallasium_hoe_head":  {
+                                                     "trigger":  "minecraft:inventory_changed",
+                                                     "conditions":  {
+                                                                        "items":  [
+                                                                                      {
+                                                                                          "item":  "betterendforge:thallasium_hoe_head"
+                                                                                      }
+                                                                                  ]
+                                                                    }
+                                                 },
+                     "got_thallasium_pickaxe_head":  {
+                                                         "trigger":  "minecraft:inventory_changed",
+                                                         "conditions":  {
+                                                                            "items":  [
+                                                                                          {
+                                                                                              "item":  "betterendforge:thallasium_pickaxe_head"
+                                                                                          }
+                                                                                      ]
+                                                                        }
+                                                     },
+                     "got_thallasium_shovel_head":  {
+                                                        "trigger":  "minecraft:inventory_changed",
+                                                        "conditions":  {
+                                                                           "items":  [
+                                                                                         {
+                                                                                             "item":  "betterendforge:thallasium_shovel_head"
+                                                                                         }
+                                                                                     ]
+                                                                       }
+                                                    },
+                     "got_thallasium_sword_head":  {
+                                                       "trigger":  "minecraft:inventory_changed",
+                                                       "conditions":  {
+                                                                          "items":  [
+                                                                                        {
+                                                                                            "item":  "betterendforge:thallasium_sword_blade"
+                                                                                        },
+                                                                                        {
+                                                                                            "item":  "betterendforge:thallasium_sword_handle"
+                                                                                        }
+                                                                                    ]
+                                                                      }
+                                                   }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.betterend.thallasium_tool_head.description"
+                                    },
+                    "icon":  {
+                                 "item":  "betterendforge:thallasium_pickaxe_head"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.betterend.thallasium_tool_head.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "got_thallasium_pickaxe_head",
+                             "got_thallasium_hoe_head",
+                             "got_thallasium_axe_head",
+                             "got_thallasium_shovel_head",
+                             "got_thallasium_sword_head"
+                         ]
+                     ]
+}

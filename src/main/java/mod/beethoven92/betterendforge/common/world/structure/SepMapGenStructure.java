@@ -4,6 +4,7 @@ import git.jbredwards.nether_api.api.world.INetherAPIChunkGenerator;
 import net.minecraft.util.Rotation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import net.minecraft.world.biome.Biome;
 import net.minecraft.world.chunk.ChunkPrimer;
 import net.minecraft.world.gen.structure.MapGenStructure;
 
@@ -55,6 +56,29 @@ public abstract class SepMapGenStructure extends MapGenStructure {
         {
             return false;
         }
+    }
+
+    protected boolean isGridChunk(int chunkX, int chunkZ)
+    {
+        int k = Math.floorDiv(chunkX, spacing);
+        int l = Math.floorDiv(chunkZ, spacing);
+        Random random = this.world.setRandomSeed(k, l, salt);
+        int gx = k * spacing + (random.nextInt(spacing - separation) + random.nextInt(spacing - separation)) / 2;
+        int gz = l * spacing + (random.nextInt(spacing - separation) + random.nextInt(spacing - separation)) / 2;
+        return chunkX == gx && chunkZ == gz;
+    }
+
+    protected boolean isBiomeAt(int chunkX, int chunkZ, Biome... biomes)
+    {
+        Biome biome = this.world.getBiome(new BlockPos((chunkX << 4) + 8, 64, (chunkZ << 4) + 8));
+        for (Biome b : biomes)
+        {
+            if (biome == b)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static int getYPosForStructure(int chunkX, int chunkY, INetherAPIChunkGenerator generatorIn)

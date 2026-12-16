@@ -1,0 +1,31 @@
+{
+    "parent":  "betterendforge:thallasium_anvil",
+    "criteria":  {
+                     "got_terminite_anvil":  {
+                                                 "trigger":  "minecraft:inventory_changed",
+                                                 "conditions":  {
+                                                                    "items":  [
+                                                                                  {
+                                                                                      "item":  "betterendforge:terminite_anvil"
+                                                                                  }
+                                                                              ]
+                                                                }
+                                             }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.betterend.terminite_anvil.description"
+                                    },
+                    "icon":  {
+                                 "item":  "betterendforge:terminite_anvil"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.betterend.terminite_anvil.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "got_terminite_anvil"
+                         ]
+                     ]
+}

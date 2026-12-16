@@ -75,7 +75,23 @@ public class MetalMaterial
 		this.hasOre = hasOre;
 		this.name = name;
 
-		ore = hasOre ? new Block(Material.ROCK).setHardness(3.0F).setResistance(5.0F) : null;
+		ore = hasOre ? new Block(Material.ROCK) {
+			@Override
+			public Item getItemDropped(net.minecraft.block.state.IBlockState state, java.util.Random rand, int fortune) {
+				if ("thallasium".equals(name)) {
+					return ModItems.THALLASIUM_RAW;
+				}
+				return Item.getItemFromBlock(this);
+			}
+
+			@Override
+			public int quantityDroppedWithBonus(int fortune, java.util.Random random) {
+				if ("thallasium".equals(name)) {
+					return 1 + random.nextInt(fortune + 1);
+				}
+				return super.quantityDroppedWithBonus(fortune, random);
+			}
+		}.setHardness(3.0F).setResistance(5.0F) : null;
 		block = new CustomBlock(blockMaterial).setSoundType(SoundType.METAL).setHardness(5.0F).setResistance(10.0F);
 		tile = new CustomBlock(blockMaterial).setSoundType(SoundType.METAL).setHardness(5.0F).setResistance(10.0F);
 		stairs = new CustomBlockStairs(block.getDefaultState()).setSoundType(SoundType.METAL).setHardness(3.0F);

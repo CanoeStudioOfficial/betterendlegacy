@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
+import com.canoestudio.retrofutureupdateaquatic.phantom.PhantomContent;
 import com.google.common.collect.ImmutableMap;
 
 import mod.beethoven92.betterendforge.BetterEnd;
@@ -22,6 +23,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
+import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
 public class InfusionRecipes {
 
@@ -71,6 +73,24 @@ public class InfusionRecipes {
 				addCatalyst(4, ModItems.CRYSTAL_SHARDS).
 				addCatalyst(6, ModItems.CRYSTAL_SHARDS).
 				build(consumer, rl("enchanted_petal"));
+
+		Item phantomMembrane = PhantomContent.membrane();
+		if (phantomMembrane == null || phantomMembrane == Items.AIR)
+		{
+			phantomMembrane = ForgeRegistries.ITEMS.getValue(new ResourceLocation("retrofutureupdateaquatic", "phantom_membrane"));
+		}
+		if (phantomMembrane != null && phantomMembrane != Items.AIR)
+		{
+			InfusionRecipe.Builder.create().
+					setInput(phantomMembrane).
+					setOutput(ModItems.ENCHANTED_MEMBRANE).
+					setTime(75).
+					addCatalyst(0, ModItems.CRYSTAL_SHARDS).
+					addCatalyst(2, ModItems.CRYSTAL_SHARDS).
+					addCatalyst(4, ModItems.CRYSTAL_SHARDS).
+					addCatalyst(6, ModItems.CRYSTAL_SHARDS).
+					build(consumer, rl("enchanted_membrane"));
+		}
 
 		InfusionRecipe.Builder.create().
 				setInput(Item.getItemFromBlock(ModBlocks.FLAVOLITE.polished)).

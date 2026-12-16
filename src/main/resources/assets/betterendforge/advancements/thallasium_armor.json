@@ -1,0 +1,64 @@
+{
+    "parent":  "betterendforge:thallasium_plate",
+    "criteria":  {
+                     "got_thallasium_boots":  {
+                                                  "trigger":  "minecraft:inventory_changed",
+                                                  "conditions":  {
+                                                                     "items":  [
+                                                                                   {
+                                                                                       "item":  "betterendforge:thallasium_boots"
+                                                                                   }
+                                                                               ]
+                                                                 }
+                                              },
+                     "got_thallasium_chestplate":  {
+                                                       "trigger":  "minecraft:inventory_changed",
+                                                       "conditions":  {
+                                                                          "items":  [
+                                                                                        {
+                                                                                            "item":  "betterendforge:thallasium_chestplate"
+                                                                                        }
+                                                                                    ]
+                                                                      }
+                                                   },
+                     "got_thallasium_helmet":  {
+                                                   "trigger":  "minecraft:inventory_changed",
+                                                   "conditions":  {
+                                                                      "items":  [
+                                                                                    {
+                                                                                        "item":  "betterendforge:thallasium_helmet"
+                                                                                    }
+                                                                                ]
+                                                                  }
+                                               },
+                     "got_thallasium_leggings":  {
+                                                     "trigger":  "minecraft:inventory_changed",
+                                                     "conditions":  {
+                                                                        "items":  [
+                                                                                      {
+                                                                                          "item":  "betterendforge:thallasium_leggings"
+                                                                                      }
+                                                                                  ]
+                                                                    }
+                                                 }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.betterend.thallasium_armor.description"
+                                    },
+                    "icon":  {
+                                 "item":  "betterendforge:thallasium_chestplate"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.betterend.thallasium_armor.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "got_thallasium_helmet",
+                             "got_thallasium_chestplate",
+                             "got_thallasium_leggings",
+                             "got_thallasium_boots"
+                         ]
+                     ]
+}

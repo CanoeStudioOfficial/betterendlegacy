@@ -35,6 +35,7 @@ public class ModItems
 	public final static Item AETERNIUM_FORGED_PLATE = registerItem("aeternium_forged_plate", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item TERMINITE_FORGED_PLATE = registerItem("terminite_forged_plate", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item THALLASIUM_FORGED_PLATE = registerItem("thallasium_forged_plate", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item THALLASIUM_RAW = registerItem("thallasium_raw", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item THALLASIUM_HAMMER_HEAD = registerItem("thallasium_hammer_head", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item TERMINITE_HAMMER_HEAD = registerItem("terminite_hammer_head", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item ENDER_DUST = registerItem("ender_dust",() -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
@@ -59,6 +60,17 @@ public class ModItems
 	public final static Item LEATHER_WRAPPED_STICK = registerItem("leather_wrapped_stick", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item SILK_FIBER = registerItem("silk_fiber", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item SILK_MOTH_MATRIX = registerItem("silk_moth_matrix", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item ENCHANTED_MEMBRANE = registerItem("enchanted_membrane", () -> new Item() {
+		@Override
+		public boolean hasEffect(ItemStack stack) {
+			return true;
+		}
+
+		@Override
+		public EnumRarity getForgeRarity(ItemStack stack) {
+			return EnumRarity.RARE;
+		}
+	}.setMaxStackSize(16).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item LUMECORN_ROD = registerItem("lumecorn_rod", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	
 	// ARMOR ITEMS
@@ -121,11 +133,13 @@ public class ModItems
 	public final static Item END_FISH_RAW = registerItem("end_fish_raw", () -> new ItemFood(2, 0.1f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item END_FISH_COOKED = registerItem("end_fish_cooked", () -> new ItemFood(6, 0.8f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item SWEET_BERRY_JELLY = registerItem("sweet_berry_jelly", () -> new ItemFood(3, 0.75f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item BLOSSOM_BERRY_JELLY = registerItem("blossom_berry_jelly", () -> new ItemFood(8, 0.7f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item SHADOW_BERRY_JELLY = registerItem("shadow_berry_jelly", () -> new ItemFood(4, 0.75f, false).setPotionEffect(new PotionEffect(Potion.getPotionById(16), 400),1).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item BLOSSOM_BERRY = registerItem("blossom_berry", () -> new ItemFood(4, 0.3f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item AMBER_ROOT_RAW = registerItem("amber_root_raw", () -> new ItemFood(2, 0.8f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item CHORUS_MUSHROOM_RAW = registerItem("chorus_mushroom_raw", () -> new ItemFood(3, 0.5f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item CHORUS_MUSHROOM_COOKED = registerItem("chorus_mushroom_cooked", () -> new ItemFood(6, 0.6f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item BOLUX_MUSHROOM_COOKED = registerItem("bolux_mushroom_cooked", () -> new ItemFood(6, 0.6f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item CAVE_PUMPKIN_PIE = registerItem("cave_pumpkin_pie", () -> new ItemFood(8, 0.3f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	
 	// DRINK ITEMS
@@ -145,6 +159,8 @@ public class ModItems
 	public final static Item MUSIC_DISC_GRASPING_AT_STARS = registerItem("music_disc_grasping_at_stars", () -> new ItemRecord("grasping_at_stars", ModSoundEvents.RECORD_GRASPING_AT_STARS){}.setCreativeTab(ModCreativeTabs.CREATIVE_TAB).setMaxStackSize(1));
 	public final static Item MUSIC_DISC_ENDSEEKER = registerItem("music_disc_endseeker", () -> new ItemRecord("endseeker", ModSoundEvents.RECORD_ENDSEEKER){}.setCreativeTab(ModCreativeTabs.CREATIVE_TAB).setMaxStackSize(1));
 	public final static Item MUSIC_DISC_EO_DRACONA = registerItem("music_disc_eo_dracona", () -> new ItemRecord("eo_dracona", ModSoundEvents.RECORD_EO_DRACONA){}.setCreativeTab(ModCreativeTabs.CREATIVE_TAB).setMaxStackSize(1));
+	public final static Item MUSIC_DISC_ENDER_HOLLOW = registerItem("music_disc_ender_hollow", () -> new ItemRecord("ender_hollow", ModSoundEvents.RECORD_ENDER_HOLLOW){}.setCreativeTab(ModCreativeTabs.CREATIVE_TAB).setMaxStackSize(1));
+	public final static Item MUSIC_DISC_MOONLIT_UNDERCURRENTS = registerItem("music_disc_moonlit_undercurrents", () -> new ItemRecord("moonlit_undercurrents", ModSoundEvents.RECORD_MOONLIT_UNDERCURRENTS){}.setCreativeTab(ModCreativeTabs.CREATIVE_TAB).setMaxStackSize(1));
 
 
 

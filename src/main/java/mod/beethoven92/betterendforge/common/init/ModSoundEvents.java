@@ -74,6 +74,10 @@ public class ModSoundEvents
 			registerSoundEvent("betterendforge.record.endseeker");
 	public static final SoundEvent RECORD_EO_DRACONA = 
 			registerSoundEvent("betterendforge.record.eo_dracona");
+	public static final SoundEvent RECORD_ENDER_HOLLOW = 
+			registerSoundEvent("betterendforge.record.ender_hollow");
+	public static final SoundEvent RECORD_MOONLIT_UNDERCURRENTS = 
+			registerSoundEvent("betterendforge.record.moonlit_undercurrents");
 
 	private static SoundEvent registerSoundEvent(String name)
 	{

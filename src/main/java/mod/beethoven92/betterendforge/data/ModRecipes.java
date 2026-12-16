@@ -204,6 +204,19 @@ public class ModRecipes
 
 	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.MISSING_TILE, 4).key('#', ModBlocks.VIOLECITE.stone).key('P', Blocks.PURPUR_BLOCK).patternLine("#P").patternLine("P#").addCriterion("has_violecite", hasItem(ModBlocks.VIOLECITE.stone)).build(consumer);
 
+	    // END STONE VARIANTS
+	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_STAIRS, 4).key('#', Blocks.END_STONE).patternLine("#  ").patternLine("## ").patternLine("###").setGroup("stairs").addCriterion("has_end_stone", hasItem(Blocks.END_STONE)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_SLAB, 6).key('#', Blocks.END_STONE).patternLine("###").setGroup("slab").addCriterion("has_end_stone", hasItem(Blocks.END_STONE)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_WALL, 6).key('#', Blocks.END_STONE).patternLine("###").patternLine("###").setGroup("wall").addCriterion("has_end_stone", hasItem(Blocks.END_STONE)).build(consumer);
+	    GameRegistry.addSmelting(Blocks.END_BRICKS, new ItemStack(ModBlocks.END_STONE_BRICK_CRACKED, 1, 0), 0.1F);
+	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_BRICK_CRACKED_STAIRS, 4).key('#', ModBlocks.END_STONE_BRICK_CRACKED).patternLine("#  ").patternLine("## ").patternLine("###").setGroup("stairs").addCriterion("has_end_stone_brick_cracked", hasItem(ModBlocks.END_STONE_BRICK_CRACKED)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_BRICK_CRACKED_SLAB, 6).key('#', ModBlocks.END_STONE_BRICK_CRACKED).patternLine("###").setGroup("slab").addCriterion("has_end_stone_brick_cracked", hasItem(ModBlocks.END_STONE_BRICK_CRACKED)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_BRICK_CRACKED_WALL, 6).key('#', ModBlocks.END_STONE_BRICK_CRACKED).patternLine("###").patternLine("###").setGroup("wall").addCriterion("has_end_stone_brick_cracked", hasItem(ModBlocks.END_STONE_BRICK_CRACKED)).build(consumer);
+	    ShapelessRecipeBuilder.shapelessRecipe(ModBlocks.END_STONE_BRICK_WEATHERED).addIngredient(Blocks.END_BRICKS).addIngredient(ModBlocks.END_MOSS).setGroup("mossy").addCriterion("has_end_stone_bricks", hasItem(Blocks.END_BRICKS)).build(consumer, rl("end_stone_brick_weathered_from_moss"));
+	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_BRICK_WEATHERED_STAIRS, 4).key('#', ModBlocks.END_STONE_BRICK_WEATHERED).patternLine("#  ").patternLine("## ").patternLine("###").setGroup("stairs").addCriterion("has_end_stone_brick_weathered", hasItem(ModBlocks.END_STONE_BRICK_WEATHERED)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_BRICK_WEATHERED_SLAB, 6).key('#', ModBlocks.END_STONE_BRICK_WEATHERED).patternLine("###").setGroup("slab").addCriterion("has_end_stone_brick_weathered", hasItem(ModBlocks.END_STONE_BRICK_WEATHERED)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_BRICK_WEATHERED_WALL, 6).key('#', ModBlocks.END_STONE_BRICK_WEATHERED).patternLine("###").patternLine("###").setGroup("wall").addCriterion("has_end_stone_brick_weathered", hasItem(ModBlocks.END_STONE_BRICK_WEATHERED)).build(consumer);
+
 	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.FILALUX_LANTERN).key('#', ModBlocks.FILALUX).patternLine("###").patternLine("###").patternLine("###").addCriterion("has_filalux", hasItem(ModBlocks.FILALUX)).build(consumer);
 
 	    // DYES
@@ -232,6 +245,7 @@ public class ModRecipes
 		ShapedRecipeBuilder.shapedRecipe(Items.PAPER, 3).key('#', ModItems.END_LILY_LEAF_DRIED).patternLine("###").addCriterion("has_end_lily_leaf_dried", hasItem(ModItems.END_LILY_LEAF_DRIED)).build(consumer, rl("paper_from_end_lily_leaf_dried"));
 		ShapelessRecipeBuilder.shapelessRecipe(Items.STICK, 2).addIngredient(ModBlocks.NEEDLEGRASS).addCriterion("has_needlegrass", hasItem(ModBlocks.NEEDLEGRASS)).build(consumer, rl("stick_from_needlegrass"));
 		ShapelessRecipeBuilder.shapelessRecipe(ModBlocks.SHADOW_BERRY, 4).addIngredient(ModItems.SHADOW_BERRY_RAW).addCriterion("has_shadow_berry_raw", hasItem(ModItems.SHADOW_BERRY_RAW)).build(consumer, rl("shadow_berry_from_shadow_berry_raw"));
+		ShapelessRecipeBuilder.shapelessRecipe(ModItems.BLOSSOM_BERRY_JELLY).addIngredient(ModItems.GELATINE).addIngredient(Items.POTIONITEM).addIngredient(Items.SUGAR).addIngredient(ModItems.BLOSSOM_BERRY).addCriterion("has_gelatine", hasItem(ModItems.GELATINE)).build(consumer, rl("blossom_berry_jelly"));
 //		ShapelessRecipeBuilder.shapelessRecipe(ModItems.SWEET_BERRY_JELLY).addIngredient(ModItems.GELATINE).addIngredient(PotionUtils.addPotionToItemStack(new ItemStack(Items.POTION), Potions.WATER).getItem()).addIngredient(Items.SUGAR).addIngredient(Items.SWEET_BERRIES).addCriterion("has_gelatine", hasItem(ModItems.GELATINE)).build(consumer);
 //		ShapelessRecipeBuilder.shapelessRecipe(ModItems.SHADOW_BERRY_JELLY).addIngredient(ModItems.GELATINE).addIngredient(PotionUtils.addPotionToItemStack(new ItemStack(Items.POTION), Potions.WATER).getItem()).addIngredient(Items.SUGAR).addIngredient(ModItems.SHADOW_BERRY_COOKED).addCriterion("has_gelatine", hasItem(ModItems.GELATINE)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(ModItems.AMBER_GEM).key('#', ModItems.RAW_AMBER).patternLine("##").patternLine("##").addCriterion("has_raw_amber", hasItem(ModItems.RAW_AMBER)).build(consumer);
@@ -291,6 +305,8 @@ public class ModRecipes
 		cookFood(ModItems.END_LILY_LEAF, ModItems.END_LILY_LEAF_DRIED, 0.35F, 200);
 		cookFood(ModItems.SHADOW_BERRY_RAW, ModItems.SHADOW_BERRY_COOKED, 0.35F, 200);
 		cookFood(ModItems.CHORUS_MUSHROOM_RAW, ModItems.CHORUS_MUSHROOM_COOKED, 0.35F, 200);
+		cookFood(Item.getItemFromBlock(ModBlocks.BOLUX_MUSHROOM), ModItems.BOLUX_MUSHROOM_COOKED, 0.35F, 200);
+		GameRegistry.addSmelting(ModItems.THALLASIUM_RAW, new ItemStack(ModBlocks.THALLASIUM.ingot, 1, 0), 0.35F);
 		GameRegistry.addSmelting(ModBlocks.ENDSTONE_DUST, new ItemStack(Blocks.GLASS, 1, 0), 0.35F);
 		GameRegistry.addSmelting(ModBlocks.JELLYSHROOM_CAP_PURPLE, new ItemStack(Items.SLIME_BALL, 1, 0), 0.35F);
 		GameRegistry.addSmelting(ModBlocks.MENGER_SPONGE_WET, new ItemStack(ModBlocks.MENGER_SPONGE, 1, 0), 0.35F);

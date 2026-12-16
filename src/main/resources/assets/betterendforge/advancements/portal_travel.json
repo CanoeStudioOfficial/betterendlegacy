@@ -1,0 +1,29 @@
+{
+    "parent":  "betterendforge:portal_on",
+    "criteria":  {
+                     "travel":  {
+                                    "trigger":  "minecraft:changed_dimension",
+                                    "conditions":  {
+                                                       "from":  "the_end",
+                                                       "to":  "overworld"
+                                                   }
+                                }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.betterend.portal_travel.description"
+                                    },
+                    "frame":  "challenge",
+                    "icon":  {
+                                 "item":  "minecraft:grass_block"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.betterend.portal_travel.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "travel"
+                         ]
+                     ]
+}

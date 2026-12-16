@@ -1,0 +1,58 @@
+{
+    "parent":  "betterendforge:enter_end",
+    "criteria":  {
+                     "armored":  {
+                                     "trigger":  "minecraft:inventory_changed",
+                                     "conditions":  {
+                                                        "items":  [
+                                                                      {
+                                                                          "item":  "betterendforge:armored_elytra"
+                                                                      }
+                                                                  ]
+                                                    }
+                                 },
+                     "crystalite":  {
+                                        "trigger":  "minecraft:inventory_changed",
+                                        "conditions":  {
+                                                           "items":  [
+                                                                         {
+                                                                             "item":  "betterendforge:crystal_elytra"
+                                                                         }
+                                                                     ]
+                                                       }
+                                    },
+                     "vanilla":  {
+                                     "trigger":  "minecraft:inventory_changed",
+                                     "conditions":  {
+                                                        "items":  [
+                                                                      {
+                                                                          "item":  "minecraft:elytra"
+                                                                      }
+                                                                  ]
+                                                    }
+                                 }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.betterend.all_elytras.description"
+                                    },
+                    "frame":  "goal",
+                    "icon":  {
+                                 "item":  "betterendforge:crystal_elytra"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.betterend.all_elytras.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "vanilla"
+                         ],
+                         [
+                             "crystalite"
+                         ],
+                         [
+                             "armored"
+                         ]
+                     ]
+}

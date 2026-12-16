@@ -1,0 +1,74 @@
+{
+    "parent":  "betterendforge:aeternium_plate",
+    "criteria":  {
+                     "got_aeternium_boots":  {
+                                                 "trigger":  "minecraft:inventory_changed",
+                                                 "conditions":  {
+                                                                    "items":  [
+                                                                                  {
+                                                                                      "item":  "betterendforge:aeternium_boots"
+                                                                                  }
+                                                                              ]
+                                                                }
+                                             },
+                     "got_aeternium_chestplate":  {
+                                                      "trigger":  "minecraft:inventory_changed",
+                                                      "conditions":  {
+                                                                         "items":  [
+                                                                                       {
+                                                                                           "item":  "betterendforge:aeternium_chestplate"
+                                                                                       }
+                                                                                   ]
+                                                                     }
+                                                  },
+                     "got_aeternium_helmet":  {
+                                                  "trigger":  "minecraft:inventory_changed",
+                                                  "conditions":  {
+                                                                     "items":  [
+                                                                                   {
+                                                                                       "item":  "betterendforge:aeternium_helmet"
+                                                                                   }
+                                                                               ]
+                                                                 }
+                                              },
+                     "got_aeternium_leggings":  {
+                                                    "trigger":  "minecraft:inventory_changed",
+                                                    "conditions":  {
+                                                                       "items":  [
+                                                                                     {
+                                                                                         "item":  "betterendforge:aeternium_leggings"
+                                                                                     }
+                                                                                 ]
+                                                                   }
+                                                }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.betterend.aeternium_armor.description"
+                                    },
+                    "frame":  "challenge",
+                    "icon":  {
+                                 "item":  "betterendforge:aeternium_chestplate"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.betterend.aeternium_armor.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "got_aeternium_helmet"
+                         ],
+                         [
+                             "got_aeternium_chestplate"
+                         ],
+                         [
+                             "got_aeternium_leggings"
+                         ],
+                         [
+                             "got_aeternium_boots"
+                         ]
+                     ],
+    "rewards":  {
+                    "experience":  500
+                }
+}

@@ -1,0 +1,35 @@
+{
+    "parent":  "betterendforge:terminite_anvil",
+    "criteria":  {
+                     "got_aeternium_anvil":  {
+                                                 "trigger":  "minecraft:inventory_changed",
+                                                 "conditions":  {
+                                                                    "items":  [
+                                                                                  {
+                                                                                      "item":  "betterendforge:aeternium_anvil"
+                                                                                  }
+                                                                              ]
+                                                                }
+                                             }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.betterend.aeternium_anvil.description"
+                                    },
+                    "frame":  "challenge",
+                    "icon":  {
+                                 "item":  "betterendforge:aeternium_anvil"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.betterend.aeternium_anvil.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "got_aeternium_anvil"
+                         ]
+                     ],
+    "rewards":  {
+                    "experience":  500
+                }
+}

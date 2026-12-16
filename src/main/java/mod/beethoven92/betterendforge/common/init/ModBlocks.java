@@ -1134,6 +1134,36 @@ public class ModBlocks {
 
     public static final Block MISSING_TILE = registerBlockWithDefaultItem("missing_tile", () -> new Block(Material.ROCK).setHardness(3.0F).setResistance(15.0F));
 
+    // END STONE VARIANTS
+    public static final Block END_STONE_SLAB = registerBlockWithDefaultItem("end_stone_slab", () -> new CustomBlockSlab(Material.ROCK).setHardness(3.0F).setResistance(9.0F));
+    public static final Block END_STONE_STAIRS = registerBlockWithDefaultItem("end_stone_stairs", () -> new CustomBlockStairs(Blocks.END_STONE.getDefaultState()).setHardness(3.0F).setResistance(9.0F));
+    public static final Block END_STONE_WALL = registerBlockWithDefaultItem("end_stone_wall", () -> new BlockWall(Blocks.END_STONE) {
+        @Override
+        public void getSubBlocks(CreativeTabs itemIn, NonNullList<ItemStack> items) {
+            items.add(new ItemStack(this));
+        }
+    }.setHardness(3.0F).setResistance(9.0F));
+
+    public static final Block END_STONE_BRICK_CRACKED = registerBlockWithDefaultItem("end_stone_brick_cracked", () -> new Block(Material.ROCK).setHardness(3.0F).setResistance(9.0F));
+    public static final Block END_STONE_BRICK_CRACKED_STAIRS = registerBlockWithDefaultItem("end_stone_brick_cracked_stairs", () -> new CustomBlockStairs(END_STONE_BRICK_CRACKED.getDefaultState()).setHardness(3.0F).setResistance(9.0F));
+    public static final Block END_STONE_BRICK_CRACKED_SLAB = registerBlockWithDefaultItem("end_stone_brick_cracked_slab", () -> new CustomBlockSlab(Material.ROCK).setHardness(3.0F).setResistance(9.0F));
+    public static final Block END_STONE_BRICK_CRACKED_WALL = registerBlockWithDefaultItem("end_stone_brick_cracked_wall", () -> new BlockWall(END_STONE_BRICK_CRACKED) {
+        @Override
+        public void getSubBlocks(CreativeTabs itemIn, NonNullList<ItemStack> items) {
+            items.add(new ItemStack(this));
+        }
+    }.setHardness(3.0F).setResistance(9.0F));
+
+    public static final Block END_STONE_BRICK_WEATHERED = registerBlockWithDefaultItem("end_stone_brick_weathered", () -> new Block(Material.ROCK).setHardness(3.0F).setResistance(9.0F));
+    public static final Block END_STONE_BRICK_WEATHERED_STAIRS = registerBlockWithDefaultItem("end_stone_brick_weathered_stairs", () -> new CustomBlockStairs(END_STONE_BRICK_WEATHERED.getDefaultState()).setHardness(3.0F).setResistance(9.0F));
+    public static final Block END_STONE_BRICK_WEATHERED_SLAB = registerBlockWithDefaultItem("end_stone_brick_weathered_slab", () -> new CustomBlockSlab(Material.ROCK).setHardness(3.0F).setResistance(9.0F));
+    public static final Block END_STONE_BRICK_WEATHERED_WALL = registerBlockWithDefaultItem("end_stone_brick_weathered_wall", () -> new BlockWall(END_STONE_BRICK_WEATHERED) {
+        @Override
+        public void getSubBlocks(CreativeTabs itemIn, NonNullList<ItemStack> items) {
+            items.add(new ItemStack(this));
+        }
+    }.setHardness(3.0F).setResistance(9.0F));
+
 //    // FLOWER POT BLOCKS
 //    public static final Block POTTED_MOSSY_GLOWSHROOM_SAPLING = registerFlowerPotBlock("potted_mossy_glowshroom_sapling", MOSSY_GLOWSHROOM_SAPLING);
 //    public static final Block POTTED_LACUGROVE_SAPLING = registerFlowerPotBlock("potted_lacugrove_sapling", LACUGROVE_SAPLING);
