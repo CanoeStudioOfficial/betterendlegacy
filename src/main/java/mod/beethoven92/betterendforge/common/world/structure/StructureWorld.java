@@ -50,6 +50,10 @@ public class StructureWorld
 
 	public void setBlock(BlockPos pos, IBlockState state)
 	{
+		if (pos.getY() < 0 || pos.getY() > 255)
+		{
+			return;
+		}
 		ChunkPos cPos = new ChunkPos(pos);
 
 		if (cPos.equals(lastPos))
@@ -148,8 +152,13 @@ public class StructureWorld
 
 		void placeChunk(Chunk chunk)
 		{
+			final int baseX = chunk.x << 4;
+			final int baseZ = chunk.z << 4;
 			blocks.forEach((pos, state) -> {
-				chunk.setBlockState(pos, state);
+				if (pos.getY() >= 0 && pos.getY() <= 255)
+				{
+					chunk.setBlockState(new BlockPos(baseX + pos.getX(), pos.getY(), baseZ + pos.getZ()), state);
+				}
 			});
 		}
 

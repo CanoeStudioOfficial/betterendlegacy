@@ -28,7 +28,14 @@ public class GlowingMossBlock extends BlockBush {
 
 	@Override
 	protected boolean canSustainBush(IBlockState state) {
-		return state.getBlock() == ModBlocks.END_MOSS || state.getBlock() == ModBlocks.END_MYCELIUM;
+		Block block = state.getBlock();
+		return block == ModBlocks.END_MOSS
+				|| block == ModBlocks.END_MYCELIUM
+				|| block == ModBlocks.SANGNUM
+				|| block == ModBlocks.PALLIDIUM_FULL
+				|| block == ModBlocks.PALLIDIUM_HEAVY
+				|| block == ModBlocks.PALLIDIUM_THIN
+				|| block == ModBlocks.PALLIDIUM_TINY;
 	}
 
 	@Override

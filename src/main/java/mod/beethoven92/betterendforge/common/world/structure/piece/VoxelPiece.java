@@ -25,6 +25,12 @@ public class VoxelPiece extends StructureComponent
 		this.boundingBox = world.getBounds();
 	}
 
+	public VoxelPiece()
+	{
+		super(0);
+		world = new StructureWorld();
+	}
+
 	@Override
 	protected void readStructureFromNBT(NBTTagCompound nbt, TemplateManager p_143011_2_) {
 		world = new StructureWorld(nbt.getCompoundTag("world"));
@@ -33,8 +39,9 @@ public class VoxelPiece extends StructureComponent
 
 	@Override
 	public boolean addComponentParts(World worldIn, Random randomIn, StructureBoundingBox structureBoundingBoxIn) {
-		this.world.placeChunk(worldIn, new ChunkPos( (structureBoundingBoxIn.minX+structureBoundingBoxIn.maxX)/2 << 4,
-				(structureBoundingBoxIn.minZ+structureBoundingBoxIn.maxZ)/2 << 4));
+		int chunkX = Math.floorDiv(structureBoundingBoxIn.minX + structureBoundingBoxIn.maxX, 2) >> 4;
+		int chunkZ = Math.floorDiv(structureBoundingBoxIn.minZ + structureBoundingBoxIn.maxZ, 2) >> 4;
+		this.world.placeChunk(worldIn, new ChunkPos(chunkX, chunkZ));
 		return true;
 	}
 

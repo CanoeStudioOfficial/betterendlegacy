@@ -19,7 +19,7 @@ public class NetherAPIHandler {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     static void onNetherAPIRegistry(@Nonnull final NetherAPIRegistryEvent.End event)
     {
-        //ModStructures.registerStructures(event.registry);
+        ModStructures.registerStructures(event.registry);
         ModBiomes.getModBiomes().forEach((end_biome) -> {
             if(!ModBiomes.CAVE_BIOMES.getBiomes().contains(end_biome))
                 event.registry.registerBiome(end_biome.getBiome(), Configs.BIOME_CONFIG.getInt(end_biome.getID(), "netherapi_weight", 80));

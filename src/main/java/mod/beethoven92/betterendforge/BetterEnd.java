@@ -83,6 +83,7 @@ public class BetterEnd {
 		ModTags.initTags();
 		OreDictRegistry.registerOres();
 		ModSmithing.registerTransforms();
+		RetroFutureArmorCompat.register();
 		if(event.getSide()==Side.CLIENT) {
 			PhysicalClientSide.registerTileRenderers();
 			MusicRegister.INSTANCE.registerMusic();

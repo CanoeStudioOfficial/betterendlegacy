@@ -113,6 +113,21 @@ public class EndLilyBlock extends UnderwaterPlantBlock
 		}
 	}
 
+	/**
+	 * 与 26.3 的 end_lily 战利品表一致：仅 TOP 掉落 1-2 片叶子 + 1-2 个种子。
+	 * 失去支撑被 validateSurvival 连锁移除时也走这里，因此不能用默认空掉落。
+	 */
+	@Override
+	public void getDrops(net.minecraft.util.NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune)
+	{
+		if (state.getValue(SHAPE) == TripleShape.TOP)
+		{
+			Random rand = world instanceof World && ((World) world).rand != null ? ((World) world).rand : RANDOM;
+			drops.add(new ItemStack(ModItems.END_LILY_LEAF, 1 + rand.nextInt(2), 0));
+			drops.add(new ItemStack(ModBlocks.END_LILY_SEED, 1 + rand.nextInt(2), 0));
+		}
+	}
+
 	/** 该方块本身没有物品，中键选取必须回落到种子（与 26.3 的 getCloneItemStack 一致）。 */
 	@Override
 	public ItemStack getPickBlock(IBlockState state, RayTraceResult target, World world, BlockPos pos, EntityPlayer player) {

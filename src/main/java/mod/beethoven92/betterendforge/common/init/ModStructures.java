@@ -20,13 +20,15 @@ public class ModStructures
 
 	public static void registerStructures(INetherAPIRegistry registry)
     {
-		registry.registerStructure("mountain_structure", (provider)->new MountainStructure(provider, 3, 2, 1234567890));
+		// 旧的 MountainStructure 落地坐标实现有误且没有群系限制，保持禁用，避免改动现有世界生成
+//		registry.registerStructure("mountain_structure", (provider)->new MountainStructure(provider, 3, 2, 1234567890));
 //		registry.registerStructure("megalake_structure", (provider)->new MegaLakeStructure(provider, 4, 1, 1237890));
 //		registry.registerStructure("megalake_small_structure", (provider)->new MegaLakeStructure(provider, 4, 1, 1223462190));
 //		registry.registerStructure("giant_mossy_glowshroom_structure", (provider)->new GiantMossyGlowshroomStructure(provider, 16, 8, 1234560));
 //		registry.registerStructure("painted_mountain_structure", (provider)->new PaintedMountainStructure(provider, 3, 2, 12890));
 //		//NetherAPIRegistry.THE_END.registerStructure("eternal_portal_structure", (provider)->new EternalPortalStructure(16, 6, 1289052454));
-//		registry.registerStructure("giant_ice_star_structure", (provider)->new GiantIceStarStructure(provider, 16, 8, 128954));
+		registry.registerStructure("giant_ice_star_structure", (provider)->new GiantIceStarStructure(provider, 16, 8, 128954));
+		registry.registerStructure("end_bridge_structure", (provider)->new EndBridgeStructure(provider, 6, 2, 1298462));
 
 		MapGenStructureIO.registerStructure(MountainStructure.Start.class, "mountain_structure");
 		MapGenStructureIO.registerStructure(MegaLakeStructure.SDFStructureStart.class, "megalake_structure");
@@ -35,6 +37,7 @@ public class ModStructures
 		MapGenStructureIO.registerStructure(PaintedMountainStructure.Start.class,  "painted_mountain_structure");
 		//MapGenStructureIO.registerStructure(MountainStructure.Start.class,  "eternal_portal_structure");
 		MapGenStructureIO.registerStructure(GiantIceStarStructure.Start.class,  "giant_ice_star_structure");
+		MapGenStructureIO.registerStructure(EndBridgeStructure.Start.class, "end_bridge_structure");
 
 //    	setupStructure(MOUNTAIN, new StructureSeparationSettings(3, 2, 1234567890));
 //    	setupStructure(MEGALAKE, new StructureSeparationSettings(4, 1, 1237890));

@@ -77,7 +77,7 @@ public class TripleTerrainBlock extends TerrainBlock {
 		IBlockState blockState = world.getBlockState(blockPos);
 		if (isMiddle(blockState)) {
 			return true;
-		} else if (Waterlogging.hasWaterSource(world, blockPos)) {
+		} else if (Waterlogging.hasWater(world, blockPos)) {
 			return false;
 		} else {
 			return !blockState.isSideSolid(world, blockPos, EnumFacing.UP);

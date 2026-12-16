@@ -67,6 +67,8 @@ public class ModBiomes
 
 	// Better End void biomes
 	public static final BetterEndBiome ICE_STARFIELD = registerBiome(new IceStarfieldBiome(), EndBiomeType.VOID);
+	public static final BetterEndBiome FLOWER_ISLETS = registerBiome(new FlowerIsletsBiome(), EndBiomeType.VOID);
+	public static final BetterEndBiome WATERFALL_PONDS = registerBiome(new WaterfallPondsBiome(), EndBiomeType.VOID);
 	
 	// Better End Cave biomes
 	public static final BetterEndCaveBiome EMPTY_END_CAVE = registerCaveBiome(new EmptyEndCaveBiome());

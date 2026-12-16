@@ -233,6 +233,10 @@ public class ModConfiguredFeatures
 	public static final ConfiguredFeature<?, ?> SMALL_AMARANITA = 
 			new ConfiguredFeature<>(ModFeatures.SMALL_AMARANITA,IFeatureConfig.NO_FEATURE_CONFIG).
 			decorated(Placement.HEIGHTMAP.configure(IPlacementConfig.NO_PLACEMENT_CONFIG).squared()).countRandom(4);
+
+	public static final ConfiguredFeature<?, ?> AMARANITA_PATCH =
+			new ConfiguredFeature<>(ModFeatures.AMARANITA_PATCH,IFeatureConfig.NO_FEATURE_CONFIG).
+			decorated(Placement.HEIGHTMAP.configure(IPlacementConfig.NO_PLACEMENT_CONFIG).squared()).countRandom(1);
 	
 	public static final ConfiguredFeature<?, ?> GLOBULAGUS = 
 			new ConfiguredFeature<>(ModFeatures.GLOBULAGUS,IFeatureConfig.NO_FEATURE_CONFIG).
@@ -415,7 +419,19 @@ public class ModConfiguredFeatures
 	public static final ConfiguredFeature<?, ?> ICE_STAR_SMALL = 
 			new ConfiguredFeature<>(ModFeatures.ICE_STAR_SMALL,IFeatureConfig.NO_FEATURE_CONFIG).
 			decorated(Placement.CHANCE.configure(new ChanceConfig(8)));
-	
+
+	// 对应 26.3 SMALL_ISLAND 结构（spacing 5 -> 1/25 每区块，另有 25% 跳过在特性内部）
+	public static final ConfiguredFeature<?, ?> FLOWER_ISLETS_ISLAND =
+			new ConfiguredFeature<>(ModFeatures.FLOWER_ISLETS_ISLAND,IFeatureConfig.NO_FEATURE_CONFIG).
+			decorated(Placement.CHANCE.configure(new ChanceConfig(25)));
+
+	public static final ConfiguredFeature<?, ?> WATERFALL_PONDS_ISLAND =
+			new ConfiguredFeature<>(ModFeatures.WATERFALL_PONDS_ISLAND,IFeatureConfig.NO_FEATURE_CONFIG).
+			decorated(Placement.CHANCE.configure(new ChanceConfig(25)));
+
+	public static final ConfiguredFeature<?, ?> POND_WITH_WATERFALL =
+			new ConfiguredFeature<>(ModFeatures.POND_WITH_WATERFALL,IFeatureConfig.NO_FEATURE_CONFIG);
+
 	public static final ConfiguredFeature<?, ?> OVERWORLD_ISLAND = 
 			new ConfiguredFeature<>(ModFeatures.OVERWORLD_ISLAND,IFeatureConfig.NO_FEATURE_CONFIG);
 	
@@ -475,6 +491,11 @@ public class ModConfiguredFeatures
 	
 	public static final ConfiguredFeature<?, ?> HELIX_TREE = 
 			new ConfiguredFeature<>(ModFeatures.HELIX_TREE,IFeatureConfig.NO_FEATURE_CONFIG).
+			decorated(Placement.TOP_SOLID_HEIGHTMAP.configure(NoPlacementConfig.NO_PLACEMENT_CONFIG).
+			decorated(Placement.SQUARE.configure(NoPlacementConfig.NO_PLACEMENT_CONFIG)));
+
+	public static final ConfiguredFeature<?, ?> DRAGON_HELIX_TREE =
+			new ConfiguredFeature<>(ModFeatures.DRAGON_HELIX_TREE,IFeatureConfig.NO_FEATURE_CONFIG).
 			decorated(Placement.TOP_SOLID_HEIGHTMAP.configure(NoPlacementConfig.NO_PLACEMENT_CONFIG).
 			decorated(Placement.SQUARE.configure(NoPlacementConfig.NO_PLACEMENT_CONFIG)));
 	

@@ -14,7 +14,8 @@ public class IceStarfieldBiome extends BetterEndBiome
 				setFogColor(224, 245, 254).
 				setFogDensity(2.2F).
 				setFoliageColor(193, 244, 244).
-				setGenChance(0.25f).
+				setCaves(false).
+				setGenChance(0.4F).
 				setParticles(EndParticleType.SNOWFLAKE, 0.002F).
 				//addStructure(ModConfiguredStructures.GIANT_ICE_STAR).
 				addFeature(Decoration.RAW_GENERATION, ModConfiguredFeatures.ICE_STAR).

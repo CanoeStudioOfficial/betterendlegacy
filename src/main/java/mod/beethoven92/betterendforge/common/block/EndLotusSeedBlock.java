@@ -49,7 +49,7 @@ public class EndLotusSeedBlock extends UnderwaterPlantBlockWithAge
 	public boolean searchForAirAbove(World worldIn, BlockPos pos)
 	{
 		MutableBlockPos bpos = new MutableBlockPos(pos);
-		while (Waterlogging.hasWaterSource(worldIn, bpos))
+		while (Waterlogging.hasWater(worldIn, bpos))
 		{
 			bpos.move(EnumFacing.UP);
 		}
@@ -71,7 +71,7 @@ public class EndLotusSeedBlock extends UnderwaterPlantBlockWithAge
 			placer.set(pos, roots);
 			MutableBlockPos bpos = new MutableBlockPos(pos);
 			bpos.move(EnumFacing.UP);
-			while (Waterlogging.hasWaterSource(worldIn, bpos))
+			while (Waterlogging.hasWater(worldIn, bpos))
 			{
 				placer.set(bpos, stem);
 				bpos.move(EnumFacing.UP);

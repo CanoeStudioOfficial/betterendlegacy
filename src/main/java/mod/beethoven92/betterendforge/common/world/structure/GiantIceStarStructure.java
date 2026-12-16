@@ -6,6 +6,7 @@ import java.util.Random;
 
 import git.jbredwards.nether_api.api.world.INetherAPIChunkGenerator;
 import mod.beethoven92.betterendforge.BetterEnd;
+import mod.beethoven92.betterendforge.common.init.ModBiomes;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.util.ModMathHelper;
 import mod.beethoven92.betterendforge.common.util.sdf.SDF;
@@ -42,6 +43,22 @@ public class GiantIceStarStructure extends SDFStructure
 	public Decoration getDecorationStage()
 	{
 		return Decoration.SURFACE_STRUCTURES;
+	}
+
+	@Override
+	protected boolean canSpawnStructureAtCoords(int chunkX, int chunkZ)
+	{
+		int k = Math.floorDiv(chunkX, spacing);
+		int l = Math.floorDiv(chunkZ, spacing);
+		Random random = this.world.setRandomSeed(k, l, salt);
+		int gx = k * spacing + (random.nextInt(spacing - separation) + random.nextInt(spacing - separation)) / 2;
+		int gz = l * spacing + (random.nextInt(spacing - separation) + random.nextInt(spacing - separation)) / 2;
+		if (chunkX != gx || chunkZ != gz)
+		{
+			return false;
+		}
+		Biome biome = this.world.getBiome(new BlockPos(chunkX * 16 + 8, 64, chunkZ * 16 + 8));
+		return biome == ModBiomes.ICE_STARFIELD.getBiome();
 	}
 	
 	@Override
@@ -146,8 +163,8 @@ public class GiantIceStarStructure extends SDFStructure
 
 		private void create(World worldIn, Random rand, int chunkX, int chunkZ)
 		{
-			int x = chunkX | ModMathHelper.randRange(4, 12, rand);
-			int z = chunkZ | ModMathHelper.randRange(4, 12, rand);
+			int x = (chunkX << 4) + ModMathHelper.randRange(4, 12, rand);
+			int z = (chunkZ << 4) + ModMathHelper.randRange(4, 12, rand);
 			BlockPos start = new BlockPos(x, ModMathHelper.randRange(32, 128, rand), z);
 			VoxelPiece piece = new VoxelPiece((world) -> { ((SDFStructure) this.structure).getSDF(start, rand).fillRecursive(world, start); }, rand.nextInt());
 			this.components.add(piece);

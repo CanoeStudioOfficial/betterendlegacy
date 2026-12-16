@@ -541,13 +541,13 @@ public class ModBlocks {
 
     public static final Block JUNGLE_GRASS = registerBlockWithDefaultItem("jungle_grass", () -> new TerrainPlantBlock(JUNGLE_MOSS));
 
-    public static final Block BLOOMING_COOKSONIA = registerBlockWithDefaultItem("blooming_cooksonia", () -> new TerrainPlantBlock(END_MOSS));
+    public static final Block BLOOMING_COOKSONIA = registerBlockWithDefaultItem("blooming_cooksonia", () -> new TerrainPlantBlock(END_MOSS, SANGNUM, PALLIDIUM_FULL, PALLIDIUM_HEAVY, PALLIDIUM_THIN, PALLIDIUM_TINY));
 
-    public static final Block SALTEAGO = registerBlockWithDefaultItem("salteago", () -> new TerrainPlantBlock(END_MOSS));
+    public static final Block SALTEAGO = registerBlockWithDefaultItem("salteago", () -> new TerrainPlantBlock(END_MOSS, SANGNUM, PALLIDIUM_FULL, PALLIDIUM_HEAVY, PALLIDIUM_THIN, PALLIDIUM_TINY));
 
-    public static final Block VAIOLUSH_FERN = registerBlockWithDefaultItem("vaiolush_fern", () -> new TerrainPlantBlock(END_MOSS));
+    public static final Block VAIOLUSH_FERN = registerBlockWithDefaultItem("vaiolush_fern", () -> new TerrainPlantBlock(END_MOSS, SANGNUM, PALLIDIUM_FULL, PALLIDIUM_HEAVY, PALLIDIUM_THIN, PALLIDIUM_TINY));
 
-    public static final Block FRACTURN = registerBlockWithDefaultItem("fracturn", () -> new TerrainPlantBlock(END_MOSS));
+    public static final Block FRACTURN = registerBlockWithDefaultItem("fracturn", () -> new TerrainPlantBlock(END_MOSS, SANGNUM, PALLIDIUM_FULL, PALLIDIUM_HEAVY, PALLIDIUM_THIN, PALLIDIUM_TINY));
 
     public static final Block GLOBULAGUS = registerBlockWithDefaultItem("globulagus", () -> new TerrainPlantBlock(SANGNUM, MOSSY_OBSIDIAN, MOSSY_DRAGON_BONE));
 
@@ -555,13 +555,13 @@ public class ModBlocks {
 
     public static final Block CLAWFERN = registerBlockWithDefaultItem("clawfern", () -> new TerrainPlantBlock(SANGNUM, MOSSY_OBSIDIAN, MOSSY_DRAGON_BONE));
 
-    public static final Block AERIDIUM = registerBlockWithDefaultItem("aeridium", () -> new TerrainPlantBlock(RUTISCUS));
+    public static final Block AERIDIUM = registerBlockWithDefaultItem("aeridium", () -> new TerrainPlantBlock(RUTISCUS, SANGNUM, PALLIDIUM_FULL, PALLIDIUM_HEAVY, PALLIDIUM_THIN, PALLIDIUM_TINY));
 
-    public static final Block ORANGO = registerBlockWithDefaultItem("orango", () -> new TerrainPlantBlock(RUTISCUS));
+    public static final Block ORANGO = registerBlockWithDefaultItem("orango", () -> new TerrainPlantBlock(RUTISCUS, SANGNUM, PALLIDIUM_FULL, PALLIDIUM_HEAVY, PALLIDIUM_THIN, PALLIDIUM_TINY));
 
-    public static final Block LUTEBUS = registerBlockWithDefaultItem("lutebus", () -> new TerrainPlantBlock(RUTISCUS));
+    public static final Block LUTEBUS = registerBlockWithDefaultItem("lutebus", () -> new TerrainPlantBlock(RUTISCUS, SANGNUM, PALLIDIUM_FULL, PALLIDIUM_HEAVY, PALLIDIUM_THIN, PALLIDIUM_TINY));
 
-    public static final Block LAMELLARIUM = registerBlockWithDefaultItem("lamellarium", () -> new TerrainPlantBlock(RUTISCUS));
+    public static final Block LAMELLARIUM = registerBlockWithDefaultItem("lamellarium", () -> new TerrainPlantBlock(RUTISCUS, SANGNUM, PALLIDIUM_FULL, PALLIDIUM_HEAVY, PALLIDIUM_THIN, PALLIDIUM_TINY));
 
     public static final Block BOLUX_MUSHROOM = registerBlockWithDefaultItem("bolux_mushroom", () -> new BoluxMushroomBlock());
 
@@ -730,7 +730,7 @@ public class ModBlocks {
 
     public static final Block FLAMAEA = registerBlock("flamaea", () -> new FlamaeaBlock());
 
-    public static final Block HYDRALUX_SAPLING = registerBlockWithDefaultItem("hydralux_sapling", () -> new HydraluxSaplingBlock().setHardness(0).setResistance(0).setTickRandomly(true));
+    public static final Block HYDRALUX_SAPLING = registerBlockWithItem("hydralux_sapling", () -> new HydraluxSaplingBlock().setHardness(0).setResistance(0).setTickRandomly(true), b -> new mod.beethoven92.betterendforge.common.item.ItemHydraluxSapling(b));
 
     public static final Block HYDRALUX = registerBlock("hydralux", () -> new HydraluxBlock() {
         @Override
@@ -1231,6 +1231,13 @@ public class ModBlocks {
     public static <T extends Block> T registerBlock(String name, Supplier<? extends T> blockSupplier) {
         T block = (T) blockSupplier.get().setRegistryName(BetterEnd.MOD_ID, name).setTranslationKey(BetterEnd.MOD_ID+"."+name).setCreativeTab(ModCreativeTabs.CREATIVE_TAB);
         BLOCKS.add(block);
+        return block;
+    }
+
+    public static <T extends Block> T registerBlockWithItem(String name, Supplier<? extends T> blockSupplier, java.util.function.Function<Block, ItemBlock> itemFactory) {
+        T block = (T) blockSupplier.get().setRegistryName(BetterEnd.MOD_ID, name).setTranslationKey(BetterEnd.MOD_ID+"."+name).setCreativeTab(ModCreativeTabs.CREATIVE_TAB);
+        BLOCKS.add(block);
+        ModItems.ITEMS.add(itemFactory.apply(block).setCreativeTab(ModCreativeTabs.CREATIVE_TAB).setRegistryName(BetterEnd.MOD_ID, name).setTranslationKey(BetterEnd.MOD_ID+"."+name));
         return block;
     }
 

@@ -62,9 +62,9 @@ public abstract class UnderwaterPlantBlockWithAge extends UnderwaterPlantBlock
 	}
 
 	/**
-	 * 骨粉：与 26.3 的 UnderwaterPlantWithAgeBlock#performBonemeal 一致——
-	 * 每次只有 1/4 概率推进：age < 3 时提升一个年龄阶段，age == 3 时才调用 grow(doGrow) 长成成熟植株。
-	 * （26.3 的骨粉并不是必定长大。）
+	 * 骨粉：每次都推进一个阶段（age 0 -> 1 -> 2 -> 3），age == 3 时调用 doGrow 长出茎/成熟植株，
+	 * 与 26.3 的 HydraluxSaplingBlock#grow 一致（主动骨粉不再受随机刻的 1/4 概率影响，
+	 * 否则玩家点击骨粉时绝大多数次数看不到任何“茎生长”）。
 	 */
 	@Override
 	public void grow(World worldIn, Random rand, BlockPos pos, IBlockState state)
@@ -73,10 +73,7 @@ public abstract class UnderwaterPlantBlockWithAge extends UnderwaterPlantBlock
 		{
 			return;
 		}
-		if (rand.nextInt(4) == 0)
-		{
-			advance(worldIn, rand, pos, state);
-		}
+		advance(worldIn, rand, pos, state);
 	}
 
 	@Override
@@ -88,7 +85,7 @@ public abstract class UnderwaterPlantBlockWithAge extends UnderwaterPlantBlock
 	@Override
 	public IBlockState getStateFromMeta(int meta)
 	{
-		return this.getDefaultState().withProperty(AGE, meta);
+		return this.getDefaultState().withProperty(AGE, net.minecraft.util.math.MathHelper.clamp(meta, 0, 3));
 	}
 
 	@Override

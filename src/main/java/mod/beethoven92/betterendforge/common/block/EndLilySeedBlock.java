@@ -31,7 +31,7 @@ public class EndLilySeedBlock extends UnderwaterPlantBlockWithAge
 			GrowthPlacer placer = new GrowthPlacer(world);
 			placer.set(pos, ModBlocks.END_LILY.getDefaultState().withProperty(EndLilyBlock.SHAPE, TripleShape.BOTTOM));
 			BlockPos up = pos.up();
-			while (Waterlogging.hasWaterSource(world, up))
+			while (Waterlogging.hasWater(world, up))
 			{
 				placer.set(up, ModBlocks.END_LILY.getDefaultState().withProperty(EndLilyBlock.SHAPE, TripleShape.MIDDLE));
 				up = up.up();
@@ -44,7 +44,7 @@ public class EndLilySeedBlock extends UnderwaterPlantBlockWithAge
 	private boolean searchForAirAbove(World world, BlockPos pos)
 	{
 		BlockPos up = pos.up();
-		while (Waterlogging.hasWaterSource(world, up))
+		while (Waterlogging.hasWater(world, up))
 		{
 			up = up.up();
 		}

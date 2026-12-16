@@ -33,7 +33,8 @@ public class HydraluxBlock extends UnderwaterPlantBlock {
 
 	@Override
 	public IBlockState getStateFromMeta(int meta) {
-		return this.getDefaultState().withProperty(SHAPE, HydraluxShape.values()[meta]);
+		HydraluxShape[] shapes = HydraluxShape.values();
+		return this.getDefaultState().withProperty(SHAPE, shapes[Math.max(0, Math.min(shapes.length - 1, meta))]);
 	}
 
 	@Override

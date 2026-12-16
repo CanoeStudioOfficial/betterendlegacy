@@ -33,7 +33,15 @@ public class TwistedUmbrellaMossBlock extends PlantBlock {
 
 	@Override
 	protected boolean isTerrain(IBlockState state) {
-		return state.getBlock() == ModBlocks.END_MOSS || state.getBlock() == ModBlocks.END_MYCELIUM || state.getBlock() == ModBlocks.JUNGLE_MOSS;
+		Block block = state.getBlock();
+		return block == ModBlocks.END_MOSS
+				|| block == ModBlocks.END_MYCELIUM
+				|| block == ModBlocks.JUNGLE_MOSS
+				|| block == ModBlocks.SANGNUM
+				|| block == ModBlocks.PALLIDIUM_FULL
+				|| block == ModBlocks.PALLIDIUM_HEAVY
+				|| block == ModBlocks.PALLIDIUM_THIN
+				|| block == ModBlocks.PALLIDIUM_TINY;
 	}
 
 	@Override
@@ -43,7 +51,7 @@ public class TwistedUmbrellaMossBlock extends PlantBlock {
 
 	@Override
 	protected boolean canSustainBush(IBlockState state) {
-		return state.getBlock() == ModBlocks.END_MOSS || state.getBlock() == ModBlocks.END_MYCELIUM || state.getBlock() == ModBlocks.JUNGLE_MOSS;
+		return isTerrain(state);
 	}
 
 	@Override

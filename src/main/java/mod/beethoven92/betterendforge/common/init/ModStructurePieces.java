@@ -17,6 +17,7 @@ public class ModStructurePieces
         registerStructurePiece(LakePiece.class, new ResourceLocation(BetterEnd.MOD_ID, "lake_piece"));
         registerStructurePiece(PaintedMountainPiece.class, new ResourceLocation(BetterEnd.MOD_ID, "painted_mountain_piece"));
         registerStructurePiece(NBTPiece.class, new ResourceLocation(BetterEnd.MOD_ID, "nbt_piece"));
+        registerStructurePiece(EndBridgePiece.class, new ResourceLocation(BetterEnd.MOD_ID, "end_bridge_piece"));
     }
 
     static void registerStructurePiece(Class<? extends StructureComponent> cl, ResourceLocation rl)

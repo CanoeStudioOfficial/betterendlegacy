@@ -98,6 +98,7 @@ public class ModFeatures
 	public static final WorldGenerator DRAGON_TREE_BUSH = new BushFeature(ModBlocks.DRAGON_TREE_LEAVES, ModBlocks.DRAGON_TREE.bark);
 	public static final WorldGenerator TENANEA_BUSH = new TenaneaBushFeature();
 	public static final WorldGenerator LARGE_AMARANITA = new LargeAmaranitaFeature();
+	public static final WorldGenerator AMARANITA_PATCH = new AmaranitaPatchFeature();
 	public static final WorldGenerator LUCERNIA_BUSH = new BushWithOuterFeature(ModBlocks.LUCERNIA_LEAVES, ModBlocks.LUCERNIA_OUTER_LEAVES, ModBlocks.LUCERNIA.bark);
 	public static final WorldGenerator LUCERNIA_BUSH_RARE = new BushWithOuterFeature(ModBlocks.LUCERNIA_LEAVES, ModBlocks.LUCERNIA_OUTER_LEAVES, ModBlocks.LUCERNIA.bark);
 	public static final WorldGenerator NEON_CACTUS = new NeonCactusFeature();
@@ -187,6 +188,9 @@ public class ModFeatures
 	public static final WorldGenerator SURFACE_VENT = new SurfaceVentFeature();
 	public static final WorldGenerator ICE_STAR = new IceStarFeature(5, 15, 10, 25);
 	public static final WorldGenerator ICE_STAR_SMALL = new IceStarFeature(3, 5, 7, 12);
+	public static final WorldGenerator FLOWER_ISLETS_ISLAND = new SmallIslandFeature(true);
+	public static final WorldGenerator WATERFALL_PONDS_ISLAND = new SmallIslandFeature(false);
+	public static final WorldGenerator POND_WITH_WATERFALL = new PondWithWaterfallFeature();
 	public static final WorldGenerator OVERWORLD_ISLAND = new OverworldIslandFeature();
 	public static final WorldGenerator OBSIDIAN_PILLAR_BASEMENT = new ObsidianPillarBasementFeature();
 	public static final WorldGenerator FALLEN_PILLAR = new FallenPillarFeature();
@@ -204,6 +208,7 @@ public class ModFeatures
 	public static final WorldGenerator CHORUS = new ChorusPlantFeature();
 	public static final WorldGenerator TENANEA = new TenaneaFeature();
 	public static final WorldGenerator HELIX_TREE = new HelixTreeFeature();
+	public static final WorldGenerator DRAGON_HELIX_TREE = new DragonHelixTreeFeature();
 	public static final WorldGenerator UMBRELLA_TREE = new UmbrellaTreeFeature();
 	public static final WorldGenerator JELLYSHROOM = new JellyshroomFeature();
 	public static final WorldGenerator GIGANTIC_AMARANITA = new GiganticAmaranitaFeature();

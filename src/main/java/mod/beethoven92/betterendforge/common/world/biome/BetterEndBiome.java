@@ -48,7 +48,7 @@ public class BetterEndBiome
 		id = template.getID();
 		fogDensity = 0;//Configs.BIOME_CONFIG.getFloat(id, "fog_density", template.getFogDensity());
 		genChanceUnmutable = 0;//Configs.BIOME_CONFIG.getFloat(id, "generation_chance", template.getGenChance());
-		hasCaves = true;//Configs.BIOME_CONFIG.getBoolean(id, "has_caves", template.hasCaves());
+		hasCaves = template.hasCaves();
 		this.readNBTStructureList();
 	}
 	
@@ -58,7 +58,7 @@ public class BetterEndBiome
 		this.id = id;
 		this.fogDensity = 0;//Configs.BIOME_CONFIG.getFloat(id, "fog_density", fogDensity);
 		this.genChanceUnmutable = 0;//Configs.BIOME_CONFIG.getFloat(id, "generation_chance", genChance);
-		this.hasCaves = true;//Configs.BIOME_CONFIG.getBoolean(id, "has_caves", hasCaves);
+		this.hasCaves = hasCaves;
 		this.readNBTStructureList();
 	}
 	
