@@ -11,6 +11,7 @@ import mod.beethoven92.betterendforge.BetterEnd;
 import mod.beethoven92.betterendforge.common.init.ModBiomes;
 import mod.beethoven92.betterendforge.common.world.moderngen.decorator.Decoration;
 import mod.beethoven92.betterendforge.common.world.structure.piece.EndBridgePiece;
+import mod.beethoven92.betterendforge.common.world.structure.piece.SurfaceSampler;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
@@ -156,7 +157,7 @@ public class EndBridgeStructure extends SepMapGenStructure
 				{
 					for (int lz = 0; lz < 16; lz++)
 					{
-						heights[lx | (lz << 4)] = primer.findGroundBlockIdx(lx, lz);
+						heights[lx | (lz << 4)] = SurfaceSampler.getGroundHeight(primer, lx, lz);
 					}
 				}
 				cache.put(key, heights);

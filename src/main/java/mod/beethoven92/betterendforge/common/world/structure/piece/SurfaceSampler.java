@@ -4,6 +4,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 import git.jbredwards.nether_api.api.world.INetherAPIChunkGenerator;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.ChunkPrimer;
 import net.minecraft.world.gen.ChunkProviderServer;
@@ -71,11 +73,28 @@ public final class SurfaceSampler
 			{
 				for (int lz = 0; lz < 16; lz++)
 				{
-					heights[lx | (lz << 4)] = primer.findGroundBlockIdx(lx, lz);
+					heights[lx | (lz << 4)] = getGroundHeight(primer, lx, lz);
 				}
 			}
 			cache.put(key, heights);
 		}
 		return heights[(x & 15) | ((z & 15) << 4)];
+	}
+
+	/**
+	 * 从世界顶部向下扫描指定列的最高非空气方块。
+	 * 不使用 ChunkPrimer.findGroundBlockIdx：它对 (15, 15) 会越界，且实际采样的是偏移列。
+	 */
+	public static int getGroundHeight(ChunkPrimer primer, int x, int z)
+	{
+		IBlockState air = Blocks.AIR.getDefaultState();
+		for (int y = 255; y >= 0; y--)
+		{
+			if (primer.getBlockState(x, y, z) != air)
+			{
+				return y;
+			}
+		}
+		return 0;
 	}
 }
