@@ -1239,7 +1239,7 @@ public class ModBlocks {
     public static final StoneMaterial VIRID_JADESTONE = createStoneMaterial("virid_jadestone", MapColor.GREEN);
     public static final StoneMaterial AZURE_JADESTONE = createStoneMaterial("azure_jadestone", MapColor.LIGHT_BLUE);
     public static final StoneMaterial SANDY_JADESTONE = createStoneMaterial("sandy_jadestone", MapColor.YELLOW);
-    public static final StoneMaterial UMBRALITH = new StoneMaterial("umbralith", MapColor.BLACK);
+    public static final StoneMaterial UMBRALITH = createStoneMaterial("umbralith", MapColor.BLACK);
 
     // METAL MATERIALS
     private static List<MetalMaterial> metalMaterials;

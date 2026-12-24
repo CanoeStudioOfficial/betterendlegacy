@@ -131,7 +131,7 @@
         {
           "type": "item",
           "entryName": "chests/end_village_bonus_loot_p4_e2",
-          "name": "minecraft:firework_rocket",
+          "name": "minecraft:fireworks",
           "weight": 8,
           "functions": [
             {

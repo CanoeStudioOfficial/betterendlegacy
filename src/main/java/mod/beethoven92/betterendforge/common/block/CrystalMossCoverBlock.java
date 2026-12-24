@@ -442,7 +442,7 @@ public class CrystalMossCoverBlock extends Block implements IGrowable, Waterlogg
 	@Override
 	public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos)
 	{
-		return NULL_AABB;
+		return new AxisAlignedBB(0.0D, 0.0D, 0.0D, 0.0D, 0.0D, 0.0D);
 	}
 
 	@Override
