@@ -17,11 +17,11 @@ public class LayerOptions {
 	public final boolean hasCentralIsland;
 	
 	public LayerOptions(String name, JsonConfig config, float distance, float scale, int center, int heightVariation, boolean hasCentral) {
-		this.distance = clampDistance(config.getFloat(name, "distance[1-8192]", distance));
-		this.scale = clampScale(config.getFloat(name, "scale[0.1-1024]", scale));
-		this.center = clampCenter(config.getInt(name, "averageHeight[0-255]", center));
-		this.heightVariation = clampVariation(config.getInt(name, "heightVariation[0-255]", heightVariation));
-		this.coverage = clampCoverage(config.getFloat(name, "coverage[0-1]", 0.5F));
+		this.distance = clampDistance(config.getFloat(name, "distance", distance));
+		this.scale = clampScale(config.getFloat(name, "scale", scale));
+		this.center = clampCenter(config.getInt(name, "averageHeight", center));
+		this.heightVariation = clampVariation(config.getInt(name, "heightVariation", heightVariation));
+		this.coverage = clampCoverage(config.getFloat(name, "coverage", 0.5F));
 		this.minY = this.center - this.heightVariation;
 		this.maxY = this.center + this.heightVariation;
 		this.centerDist = MathHelper.floor(1000 / this.distance);

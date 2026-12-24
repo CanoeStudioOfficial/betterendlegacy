@@ -1,0 +1,144 @@
+{
+  "pools": [
+    {
+      "name": "gameplay/fishing/junk_pool_1",
+      "rolls": {
+        "min": 1,
+        "max": 2
+      },
+      "entries": [
+        {
+          "type": "item",
+          "entryName": "gameplay/fishing/junk_p1_e1",
+          "name": "betterendforge:end_lily_leaf"
+        },
+        {
+          "type": "item",
+          "entryName": "gameplay/fishing/junk_p1_e2",
+          "name": "minecraft:ender_pearl"
+        },
+        {
+          "type": "item",
+          "entryName": "gameplay/fishing/junk_p1_e3",
+          "name": "minecraft:chorus_fruit"
+        },
+        {
+          "type": "item",
+          "entryName": "gameplay/fishing/junk_p1_e4",
+          "name": "betterendforge:gelatine"
+        },
+        {
+          "type": "item",
+          "entryName": "gameplay/fishing/junk_p1_e5",
+          "name": "betterendforge:crystal_shards"
+        },
+        {
+          "type": "item",
+          "entryName": "gameplay/fishing/junk_p1_e6",
+          "name": "betterendforge:hydralux_petal",
+          "conditions": [
+            {
+              "condition": "betterendforge:biome",
+              "biomes": [
+                "betterendforge:sulphur_springs"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "entryName": "gameplay/fishing/junk_p1_e7",
+          "name": "betterendforge:charnia_cyan",
+          "conditions": [
+            {
+              "condition": "betterendforge:biome",
+              "biomes": [
+                "betterendforge:glowing_grasslands",
+                "betterendforge:megalake",
+                "betterendforge:megalake_grove",
+                "betterendforge:neon_oasis"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "entryName": "gameplay/fishing/junk_p1_e8",
+          "name": "betterendforge:charnia_light_blue",
+          "conditions": [
+            {
+              "condition": "betterendforge:biome",
+              "biomes": [
+                "betterendforge:foggy_mushroomland",
+                "betterendforge:glowing_grasslands",
+                "betterendforge:megalake",
+                "betterendforge:megalake_grove",
+                "betterendforge:umbrella_jungle"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "entryName": "gameplay/fishing/junk_p1_e9",
+          "name": "betterendforge:charnia_green",
+          "conditions": [
+            {
+              "condition": "betterendforge:biome",
+              "biomes": [
+                "betterendforge:glowing_grasslands",
+                "betterendforge:neon_oasis",
+                "betterendforge:sulphur_springs",
+                "betterendforge:umbrella_jungle"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "entryName": "gameplay/fishing/junk_p1_e10",
+          "name": "betterendforge:charnia_red",
+          "conditions": [
+            {
+              "condition": "betterendforge:biome",
+              "biomes": [
+                "betterendforge:amber_land",
+                "betterendforge:lantern_woods",
+                "betterendforge:neon_oasis"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "entryName": "gameplay/fishing/junk_p1_e11",
+          "name": "betterendforge:charnia_orange",
+          "conditions": [
+            {
+              "condition": "betterendforge:biome",
+              "biomes": [
+                "betterendforge:amber_land",
+                "betterendforge:lantern_woods",
+                "betterendforge:sulphur_springs"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "entryName": "gameplay/fishing/junk_p1_e12",
+          "name": "betterendforge:charnia_purple",
+          "conditions": [
+            {
+              "condition": "betterendforge:biome",
+              "biomes": [
+                "betterendforge:chorus_forest",
+                "betterendforge:shadow_forest"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

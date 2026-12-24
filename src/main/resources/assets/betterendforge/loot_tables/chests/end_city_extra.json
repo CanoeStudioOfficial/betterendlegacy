@@ -1,0 +1,163 @@
+{
+  "pools": [
+    {
+      "name": "chests/end_city_extra_pool_1",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "entryName": "chests/end_city_extra_p1_e1",
+          "name": "minecraft:ghast_tear"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "random_chance",
+          "chance": 0.2
+        }
+      ]
+    },
+    {
+      "name": "chests/end_city_extra_pool_2",
+      "rolls": {
+        "min": 0,
+        "max": 3
+      },
+      "entries": [
+        {
+          "type": "item",
+          "entryName": "chests/end_city_extra_p2_e1",
+          "name": "betterendforge:music_disc_strange_and_alien"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_city_extra_p2_e2",
+          "name": "betterendforge:music_disc_grasping_at_stars"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_city_extra_p2_e3",
+          "name": "betterendforge:music_disc_endseeker"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_city_extra_p2_e4",
+          "name": "betterendforge:music_disc_eo_dracona"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_city_extra_p2_e5",
+          "name": "betterendforge:music_disc_ender_hollow"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_city_extra_p2_e6",
+          "name": "betterendforge:music_disc_moonlit_undercurrents"
+        }
+      ]
+    },
+    {
+      "name": "chests/end_city_extra_pool_3",
+      "rolls": {
+        "min": 2,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "empty",
+          "entryName": "chests/end_city_extra_p3_e1",
+          "weight": 12
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_city_extra_p3_e2",
+          "name": "betterendforge:netherite_upgrade_smithing_template",
+          "weight": 3
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_city_extra_p3_e3",
+          "name": "betterendforge:handle_attachment_smithing_template",
+          "weight": 2
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_city_extra_p3_e4",
+          "name": "betterendforge:leather_handle_attachment_smithing_template"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_city_extra_p3_e5",
+          "name": "betterendforge:tool_assembly_smithing_template"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_city_extra_p3_e6",
+          "name": "betterendforge:aeternium_upgrade_smithing_template"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_city_extra_p3_e7",
+          "name": "betterendforge:thallasium_upgrade_smithing_template",
+          "weight": 2
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_city_extra_p3_e8",
+          "name": "betterendforge:terminite_upgrade_smithing_template",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "name": "chests/end_city_extra_pool_4",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "entryName": "chests/end_city_extra_p4_e1",
+          "name": "minecraft:book",
+          "functions": [
+            {
+              "function": "enchant_randomly",
+              "enchantments": [
+                "betterendforge:end_veil"
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "random_chance",
+          "chance": 0.25
+        }
+      ]
+    },
+    {
+      "name": "chests/end_city_extra_pool_5",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "entryName": "chests/end_city_extra_p5_e1",
+          "name": "minecraft:book",
+          "functions": [
+            {
+              "function": "enchant_randomly",
+              "enchantments": [
+                "betterendforge:resonance"
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "random_chance",
+          "chance": 0.15
+        }
+      ]
+    }
+  ]
+}

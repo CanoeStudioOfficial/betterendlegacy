@@ -4,7 +4,9 @@ import java.util.Random;
 
 import mod.beethoven92.betterendforge.common.entity.SilkMothEntity;
 import mod.beethoven92.betterendforge.common.init.ModEntityTypes;
+import mod.beethoven92.betterendforge.common.init.ModItems;
 import mod.beethoven92.betterendforge.common.util.BlockHelper;
+import mod.beethoven92.betterendforge.common.util.ModMathHelper;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
@@ -14,12 +16,15 @@ import net.minecraft.block.properties.PropertyInteger;
 import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.SoundEvents;
+import net.minecraft.item.ItemShears;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.BlockRenderLayer;
 import net.minecraft.util.EnumFacing;
+import net.minecraft.util.EnumHand;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.Mirror;
 import net.minecraft.util.Rotation;
@@ -101,6 +106,33 @@ public class SilkMothNestBlock extends Block {
 			BlockHelper.setWithUpdate(worldIn, pos.up(), Blocks.AIR.getDefaultState());
 		}
 		super.onBlockHarvested(worldIn, pos, state, player);
+	}
+
+	@Override
+	public boolean onBlockActivated(World worldIn, BlockPos pos, IBlockState state, EntityPlayer playerIn, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
+		ItemStack stack = playerIn.getHeldItem(hand);
+		if (!state.getValue(ACTIVE) || state.getValue(FULLNESS) != 3 || !isShears(stack)) {
+			return false;
+		}
+		if (!worldIn.isRemote) {
+			BlockHelper.setWithUpdate(worldIn, pos, state.withProperty(FULLNESS, 0));
+			EnumFacing dir = state.getValue(FACING);
+			double px = pos.getX() + dir.getXOffset() + 0.5;
+			double py = pos.getY() + dir.getYOffset() + 0.5;
+			double pz = pos.getZ() + dir.getZOffset() + 0.5;
+			ItemStack drop = new ItemStack(ModItems.SILK_FIBER, ModMathHelper.randRange(1, 4, worldIn.rand));
+			worldIn.spawnEntity(new EntityItem(worldIn, px, py, pz, drop));
+			drop = new ItemStack(ModItems.SILK_MOTH_MATRIX, ModMathHelper.randRange(1, 3, worldIn.rand));
+			worldIn.spawnEntity(new EntityItem(worldIn, px, py, pz, drop));
+			if (!playerIn.capabilities.isCreativeMode) {
+				stack.damageItem(1, playerIn);
+			}
+		}
+		return true;
+	}
+
+	private static boolean isShears(ItemStack stack) {
+		return stack.getItem() instanceof ItemShears || stack.getItem().getToolClasses(stack).contains("shears");
 	}
 
 	@Override

@@ -25,6 +25,8 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.Event;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Random;
 
 @Mod.EventBusSubscriber(modid = BetterEnd.MOD_ID)
@@ -55,18 +57,32 @@ public class BoneMealHandler {
             }
             BlockPos offseted = blockPos.offset(EnumFacing.UP);
             boolean endBiome = world.provider.getDimension() == 1; //world.getBiome(offseted).getCategory() == Category.THEEND;
+            Block clicked = world.getBlockState(blockPos).getBlock();
 
-            if (ModTags.END_GROUND.contains(world.getBlockState(blockPos).getBlock())) {
-                boolean consume = false;
-                if (world.getBlockState(blockPos).getBlock() == (Blocks.END_STONE)) {
-                    IBlockState nylium = getNylium(world, blockPos);
-                    if (nylium != null) {
-                        BlockHelper.setWithoutUpdate(world, blockPos, nylium);
-                        consume = true;
+            // 26.3: obsidian / dragon bone spread mossy variants from 3x3x3 neighbours when the block above is air
+            if (clicked == ModBlocks.DRAGON_BONE_BLOCK || clicked == Blocks.OBSIDIAN) {
+                Block source = clicked == ModBlocks.DRAGON_BONE_BLOCK ? ModBlocks.MOSSY_DRAGON_BONE : ModBlocks.MOSSY_OBSIDIAN;
+                if (spreadFromNeighbours(world, blockPos, source)) {
+                    if (player != null && !player.isCreative()) {
+                        itemstack.shrink(1);
                     }
-                    // Cannot grow underwater plants on end stone
+                    world.playEvent(2005, blockPos, 0);
+                    event.setResult(Event.Result.ALLOW);
+                    return;
+                }
+            }
+
+            if (ModTags.END_GROUND.contains(clicked)) {
+                boolean consume = false;
+                if (clicked == (Blocks.END_STONE)) {
                     if (world.getBlockState(offseted).getBlock() == Blocks.WATER && endBiome) {
-                        event.setResult(Event.Result.DENY);
+                        consume = growWaterGrass(world, blockPos);
+                    } else if (world.getBlockState(offseted).getBlock() == Blocks.AIR) {
+                        IBlockState nylium = getNylium(world, blockPos);
+                        if (nylium != null) {
+                            BlockHelper.setWithoutUpdate(world, blockPos, nylium);
+                            consume = true;
+                        }
                     }
                 } else {
                     if (world.getBlockState(offseted).getBlock() == Blocks.WATER && endBiome) {
@@ -136,8 +152,8 @@ public class BoneMealHandler {
             for (int y = y1; y >= y2; y--) {
                 POS.setY(y);
                 BlockPos down = POS.down();
-                if (world.getBlockState(POS).getBlock() == (Blocks.WATER) && ModTags.END_GROUND.contains(world.getBlockState(down).getBlock())) {
-                    IBlockState grass = getWaterGrassState(world, down);
+                if (world.getBlockState(POS).getBlock() == (Blocks.WATER) && world.getBlockState(down).getMaterial().isSolid()) {
+                    IBlockState grass = getWaterGrassState(world);
                     if (grass != null) {
                         BlockHelper.setWithoutUpdate(world, POS, grass);
                         result = true;
@@ -149,22 +165,23 @@ public class BoneMealHandler {
         return result;
     }
 
-    private static Block[] glowingGrasslandsGrass() {
-        return new Block[]{ModBlocks.BLOOMING_COOKSONIA, ModBlocks.VAIOLUSH_FERN,
-                ModBlocks.FRACTURN, ModBlocks.SALTEAGO, ModBlocks.CREEPING_MOSS,
-                ModBlocks.UMBRELLA_MOSS, ModBlocks.TWISTED_UMBRELLA_MOSS};
-    }
-
     private static IBlockState getGrassState(World world, BlockPos pos) {
         IBlockState state = world.getBlockState(pos);
         Block block = state.getBlock();
-        if (block == ModBlocks.END_MOSS || block == ModBlocks.END_MYCELIUM) {
+        if (block == ModBlocks.END_MOSS) {
             if (world.getBiome(pos).getRegistryName().equals(ModBiomes.GLOWING_GRASSLANDS.getID())) {
-                Block[] grasses = glowingGrasslandsGrass();
-                return grasses[world.rand.nextInt(grasses.length)].getDefaultState();
-            } else {
-                return world.rand.nextBoolean() ? ModBlocks.CREEPING_MOSS.getDefaultState() : ModBlocks.UMBRELLA_MOSS.getDefaultState();
+                return getWeightedGrassState(world.rand,
+                        new Block[]{ModBlocks.CREEPING_MOSS, ModBlocks.UMBRELLA_MOSS, ModBlocks.BLOOMING_COOKSONIA,
+                                ModBlocks.VAIOLUSH_FERN, ModBlocks.FRACTURN, ModBlocks.SALTEAGO, ModBlocks.TWISTED_UMBRELLA_MOSS},
+                        new int[]{10, 10, 100, 100, 100, 100, 10});
             }
+            return getWeightedGrassState(world.rand,
+                    new Block[]{ModBlocks.CREEPING_MOSS, ModBlocks.UMBRELLA_MOSS},
+                    new int[]{10, 10});
+        } else if (block == ModBlocks.END_MYCELIUM) {
+            return getWeightedGrassState(world.rand,
+                    new Block[]{ModBlocks.CREEPING_MOSS, ModBlocks.UMBRELLA_MOSS},
+                    new int[]{100, 100});
         } else if (block == ModBlocks.CAVE_MOSS) {
             return ModBlocks.CAVE_GRASS.getDefaultState();
         } else if (block == ModBlocks.CHORUS_NYLIUM) {
@@ -178,45 +195,76 @@ public class BoneMealHandler {
         } else if (block == ModBlocks.PINK_MOSS) {
             return ModBlocks.BUSHY_GRASS.getDefaultState();
         } else if (block == ModBlocks.JUNGLE_MOSS) {
-            return getRandomGrassState(world.rand, ModBlocks.TWISTED_UMBRELLA_MOSS.getDefaultState(),
-                    ModBlocks.SMALL_JELLYSHROOM.getDefaultState(), ModBlocks.JUNGLE_GRASS.getDefaultState());
+            return getWeightedGrassState(world.rand,
+                    new Block[]{ModBlocks.JUNGLE_GRASS, ModBlocks.TWISTED_UMBRELLA_MOSS, ModBlocks.SMALL_JELLYSHROOM},
+                    new int[]{100, 100, 10});
         } else if (block == ModBlocks.SANGNUM || block == ModBlocks.MOSSY_DRAGON_BONE || block == ModBlocks.MOSSY_OBSIDIAN) {
-            return getRandomGrassState(world.rand, ModBlocks.GLOBULAGUS.getDefaultState(),
-                    ModBlocks.CLAWFERN.getDefaultState(), ModBlocks.SMALL_AMARANITA_MUSHROOM.getDefaultState());
+            return getWeightedGrassState(world.rand,
+                    new Block[]{ModBlocks.CLAWFERN, ModBlocks.GLOBULAGUS, ModBlocks.SMALL_AMARANITA_MUSHROOM},
+                    new int[]{100, 100, 10});
         } else if (block == ModBlocks.RUTISCUS) {
-            return getRandomGrassState(world.rand, ModBlocks.AERIDIUM.getDefaultState(),
-                    ModBlocks.LAMELLARIUM.getDefaultState(), ModBlocks.BOLUX_MUSHROOM.getDefaultState(), ModBlocks.ORANGO.getDefaultState(), ModBlocks.LUTEBUS.getDefaultState());
+            if (world.getBiome(pos).getRegistryName().equals(ModBiomes.LANTERN_WOODS.getID())) {
+                return getWeightedGrassState(world.rand,
+                        new Block[]{ModBlocks.AERIDIUM, ModBlocks.BOLUX_MUSHROOM, ModBlocks.LAMELLARIUM},
+                        new int[]{20, 5, 100});
+            }
+            return getWeightedGrassState(world.rand,
+                    new Block[]{ModBlocks.ORANGO, ModBlocks.AERIDIUM, ModBlocks.LUTEBUS, ModBlocks.LAMELLARIUM},
+                    new int[]{100, 20, 20, 100});
         }
         return null;
     }
 
-    private static IBlockState getWaterGrassState(World world, BlockPos pos) {
-        BetterEndBiome biome = ModBiomes.getFromBiome(world.getBiome(pos));
-
-        if (world.rand.nextInt(16) == 0) {
-            return ModBlocks.CHARNIA_RED.getDefaultState();
-        } else if (biome == ModBiomes.FOGGY_MUSHROOMLAND || biome == ModBiomes.MEGALAKE || biome == ModBiomes.MEGALAKE_GROVE) {
-            return world.rand.nextBoolean() ? ModBlocks.CHARNIA_CYAN.getDefaultState() : ModBlocks.CHARNIA_LIGHT_BLUE.getDefaultState();
-        } else if (biome == ModBiomes.AMBER_LAND) {
-            return world.rand.nextBoolean() ? ModBlocks.CHARNIA_ORANGE.getDefaultState() : ModBlocks.CHARNIA_RED.getDefaultState();
-        } else if (biome == ModBiomes.CHORUS_FOREST || biome == ModBiomes.SHADOW_FOREST) {
-            return ModBlocks.CHARNIA_PURPLE.getDefaultState();
-        } else if (biome == ModBiomes.SULPHUR_SPRINGS) {
-            return world.rand.nextBoolean() ? ModBlocks.CHARNIA_ORANGE.getDefaultState() : ModBlocks.CHARNIA_GREEN.getDefaultState();
-        } else if (biome == ModBiomes.UMBRELLA_JUNGLE) {
-            return getRandomGrassState(world.rand, ModBlocks.CHARNIA_CYAN.getDefaultState(),
-                    ModBlocks.CHARNIA_GREEN.getDefaultState(), ModBlocks.CHARNIA_LIGHT_BLUE.getDefaultState());
-        } else if (biome == ModBiomes.GLOWING_GRASSLANDS) {
-            return getRandomGrassState(world.rand, ModBlocks.CHARNIA_CYAN.getDefaultState(),
-                    ModBlocks.CHARNIA_GREEN.getDefaultState(), ModBlocks.CHARNIA_LIGHT_BLUE.getDefaultState());
-        }
-        return ModBlocks.CHARNIA_RED.getDefaultState();
-        //return null;
+    private static IBlockState getWaterGrassState(World world) {
+        Block[] charnias = new Block[] {
+                ModBlocks.CHARNIA_CYAN, ModBlocks.CHARNIA_GREEN, ModBlocks.CHARNIA_ORANGE,
+                ModBlocks.CHARNIA_LIGHT_BLUE, ModBlocks.CHARNIA_PURPLE, ModBlocks.CHARNIA_RED
+        };
+        return charnias[world.rand.nextInt(charnias.length)].getDefaultState();
     }
 
-    private static IBlockState getRandomGrassState(Random rand, IBlockState... states) {
-        int index = rand.nextInt(states.length);
-        return states[index];
+    private static IBlockState getWeightedGrassState(Random rand, Block[] blocks, int[] weights) {
+        int total = 0;
+        for (int weight : weights) {
+            total += weight;
+        }
+        int value = rand.nextInt(total);
+        for (int i = 0; i < blocks.length; i++) {
+            value -= weights[i];
+            if (value < 0) {
+                return blocks[i].getDefaultState();
+            }
+        }
+        return blocks[blocks.length - 1].getDefaultState();
+    }
+
+    private static boolean spreadFromNeighbours(World world, BlockPos pos, Block source) {
+        if (world.getBlockState(pos.up()).getBlock() != Blocks.AIR) {
+            return false;
+        }
+        Map<IBlockState, Integer> sources = new HashMap<>();
+        for (BlockPos test : BlockPos.getAllInBoxMutable(pos.add(-1, -1, -1), pos.add(1, 1, 1))) {
+            IBlockState state = world.getBlockState(test);
+            if (state.getBlock() == source) {
+                sources.merge(state, 1, Integer::sum);
+            }
+        }
+        if (sources.isEmpty()) {
+            return false;
+        }
+        int total = 0;
+        for (int weight : sources.values()) {
+            total += weight;
+        }
+        int value = world.rand.nextInt(total);
+        for (Map.Entry<IBlockState, Integer> entry : sources.entrySet()) {
+            value -= entry.getValue();
+            if (value < 0) {
+                world.setBlockState(pos, entry.getKey(), 3);
+                return true;
+            }
+        }
+        return false;
     }
 
     private static void shuffle(Random random) {

@@ -33,7 +33,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 import javax.annotation.Nullable;
 
-public class CrystaliteArmor extends ItemArmor {
+public class CrystaliteArmor extends ModArmorMaterial.ArmorItem {
 
 	private static final UUID[] UUIDS = new UUID[] { UUID.fromString("38c9722b-d905-4b84-940d-551c803100af"),
 			UUID.fromString("a7bab7bb-9f3b-4787-9ff7-f138c9c17f6c"),
@@ -52,7 +52,7 @@ public class CrystaliteArmor extends ItemArmor {
 	CrystaliteLeggingsModel leggingsModel;
 
 	public CrystaliteArmor(ArmorMaterial materialIn, int renderIndexIn, EntityEquipmentSlot equipmentSlotIn) {
-		super(materialIn, renderIndexIn, equipmentSlotIn);
+		super(materialIn, renderIndexIn, equipmentSlotIn, ModArmorMaterial.getKnockbackResistance(materialIn));
 	}
 
 	@Override
@@ -72,13 +72,13 @@ public class CrystaliteArmor extends ItemArmor {
 
 	@Override
 	public void onArmorTick(World world, EntityPlayer player, ItemStack stack) {
-		if (player.ticksExisted % 60 == 0) {
-			Item item = stack.getItem();
+		Item item = stack.getItem();
+		if (item == ModItems.CRYSTALITE_CHESTPLATE)
+			player.addPotionEffect(new PotionEffect(Potion.getPotionById(3), 80, 0, true, false));
 
+		if (player.ticksExisted % 64 == 0) {
 			if (item == ModItems.CRYSTALITE_BOOTS)
 				player.addPotionEffect(new PotionEffect(Potion.getPotionById(1), 80, 0, true, false));
-			else if (item == ModItems.CRYSTALITE_CHESTPLATE)
-				player.addPotionEffect(new PotionEffect(Potion.getPotionById(3), 80, 0, true, false));
 
 			if (hasFullSet(player))
 				player.addPotionEffect(new PotionEffect(Potion.getPotionById(10), 80, 0, true, false));
@@ -87,7 +87,8 @@ public class CrystaliteArmor extends ItemArmor {
 
 	private boolean hasFullSet(EntityPlayer player) {
 		for (ItemStack armorStack : player.inventory.armorInventory) {
-			if (!(armorStack.getItem() instanceof CrystaliteArmor)) {
+			Item item = armorStack.getItem();
+			if (!(item instanceof CrystaliteArmor) && item != ModItems.CRYSTAL_ELYTRA) {
 				return false;
 			}
 		}

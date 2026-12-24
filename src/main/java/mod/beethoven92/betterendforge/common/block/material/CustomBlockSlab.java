@@ -1,7 +1,9 @@
 package mod.beethoven92.betterendforge.common.block.material;
 
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockPurpurSlab;
 import net.minecraft.block.BlockSlab;
+import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.properties.PropertyEnum;
@@ -13,6 +15,11 @@ import net.minecraft.util.IStringSerializable;
 public class CustomBlockSlab extends BlockSlab {
     public CustomBlockSlab(Material p_i45714_1_) {
         super(p_i45714_1_);
+    }
+
+    @Override
+    public Block setSoundType(SoundType sound) {
+        return super.setSoundType(sound);
     }
 
     @Override

@@ -38,6 +38,7 @@ public final class ParticleSprites
 	public static final ResourceLocation[] BLACK_SPORE = frames("black_spore", new int[] {0, 1, 2, 3, 4, 5});
 	public static final ResourceLocation[] FIREFLY = single("firefly");
 	public static final ResourceLocation[] SULPHUR = single("sulphur_particle");
+	public static final ResourceLocation[] INFUSION_MIST = frames("infusion_mote", new int[] {0, 1});
 
 	private static final List<ResourceLocation> ALL = new ArrayList<>();
 	private static final Map<ResourceLocation, TextureAtlasSprite> SPRITES = new HashMap<>();
@@ -54,6 +55,7 @@ public final class ParticleSprites
 		add(BLACK_SPORE);
 		add(FIREFLY);
 		add(SULPHUR);
+		add(INFUSION_MIST);
 	}
 
 	private ParticleSprites()

@@ -27,6 +27,11 @@ public class CharniaBlock extends UnderwaterPlantBlock {
 	}
 
 	@Override
+	protected boolean isTerrain(IBlockState state) {
+		return state.getMaterial().isSolid();
+	}
+
+	@Override
 	public boolean canBlockStay(World worldIn, BlockPos pos, IBlockState state) {
 		return this.isTerrain(worldIn.getBlockState(pos.down()))
 				&& Waterlogging.hasWater(worldIn, pos);

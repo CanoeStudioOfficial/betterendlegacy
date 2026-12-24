@@ -37,7 +37,9 @@ public class ModTags
 			"betterendforge:pallidium_full",
 			"betterendforge:pallidium_heavy",
 			"betterendforge:pallidium_thin",
-			"betterendforge:pallidium_tiny"};
+			"betterendforge:pallidium_tiny",
+			"betterendforge:mossy_obsidian",
+			"betterendforge:mossy_dragon_bone"};
 
 	public static final String[] GEN_TERRAIN_STRS = new String[]{"minecraft:end_stone",
 			"betterendforge:endstone_dust",

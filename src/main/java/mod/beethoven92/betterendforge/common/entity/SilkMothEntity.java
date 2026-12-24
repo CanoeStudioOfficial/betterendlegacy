@@ -5,6 +5,7 @@ import mod.beethoven92.betterendforge.common.block.BlockProperties;
 import mod.beethoven92.betterendforge.common.block.SilkMothHiveBlock;
 import mod.beethoven92.betterendforge.common.block.SilkMothNestBlock;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
+import mod.beethoven92.betterendforge.common.init.ModItems;
 import mod.beethoven92.betterendforge.common.util.BlockHelper;
 import mod.beethoven92.betterendforge.common.util.ModMathHelper;
 import net.minecraft.block.state.IBlockState;
@@ -21,6 +22,8 @@ import net.minecraft.nbt.NBTUtil;
 import net.minecraft.pathfinding.PathNavigate;
 import net.minecraft.pathfinding.PathNavigateFlying;
 import net.minecraft.pathfinding.PathNodeType;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundCategory;
@@ -143,6 +146,23 @@ public class SilkMothEntity extends EntityAnimal implements EntityFlying {
 	@Override
 	public EntityAgeable createChild(EntityAgeable ageable) {
 		return new SilkMothEntity(this.world);
+	}
+
+	@Override
+	protected void dropLoot(boolean wasRecentlyHit, int lootingModifier, DamageSource source) {
+		int minCount = 0;
+		int maxCount = 1;
+		if (lootingModifier > 0) {
+			minCount += lootingModifier;
+			maxCount += lootingModifier;
+			if (maxCount > 2) {
+				maxCount = 2;
+			}
+		}
+		int count = minCount < maxCount ? ModMathHelper.randRange(minCount, maxCount, this.rand) : maxCount;
+		if (count > 0) {
+			this.entityDropItem(new ItemStack(ModItems.SILK_FIBER, count), 0.0F);
+		}
 	}
 
 	@Override

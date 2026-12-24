@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=top": {
+      "model": "betterendforge:umbralith_brick_slab_top"
+    },
+    "half=bottom": {
+      "model": "betterendforge:umbralith_brick_slab"
+    }
+  }
+}

@@ -19,15 +19,30 @@ public final class EndParticles
 
 	public static void spawn(EndParticleType type, World world, double x, double y, double z)
 	{
+		spawn(type, world, x, y, z, 0.0D, 0.0D, 0.0D);
+	}
+
+	public static void spawn(EndParticleType type, World world, double x, double y, double z, double vx, double vy, double vz)
+	{
 		if (world == null || !world.isRemote)
 		{
 			return;
 		}
-		Particle particle = create(type, world, x, y, z);
+		Particle particle = create(type, world, x, y, z, vx, vy, vz);
 		if (particle != null)
 		{
 			Minecraft.getMinecraft().effectRenderer.addEffect(particle);
 		}
+	}
+
+	public static void infusionMist(World world, double x, double y, double z, double vx, double vy, double vz)
+	{
+		spawn(EndParticleType.INFUSION_MIST, world, x, y, z, vx, vy, vz);
+	}
+
+	public static void infusionMistNorth(World world, double x, double y, double z, double vx, double vy, double vz)
+	{
+		spawn(EndParticleType.INFUSION_MIST_NORTH, world, x, y, z, vx, vy, vz);
 	}
 
 	public static void tenaneaPetal(World world, double x, double y, double z)
@@ -50,7 +65,7 @@ public final class EndParticles
 		spawn(EndParticleType.PORTAL_SPHERE, world, x, y, z);
 	}
 
-	private static Particle create(EndParticleType type, World world, double x, double y, double z)
+	private static Particle create(EndParticleType type, World world, double x, double y, double z, double vx, double vy, double vz)
 	{
 		switch (type)
 		{
@@ -76,6 +91,10 @@ public final class EndParticles
 				return new SmaragdantParticle(world, x, y, z);
 			case BLACK_SPORE:
 				return new BlackSporeParticle(world, x, y, z);
+			case INFUSION_MIST:
+				return new InfusionMistParticle(world, x, y, z, vx, vy, vz, ParticleSprites.INFUSION_MIST, InfusionMistParticle.DEFAULT_RGB);
+			case INFUSION_MIST_NORTH:
+				return new InfusionMistParticle(world, x, y, z, vx, vy, vz, ParticleSprites.INFUSION_MIST, InfusionMistParticle.NORTH_RGB);
 			default:
 				return null;
 		}

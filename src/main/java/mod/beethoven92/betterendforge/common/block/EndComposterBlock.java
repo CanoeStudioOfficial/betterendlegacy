@@ -1,10 +1,13 @@
 package mod.beethoven92.betterendforge.common.block;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 
 import javax.annotation.Nullable;
 
+import mod.beethoven92.betterendforge.BetterEnd;
 import mod.beethoven92.betterendforge.common.tileentity.EndComposterTileEntity;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBush;
@@ -233,6 +236,51 @@ public class EndComposterBlock extends Block
 		}
 	}
 
+	private static final Map<String, Float> END_COMPOST = new HashMap<>();
+
+	private static void addCompost(float chance, String... names)
+	{
+		for (String name : names)
+		{
+			END_COMPOST.put(name, chance);
+		}
+	}
+
+	static
+	{
+		addCompost(1.0F,
+				"blossom_berry", "blossom_berry_jelly", "bolux_mushroom_cooked", "cave_pumpkin_pie",
+				"chorus_mushroom_cooked", "end_fish_cooked", "sweet_berry_jelly");
+		addCompost(0.85F, "shadow_berry_cooked", "shadow_berry_jelly");
+		addCompost(0.65F,
+				"amaranita_lantern", "blue_vine_lantern", "glowing_pillar_luminophor",
+				"mossy_glowshroom_hymenophore", "umbrella_cluster_juice");
+		addCompost(0.3F,
+				"amaranita_fur", "amber_root_raw", "blue_vine_fur", "cave_bush", "chorus_mushroom_raw",
+				"dragon_tree_leaves", "glowing_pillar_leaves", "helix_tree_leaves", "lacugrove_leaves",
+				"lucernia_leaves", "lucernia_outer_leaves", "mossy_glowshroom_fur", "pythadendron_leaves",
+				"shadow_berry_raw", "tenanea_leaves", "tenanea_outer_leaves", "umbrella_tree_membrane");
+		addCompost(0.1F,
+				"aeridium", "amber_grass", "amber_root_seed", "aurant_polypore", "blooming_cooksonia",
+				"blossom_berry_seed", "blue_vine", "blue_vine_seed", "bolux_mushroom", "bubble_coral",
+				"bulb_moss", "bulb_vine", "bulb_vine_seed", "bushy_grass", "cave_grass", "cave_pumpkin_seed",
+				"charnia_cyan", "charnia_green", "charnia_light_blue", "charnia_orange", "charnia_purple",
+				"charnia_red", "chorus_grass", "chorus_mushroom_seed", "clawfern", "creeping_moss",
+				"crystal_grass", "crystal_moss_cover", "cyan_moss", "dense_vine", "dragon_tree_sapling",
+				"end_fish_raw", "end_lily", "end_lily_seed", "end_lotus_flower", "end_lotus_leaf",
+				"end_lotus_seed", "filalux", "filalux_wings", "flamaea", "flammalix", "fracturn", "globulagus",
+				"glowing_pillar_roots", "glowing_pillar_seed", "helix_tree_sapling", "hydralux",
+				"hydralux_petal_block", "hydralux_sapling", "inflexia", "jungle_fern", "jungle_grass",
+				"jungle_vine", "lacugrove_sapling", "lamellarium", "lanceleaf", "lanceleaf_seed",
+				"large_amaranita_mushroom", "lucernia_sapling", "lumecorn_seed", "lutebus", "magnula",
+				"mossy_glowshroom_sapling", "murkweed", "needlegrass", "orango", "pond_anemone",
+				"purple_polypore", "pythadendron_sapling", "rubinea", "ruscus", "salteago", "shadow_berry",
+				"shadow_plant", "small_amaranita_mushroom", "small_jellyshroom", "tail_moss",
+				"tenanea_flowers", "tenanea_sapling", "tube_worm", "twisted_moss", "twisted_umbrella_moss",
+				"twisted_umbrella_moss_tall", "twisted_vine", "umbrella_moss", "umbrella_moss_tall",
+				"umbrella_tree_sapling", "vaiolush_fern");
+	}
+
 	public static float chanceFor(ItemStack stack)
 	{
 		if (stack.isEmpty())
@@ -257,6 +305,11 @@ public class EndComposterBlock extends Block
 				|| item == Items.PUMPKIN_SEEDS || item == Items.POISONOUS_POTATO || item == Items.BOWL)
 		{
 			return 0.3F;
+		}
+		if (item.getRegistryName() != null && BetterEnd.MOD_ID.equals(item.getRegistryName().getNamespace()))
+		{
+			Float chance = END_COMPOST.get(item.getRegistryName().getPath());
+			return chance == null ? 0.0F : chance;
 		}
 		if (item instanceof ItemBlock)
 		{

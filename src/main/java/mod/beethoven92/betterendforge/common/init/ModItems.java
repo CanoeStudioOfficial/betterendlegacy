@@ -6,6 +6,8 @@ import java.util.function.Supplier;
 import com.canoestudio.retrofuturetrickytrials.spear.SpearTier;
 
 import mod.beethoven92.betterendforge.BetterEnd;
+import mod.beethoven92.betterendforge.common.block.material.ColoredMaterial;
+import mod.beethoven92.betterendforge.common.block.material.StoneMaterial;
 import mod.beethoven92.betterendforge.common.entity.CubozoaEntity;
 import mod.beethoven92.betterendforge.common.entity.EndFishEntity;
 import mod.beethoven92.betterendforge.common.item.*;
@@ -74,17 +76,17 @@ public class ModItems
 	public final static Item LUMECORN_ROD = registerItem("lumecorn_rod", () -> new Item().setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	
 	// ARMOR ITEMS
-	public static final Item AETERNIUM_HELMET = registerItem("aeternium_helmet", () -> new ItemArmor(ModArmorMaterial.AETERNIUM, 0, EntityEquipmentSlot.HEAD).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
-	public static final Item AETERNIUM_CHESTPLATE = registerItem("aeternium_chestplate", () -> new ItemArmor(ModArmorMaterial.AETERNIUM, 0, EntityEquipmentSlot.CHEST).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
-	public static final Item AETERNIUM_LEGGINGS = registerItem("aeternium_leggings", () -> new ItemArmor(ModArmorMaterial.AETERNIUM, 0, EntityEquipmentSlot.LEGS).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
-	public static final Item AETERNIUM_BOOTS = registerItem("aeternium_boots", () -> new ItemArmor(ModArmorMaterial.AETERNIUM, 0, EntityEquipmentSlot.FEET).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public static final Item AETERNIUM_HELMET = registerItem("aeternium_helmet", () -> new ModArmorMaterial.ArmorItem(ModArmorMaterial.AETERNIUM, 0, EntityEquipmentSlot.HEAD, ModArmorMaterial.getKnockbackResistance(ModArmorMaterial.AETERNIUM)).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public static final Item AETERNIUM_CHESTPLATE = registerItem("aeternium_chestplate", () -> new ModArmorMaterial.ArmorItem(ModArmorMaterial.AETERNIUM, 0, EntityEquipmentSlot.CHEST, ModArmorMaterial.getKnockbackResistance(ModArmorMaterial.AETERNIUM)).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public static final Item AETERNIUM_LEGGINGS = registerItem("aeternium_leggings", () -> new ModArmorMaterial.ArmorItem(ModArmorMaterial.AETERNIUM, 0, EntityEquipmentSlot.LEGS, ModArmorMaterial.getKnockbackResistance(ModArmorMaterial.AETERNIUM)).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public static final Item AETERNIUM_BOOTS = registerItem("aeternium_boots", () -> new ModArmorMaterial.ArmorItem(ModArmorMaterial.AETERNIUM, 0, EntityEquipmentSlot.FEET, ModArmorMaterial.getKnockbackResistance(ModArmorMaterial.AETERNIUM)).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public static final Item CRYSTALITE_HELMET = registerItem("crystalite_helmet", () -> new CrystaliteArmor(ModArmorMaterial.CRYSTALITE,0, EntityEquipmentSlot.HEAD).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public static final Item CRYSTALITE_CHESTPLATE = registerItem("crystalite_chestplate", () -> new CrystaliteArmor(ModArmorMaterial.CRYSTALITE,0, EntityEquipmentSlot.CHEST).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public static final Item CRYSTALITE_LEGGINGS = registerItem("crystalite_leggings", () -> new CrystaliteArmor(ModArmorMaterial.CRYSTALITE,0, EntityEquipmentSlot.LEGS).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public static final Item CRYSTALITE_BOOTS = registerItem("crystalite_boots", () -> new CrystaliteArmor(ModArmorMaterial.CRYSTALITE,0, EntityEquipmentSlot.FEET).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 
-	public static final Item ARMORED_ELYTRA = registerItem("armored_elytra", () -> new CustomElytraItem(ModArmorMaterial.AETERNIUM, 0, EntityEquipmentSlot.CHEST).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
-	public static final Item CRYSTAL_ELYTRA = registerItem("crystal_elytra", () -> new CustomElytraItem(ModArmorMaterial.CRYSTALITE, 0, EntityEquipmentSlot.CHEST).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public static final Item ARMORED_ELYTRA = registerItem("elytra_armored", () -> new CustomElytraItem(ModArmorMaterial.AETERNIUM_ELYTRA, 0, EntityEquipmentSlot.CHEST, 900, 0.97F).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public static final Item CRYSTAL_ELYTRA = registerItem("elytra_crystalite", () -> new CustomElytraItem(ModArmorMaterial.CRYSTALITE_ELYTRA, 0, EntityEquipmentSlot.CHEST, 650, 1.0F).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 
 	// TOOL ITEMS
 	public static final Item AETERNIUM_SWORD = registerItem("aeternium_sword", () -> new ItemSword(ModItemTier.AETERNIUM).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
@@ -101,9 +103,9 @@ public class ModItems
 	public static final Item GOLDEN_HAMMER = registerItem("golden_hammer", () -> new HammerItem(Item.ToolMaterial.GOLD, 4.5F, -3.4F, 0.3D).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public static final Item DIAMOND_HAMMER = registerItem("diamond_hammer", () -> new HammerItem(Item.ToolMaterial.DIAMOND, 5.5F, -3.1F, 0.2D).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public static final Item NETHERITE_HAMMER = registerItem("netherite_hammer", () -> new HammerItem(ModItemTier.NETHERITE, 5.0F, -3.0F, 0.2D).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
-	public static final Item THALLASIUM_SPEAR = registerItem("thallasium_spear", () -> new SpearItem(SpearTier.IRON, () -> ModBlocks.THALLASIUM.ingot, ModItemTier.THALLASIUM.getMaxUses(), ModItemTier.THALLASIUM.getEnchantability()).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
-	public static final Item TERMINITE_SPEAR = registerItem("terminite_spear", () -> new SpearItem(SpearTier.DIAMOND, () -> ModBlocks.TERMINITE.ingot, ModItemTier.TERMINITE.getMaxUses(), ModItemTier.TERMINITE.getEnchantability()).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
-	public static final Item AETERNIUM_SPEAR = registerItem("aeternium_spear", () -> new SpearItem(SpearTier.NETHERITE, () -> ModItems.AETERNIUM_INGOT, ModItemTier.AETERNIUM.getMaxUses(), ModItemTier.AETERNIUM.getEnchantability()).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public static final Item THALLASIUM_SPEAR = registerItem("thallasium_spear", () -> new SpearItem(SpearTier.IRON, () -> ModItems.THALLASIUM_FORGED_PLATE, ModItemTier.THALLASIUM.getMaxUses(), ModItemTier.THALLASIUM.getEnchantability()).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public static final Item TERMINITE_SPEAR = registerItem("terminite_spear", () -> new SpearItem(SpearTier.DIAMOND, () -> ModItems.TERMINITE_FORGED_PLATE, ModItemTier.TERMINITE.getMaxUses(), ModItemTier.TERMINITE.getEnchantability()).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public static final Item AETERNIUM_SPEAR = registerItem("aeternium_spear", () -> new SpearItem(SpearTier.NETHERITE, () -> ModItems.AETERNIUM_FORGED_PLATE, ModItemTier.AETERNIUM.getMaxUses(), ModItemTier.AETERNIUM.getEnchantability()).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	
 	// SMITHING TEMPLATES
 	public final static Item LEATHER_HANDLE_ATTACHMENT_SMITHING_TEMPLATE = registerItem("leather_handle_attachment_smithing_template", () -> new SmithingTemplateItem("leather_handle_attachment").setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
@@ -132,9 +134,9 @@ public class ModItems
 	public final static Item SHADOW_BERRY_COOKED = registerItem("shadow_berry_cooked", () -> new ItemFood(6, 0.7f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item END_FISH_RAW = registerItem("end_fish_raw", () -> new ItemFood(2, 0.1f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item END_FISH_COOKED = registerItem("end_fish_cooked", () -> new ItemFood(6, 0.8f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
-	public final static Item SWEET_BERRY_JELLY = registerItem("sweet_berry_jelly", () -> new ItemFood(3, 0.75f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item SWEET_BERRY_JELLY = registerItem("sweet_berry_jelly", () -> new ItemFood(8, 0.7f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item BLOSSOM_BERRY_JELLY = registerItem("blossom_berry_jelly", () -> new ItemFood(8, 0.7f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
-	public final static Item SHADOW_BERRY_JELLY = registerItem("shadow_berry_jelly", () -> new ItemFood(4, 0.75f, false).setPotionEffect(new PotionEffect(Potion.getPotionById(16), 400),1).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+	public final static Item SHADOW_BERRY_JELLY = registerItem("shadow_berry_jelly", () -> new ItemFood(6, 0.8f, false).setPotionEffect(new PotionEffect(Potion.getPotionById(16), 400),1).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item BLOSSOM_BERRY = registerItem("blossom_berry", () -> new ItemFood(4, 0.3f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item AMBER_ROOT_RAW = registerItem("amber_root_raw", () -> new ItemFood(2, 0.8f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 	public final static Item CHORUS_MUSHROOM_RAW = registerItem("chorus_mushroom_raw", () -> new ItemFood(3, 0.5f, false).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
@@ -148,7 +150,7 @@ public class ModItems
 	// MISC ITEMS
 	public final static Item BUCKET_END_FISH = registerItem("bucket_end_fish", () -> new FishBucketItem<>(EndFishEntity.class).setCreativeTab(ModCreativeTabs.CREATIVE_TAB).setMaxStackSize(1));
 	public final static Item BUCKET_CUBOZOA = registerItem("bucket_cubozoa", () -> new FishBucketItem<>(CubozoaEntity.class).setCreativeTab(ModCreativeTabs.CREATIVE_TAB).setMaxStackSize(1));
-	//public final static Item GUIDE_BOOK = registerItem("guidebook", () -> new GuideBookItem().setCreativeTab(ModCreativeTabs.CREATIVE_TAB).setMaxStackSize(1));
+	public final static Item GUIDE_BOOK = registerItem("guidebook", () -> new GuideBookItem().setCreativeTab(ModCreativeTabs.CREATIVE_TAB).setMaxStackSize(1));
 
 	
 	public static Item AETERNIUM_ANVIL;
@@ -189,7 +191,78 @@ public class ModItems
 	{
 		// ModBlocks 与 ModItems 存在静态初始化循环，字段初始化阶段取到的 ModBlocks.AETERNIUM_ANVIL 还是 null，延后到注册事件里创建
 		AETERNIUM_ANVIL = registerItem("aeternium_anvil", () -> new EndAnvilItem(ModBlocks.AETERNIUM_ANVIL).setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
+		setupRepairMaterials();
 		evt.getRegistry().registerAll(ITEMS.toArray(new Item[0]));
+	}
+
+	private static void setupRepairMaterials()
+	{
+		ModItemTier.THALLASIUM.setRepairItem(new ItemStack(THALLASIUM_FORGED_PLATE));
+		ModItemTier.TERMINITE.setRepairItem(new ItemStack(TERMINITE_FORGED_PLATE));
+		ModItemTier.AETERNIUM.setRepairItem(new ItemStack(AETERNIUM_FORGED_PLATE));
+		ModArmorMaterial.THALLASIUM.setRepairItem(new ItemStack(THALLASIUM_FORGED_PLATE));
+		ModArmorMaterial.TERMINITE.setRepairItem(new ItemStack(TERMINITE_FORGED_PLATE));
+		ModArmorMaterial.AETERNIUM.setRepairItem(new ItemStack(AETERNIUM_FORGED_PLATE));
+		ModArmorMaterial.AETERNIUM_ELYTRA.setRepairItem(new ItemStack(AETERNIUM_FORGED_PLATE));
+		ModArmorMaterial.CRYSTALITE.setRepairItem(new ItemStack(ENCHANTED_MEMBRANE));
+		ModArmorMaterial.CRYSTALITE_ELYTRA.setRepairItem(new ItemStack(ENCHANTED_MEMBRANE));
+	}
+
+	@SubscribeEvent
+	public static void onMissingMappings(RegistryEvent.MissingMappings<Item> event)
+	{
+		ColoredMaterial[] coloredMaterials = new ColoredMaterial[] {
+				ModBlocks.HYDRALUX_PETAL_BLOCK_COLORED, ModBlocks.IRON_BULB_LANTERN_COLORED,
+				ModBlocks.THALLASIUM.bulb_lantern_colored, ModBlocks.TERMINITE.bulb_lantern_colored
+		};
+		for (RegistryEvent.MissingMappings.Mapping<Item> mapping : event.getAllMappings()) {
+			if (!BetterEnd.MOD_ID.equals(mapping.key.getNamespace())) continue;
+			String path = mapping.key.getPath();
+			switch (path) {
+				case "armored_elytra":
+					mapping.remap(ARMORED_ELYTRA);
+					continue;
+				case "crystal_elytra":
+					mapping.remap(CRYSTAL_ELYTRA);
+					continue;
+				case "purpur_lantern":
+					mapping.remap(Item.getItemFromBlock(ModBlocks.PURPUR_LANTERN));
+					continue;
+				case "purpur_pedestal":
+					mapping.remap(Item.getItemFromBlock(ModBlocks.PURPUR_PEDESTAL));
+					continue;
+				case "ivis_vine":
+					mapping.ignore();
+					continue;
+			}
+			boolean handled = false;
+			for (StoneMaterial material : ModBlocks.getStoneMaterials()) {
+				if (path.equals(material.name + "_bricks")) {
+					mapping.remap(Item.getItemFromBlock(material.bricks));
+					handled = true;
+				} else if (path.equals(material.name + "_bricks_stairs")) {
+					mapping.remap(Item.getItemFromBlock(material.brick_stairs));
+					handled = true;
+				} else if (path.equals(material.name + "_bricks_slab")) {
+					mapping.remap(Item.getItemFromBlock(material.brick_slab));
+					handled = true;
+				} else if (path.equals(material.name + "_bricks_wall")) {
+					mapping.remap(Item.getItemFromBlock(material.brick_wall));
+					handled = true;
+				}
+				if (handled) break;
+			}
+			if (handled) continue;
+			if (path.endsWith("_silver")) {
+				String base = path.substring(0, path.length() - "_silver".length());
+				for (ColoredMaterial material : coloredMaterials) {
+					if (material.name.equals(base)) {
+						mapping.remap(Item.getItemFromBlock(material.getByColor(EnumDyeColor.SILVER)));
+						break;
+					}
+				}
+			}
+		}
 	}
 
 	@SubscribeEvent

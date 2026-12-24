@@ -29,7 +29,8 @@ public class ColoredMaterial
 
 		for (EnumDyeColor color: EnumDyeColor.values())
 		{
-			String coloredName = name + "_" + color.getName();
+			String colorName = color == EnumDyeColor.SILVER ? "light_gray" : color.getName();
+			String coloredName = name + "_" + colorName;
 
 			Block block = source.get().createFromColor(color);
 			ModBlocks.registerBlockWithDefaultItem(coloredName, ()->block);

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=top": {
+      "model": "betterendforge:flavolite_brick_slab_top"
+    },
+    "half=bottom": {
+      "model": "betterendforge:flavolite_brick_slab"
+    }
+  }
+}

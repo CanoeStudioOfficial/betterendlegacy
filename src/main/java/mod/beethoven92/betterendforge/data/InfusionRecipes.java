@@ -148,7 +148,7 @@ public class InfusionRecipes {
 				addCatalyst(4, Items.FEATHER).
 				addCatalyst(6, Items.FEATHER).
 				addCatalyst(0, ModItems.AMBER_GEM).
-				build(consumer, rl("crystal_elytra"));
+				build(consumer, rl("crystalite_elytra"));
 
 		InfusionRecipe.Builder.create().
 				setInput(ModBlocks.TERMINITE.leggings).
@@ -781,6 +781,21 @@ public class InfusionRecipes {
 			.setTime(500)
 			.build(consumer, rl("swift_sneak_book"));
 		}
+
+		InfusionRecipe.Builder.create()
+		.setInput(Items.BOOK)
+		.setOutput(enchBook(ModEnchantments.END_VEIL, 1))
+		.addCatalyst(0, ModItems.ENCHANTED_PETAL)
+		.addCatalyst(2, ModItems.ENDER_DUST)
+		.addCatalyst(4, ModItems.ENDER_SHARD)
+		.addCatalyst(6, ModItems.ENDER_DUST)
+		.addCatalyst(1, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+		.addCatalyst(3, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+		.addCatalyst(5, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+		.addCatalyst(7, Items.DYE, EnumDyeColor.BLUE.getDyeDamage())
+		.setGroup("enchantment")
+		.setTime(300)
+		.build(consumer, rl("end_veil_book"));
 
 		if (echoShard != null)
 		{

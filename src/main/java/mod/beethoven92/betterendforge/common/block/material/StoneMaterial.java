@@ -80,13 +80,13 @@ public class StoneMaterial
 		lantern = ModBlocks.registerBlockWithDefaultItem(name + "_lantern", 
 				() -> new ModLanternBlock().setHardness(3.0F).setResistance(9.0F).setLightLevel(1));
 		
-		bricks = ModBlocks.registerBlockWithDefaultItem(name + "_bricks", 
+		bricks = ModBlocks.registerBlockWithDefaultItem(name + "_brick", 
 				() -> new Block(Material.ROCK).setHardness(3.0F).setResistance(9.0F));
-		brick_stairs = ModBlocks.registerBlockWithDefaultItem(name + "_bricks_stairs", 
+		brick_stairs = ModBlocks.registerBlockWithDefaultItem(name + "_brick_stairs", 
 				() -> new CustomBlockStairs(bricks.getDefaultState()).setHardness(3.0F).setResistance(9.0F));
-		brick_slab = ModBlocks.registerBlockWithDefaultItem(name + "_bricks_slab",
+		brick_slab = ModBlocks.registerBlockWithDefaultItem(name + "_brick_slab",
 				() -> new CustomBlockSlab(Material.ROCK).setHardness(3.0F).setResistance(9.0F));
-		brick_wall = ModBlocks.registerBlockWithDefaultItem(name + "_bricks_wall", 
+		brick_wall = ModBlocks.registerBlockWithDefaultItem(name + "_brick_wall", 
 				() -> new BlockWall(bricks){
 					public void getSubBlocks(CreativeTabs itemIn, NonNullList<ItemStack> items)
 					{
@@ -94,8 +94,8 @@ public class StoneMaterial
 					}
 				}.setHardness(3.0F).setResistance(9.0F));
 		
-//		furnace = ModBlocks.registerBlockWithDefaultItem(name + "_furnace",
-//				() -> new EndFurnaceBlock(false).setLightLevel(0));
+		furnace = ModBlocks.registerBlockWithDefaultItem(name + "_furnace",
+				() -> new EndFurnaceBlock.Lit().setHardness(3.0F).setResistance(9.0F));
 		
 		flower_pot = ModBlocks.registerBlockWithDefaultItem(name + "_flower_pot",
 				() -> new EndFlowerPotBlock().setHardness(3.0F).setResistance(9.0F));

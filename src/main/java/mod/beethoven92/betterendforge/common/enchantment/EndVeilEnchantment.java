@@ -17,4 +17,16 @@ public class EndVeilEnchantment extends Enchantment
 	{
 		return 1;
 	}
+
+	@Override
+	public boolean isTreasureEnchantment()
+	{
+		return true;
+	}
+
+	@Override
+	public boolean canApplyAtEnchantingTable(net.minecraft.item.ItemStack stack)
+	{
+		return false;
+	}
 }

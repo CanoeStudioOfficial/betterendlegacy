@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/wall_post",
-  "textures": {
-    "wall": "betterendforge:block/sulphuric_rock_bricks"
-  }
-}

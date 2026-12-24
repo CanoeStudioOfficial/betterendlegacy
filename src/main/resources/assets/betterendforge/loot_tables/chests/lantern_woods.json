@@ -1,0 +1,184 @@
+{
+  "pools": [
+    {
+      "name": "chests/lantern_woods_pool_1",
+      "rolls": {
+        "min": 0,
+        "max": 2
+      },
+      "entries": [
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p1_e1",
+          "name": "betterendforge:music_disc_strange_and_alien"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p1_e2",
+          "name": "betterendforge:music_disc_grasping_at_stars"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p1_e3",
+          "name": "betterendforge:music_disc_endseeker"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p1_e4",
+          "name": "betterendforge:music_disc_eo_dracona"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p1_e5",
+          "name": "betterendforge:music_disc_ender_hollow"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p1_e6",
+          "name": "betterendforge:music_disc_moonlit_undercurrents"
+        }
+      ]
+    },
+    {
+      "name": "chests/lantern_woods_pool_2",
+      "rolls": {
+        "min": 4,
+        "max": 8
+      },
+      "entries": [
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p2_e1",
+          "name": "betterendforge:thallasium_ingot"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p2_e2",
+          "name": "betterendforge:thallasium_raw"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p2_e3",
+          "name": "minecraft:ender_pearl"
+        }
+      ]
+    },
+    {
+      "name": "chests/lantern_woods_pool_3",
+      "rolls": {
+        "min": 2,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p3_e1",
+          "name": "betterendforge:terminite_ingot"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p3_e2",
+          "name": "betterendforge:ender_shard"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p3_e3",
+          "name": "betterendforge:aurora_crystal"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p3_e4",
+          "name": "betterendforge:thallasium_axe"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p3_e5",
+          "name": "betterendforge:thallasium_pickaxe"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p3_e6",
+          "name": "betterendforge:thallasium_hoe"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p3_e7",
+          "name": "betterendforge:thallasium_sword"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p3_e8",
+          "name": "betterendforge:thallasium_shovel"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p3_e9",
+          "name": "minecraft:ender_eye"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p3_e10",
+          "name": "minecraft:obsidian"
+        }
+      ]
+    },
+    {
+      "name": "chests/lantern_woods_pool_4",
+      "rolls": {
+        "min": 0,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p4_e1",
+          "name": "betterendforge:flavolite_runed"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p4_e2",
+          "name": "betterendforge:aeternium_ingot"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p4_e3",
+          "name": "betterendforge:amber_gem"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p4_e4",
+          "name": "minecraft:end_crystal"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p4_e5",
+          "name": "minecraft:ghast_tear"
+        }
+      ]
+    },
+    {
+      "name": "chests/lantern_woods_pool_5",
+      "rolls": {
+        "min": 4,
+        "max": 8
+      },
+      "entries": [
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p5_e1",
+          "name": "betterendforge:lucernia_planks"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p5_e2",
+          "name": "betterendforge:lucernia_sapling"
+        },
+        {
+          "type": "item",
+          "entryName": "chests/lantern_woods_p5_e3",
+          "name": "betterendforge:bolux_mushroom"
+        }
+      ]
+    }
+  ]
+}

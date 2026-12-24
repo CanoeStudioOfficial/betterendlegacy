@@ -7,10 +7,14 @@ import java.util.Random;
 import com.google.common.collect.Maps;
 
 import mod.beethoven92.betterendforge.common.init.ModBiomes;
+import mod.beethoven92.betterendforge.common.init.ModLootTables;
 import mod.beethoven92.betterendforge.common.init.ModTags;
 import mod.beethoven92.betterendforge.common.util.StructureHelper;
 import mod.beethoven92.betterendforge.common.world.biome.BetterEndBiome;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.tileentity.TileEntityLockableLoot;
 import net.minecraft.util.Mirror;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.Rotation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -18,6 +22,7 @@ import net.minecraft.world.biome.Biome;
 import net.minecraft.world.gen.feature.WorldGenerator;
 import net.minecraft.world.gen.structure.template.PlacementSettings;
 import net.minecraft.world.gen.structure.template.Template;
+import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
 public class BiomeNBTStructures extends WorldGenerator {
 	private StructureInfo selected;
@@ -51,8 +56,58 @@ public class BiomeNBTStructures extends WorldGenerator {
 
 		BlockPos offsetPos = pos.add(0, getYOffset(structure, world, pos, random), 0);
 		structure.addBlocksToWorld(world, offsetPos, settings);
+		applyChestLoot(world, structure, offsetPos, settings, random);
 
 		return true;
+	}
+
+	private void applyChestLoot(World world, Template structure, BlockPos offsetPos, PlacementSettings settings, Random random) {
+		BlockPos size = structure.getSize();
+		BlockPos c1 = Template.transformedBlockPos(settings, BlockPos.ORIGIN).add(offsetPos);
+		BlockPos c2 = Template.transformedBlockPos(settings, new BlockPos(size.getX() - 1, size.getY() - 1, size.getZ() - 1)).add(offsetPos);
+		int minX = Math.min(c1.getX(), c2.getX());
+		int minY = Math.min(c1.getY(), c2.getY());
+		int minZ = Math.min(c1.getZ(), c2.getZ());
+		int maxX = Math.max(c1.getX(), c2.getX());
+		int maxY = Math.max(c1.getY(), c2.getY());
+		int maxZ = Math.max(c1.getZ(), c2.getZ());
+		for (int x = minX; x <= maxX; x++) {
+			for (int y = minY; y <= maxY; y++) {
+				for (int z = minZ; z <= maxZ; z++) {
+					BlockPos chestPos = new BlockPos(x, y, z);
+					if (!world.isBlockLoaded(chestPos)) {
+						continue;
+					}
+					TileEntity tile = world.getTileEntity(chestPos);
+					if (tile instanceof TileEntityLockableLoot) {
+						TileEntityLockableLoot loot = (TileEntityLockableLoot) tile;
+						if (loot.getLootTable() == null) {
+							loot.setLootTable(getBiomeLootTable(world.getBiome(chestPos)), random.nextLong());
+							tile.markDirty();
+						}
+					}
+				}
+			}
+		}
+	}
+
+	private ResourceLocation getBiomeLootTable(Biome biome) {
+		ResourceLocation id = ForgeRegistries.BIOMES.getKey(biome);
+		String path = id == null ? "" : id.getPath();
+		switch (path) {
+			case "foggy_mushroomland":
+				return ModLootTables.CHESTS_FOGGY_MUSHROOMLAND;
+			case "chorus_forest":
+				return ModLootTables.CHESTS_CHORUS_FOREST;
+			case "shadow_forest":
+				return ModLootTables.CHESTS_SHADOW_FOREST;
+			case "lantern_woods":
+				return ModLootTables.CHESTS_LANTERN_WOODS;
+			case "umbrella_jungle":
+				return ModLootTables.CHESTS_UMBRELLA_JUNGLE;
+			default:
+				return ModLootTables.CHESTS_COMMON;
+		}
 	}
 
 	protected Template getStructure(World world, BlockPos pos, Random random) {

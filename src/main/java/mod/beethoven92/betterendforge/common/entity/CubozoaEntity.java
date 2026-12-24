@@ -106,6 +106,14 @@ public class CubozoaEntity extends EntityWaterMob {
 		return this.height * 0.5F;
 	}
 
+	@Override
+	protected void dropLoot(boolean wasRecentlyHit, int lootingModifier, DamageSource source) {
+		int count = this.rand.nextInt(3);
+		if (count > 0) {
+			this.entityDropItem(new ItemStack(ModItems.GELATINE, count), 0.0F);
+		}
+	}
+
 //	@Override
 //	protected ItemStack getFishBucket() {
 //		ItemStack bucket = new ItemStack(ModItems.BUCKET_CUBOZOA);

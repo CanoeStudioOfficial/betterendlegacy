@@ -161,7 +161,7 @@ public class WoodenMaterial
 				}.setHardness(2.0F)).invokeSetSoundType(SoundType.WOOD));
 		ModItems.ITEMS.add(new ItemBlock(chest).setRegistryName(chest.getRegistryName()));
 
-		sign_standing = ModBlocks.registerBlock(name + "_sign_standing",
+		sign_standing = ModBlocks.registerBlock(name + "_sign",
 				() ->((BlockAccessor) new BlockStandingSign() {
 					@Override
 					public TileEntity createTileEntity(World world, IBlockState state) {
@@ -169,7 +169,7 @@ public class WoodenMaterial
 					}
 				}.setHardness(2.0F)).invokeSetSoundType(SoundType.WOOD));
 
-		sign_wall = ModBlocks.registerBlock(name + "_sign_wall",
+		sign_wall = ModBlocks.registerBlock(name + "_wall_sign",
 				() -> ((BlockAccessor)new BlockWallSign() {
 					@Override
 					public TileEntity createTileEntity(World world, IBlockState state) {

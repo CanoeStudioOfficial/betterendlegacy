@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=top": {
+      "model": "betterendforge:sulphuric_rock_brick_slab_top"
+    },
+    "half=bottom": {
+      "model": "betterendforge:sulphuric_rock_brick_slab"
+    }
+  }
+}

@@ -18,6 +18,7 @@ public class MusicRegister {
         EnumHelperClient.addMusicType("MUSIC_DARK", ModSoundEvents.MUSIC_DARK, 6000, 24000);
         EnumHelperClient.addMusicType("MUSIC_OPENSPACE", ModSoundEvents.MUSIC_OPENSPACE, 6000, 24000);
         EnumHelperClient.addMusicType("MUSIC_CAVES", ModSoundEvents.MUSIC_CAVES, 6000, 24000);
+        EnumHelperClient.addMusicType("MUSIC_ENDER_HOLLOW", ModSoundEvents.MUSIC_ENDER_HOLLOW, 6000, 24000);
         EnumHelperClient.addMusicType("MUSIC_UMBRA_VALLEY", ModSoundEvents.AMBIENT_UMBRA_VALLEY, 6000, 24000);
     }
 }

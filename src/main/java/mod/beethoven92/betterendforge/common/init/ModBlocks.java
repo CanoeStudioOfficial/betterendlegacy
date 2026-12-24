@@ -405,7 +405,7 @@ public class ModBlocks {
     public static final Block DIORITE_LANTERN = registerBlockWithDefaultItem("diorite_lantern", () -> new ModLanternBlock().setLightLevel(1));
     public static final Block GRANITE_LANTERN = registerBlockWithDefaultItem("granite_lantern", () -> new ModLanternBlock().setLightLevel(1));
     public static final Block QUARTZ_LANTERN = registerBlockWithDefaultItem("quartz_lantern", () -> new ModLanternBlock().setLightLevel(1));
-    public static final Block PURPUR_LANTERN = registerBlockWithDefaultItem("purpur_lantern", () -> new ModLanternBlock().setLightLevel(1));
+    public static final Block PURPUR_LANTERN = registerBlockWithDefaultItem("purple_lantern", () -> new ModLanternBlock().setLightLevel(1));
     public static final Block END_STONE_LANTERN = registerBlockWithDefaultItem("end_stone_lantern", () -> new ModLanternBlock().setLightLevel(1));
     public static final Block BLACKSTONE_LANTERN = registerBlockWithDefaultItem("blackstone_lantern", () -> new ModLanternBlock().setLightLevel(1));
 
@@ -482,7 +482,7 @@ public class ModBlocks {
 
     public static final Block QUARTZ_PEDESTAL = registerBlockWithDefaultItem("quartz_pedestal", () -> new PedestalBlock());
 
-    public static final Block PURPUR_PEDESTAL = registerBlockWithDefaultItem("purpur_pedestal", () -> new PedestalBlock());
+    public static final Block PURPUR_PEDESTAL = registerBlockWithDefaultItem("purple_pedestal", () -> new PedestalBlock());
 
     public static final Block ANDESITE_PEDESTAL = registerBlockWithDefaultItem("andesite_pedestal", () -> new PedestalBlock());
 
@@ -752,7 +752,7 @@ public class ModBlocks {
 
             setTickRandomly(true));
 
-    public static final Block LANCELEAF = registerBlock("lanceleaf", () -> new LanceleafBlock(Material.PLANTS).setHardness(0).setResistance(0)
+    public static final Block LANCELEAF = registerBlockWithDefaultItem("lanceleaf", () -> new LanceleafBlock(Material.PLANTS).setHardness(0).setResistance(0)
 
     );
 
@@ -929,9 +929,6 @@ public class ModBlocks {
 
     public static final Block MAGNULA = registerBlockWithDefaultItem("magnula", () -> new EndVineBlock(Material.PLANTS).setHardness(0).setResistance(0));
 
-    // 26.3 里只有贴图/模型/语言资源，没有任何方块或世界生成代码（孤儿资源），此处按同类悬挂藤本还原
-    public static final Block IVIS_VINE = registerBlockWithDefaultItem("ivis_vine", () -> new EndVineBlock(Material.PLANTS).setHardness(0).setResistance(0));
-
     // TREES
     public static final Block MOSSY_GLOWSHROOM_SAPLING = registerBlockWithDefaultItem("mossy_glowshroom_sapling", () -> new MossyGlowshroomSaplingBlock().setHardness(0).setResistance(0).setLightLevel(7f/15f).setTickRandomly(true));
 
@@ -1082,8 +1079,7 @@ public class ModBlocks {
         }
     }.setHardness(4F).setResistance(100F));
 
-    public static final Block END_STONE_FURNACE = registerBlockWithDefaultItem("end_stone_furnace", () -> new EndFurnaceBlock(false).setHardness(3.0F).setResistance(15.0F));
-    public static final Block END_STONE_FURNACE_LIT = registerBlock("end_stone_furnace_lit", () -> new EndFurnaceBlock(true).setHardness(3.0F).setResistance(15.0F));
+    public static final Block END_STONE_FURNACE = registerBlockWithDefaultItem("end_stone_furnace", () -> new EndFurnaceBlock.Lit().setHardness(3.0F).setResistance(15.0F));
 
     // MISC
     public static final Block AETERNIUM_ANVIL = registerBlock("aeternium_anvil", () -> new AeterniumAnvil().setHardness(5.0F).setResistance(1200.0F));
@@ -1265,7 +1261,7 @@ public class ModBlocks {
     {
         @Override
         public int getItemBurnTime(ItemStack itemStack) {
-            return 14400;
+            return 16000;
         }
     }.setCreativeTab(ModCreativeTabs.CREATIVE_TAB));
 
@@ -1360,6 +1356,70 @@ public class ModBlocks {
             } catch (Exception e) {
                 System.out.println(block.getRegistryName());
                 e.printStackTrace();
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onMissingMappings(RegistryEvent.MissingMappings<Block> event) {
+        ColoredMaterial[] coloredMaterials = new ColoredMaterial[] {
+                HYDRALUX_PETAL_BLOCK_COLORED, IRON_BULB_LANTERN_COLORED,
+                THALLASIUM.bulb_lantern_colored, TERMINITE.bulb_lantern_colored
+        };
+        for (RegistryEvent.MissingMappings.Mapping<Block> mapping : event.getAllMappings()) {
+            if (!BetterEnd.MOD_ID.equals(mapping.key.getNamespace())) continue;
+            String path = mapping.key.getPath();
+            switch (path) {
+                case "purpur_lantern":
+                    mapping.remap(PURPUR_LANTERN);
+                    continue;
+                case "purpur_pedestal":
+                    mapping.remap(PURPUR_PEDESTAL);
+                    continue;
+                case "end_stone_furnace_lit":
+                    mapping.remap(END_STONE_FURNACE);
+                    continue;
+                case "ivis_vine":
+                    mapping.ignore();
+                    continue;
+            }
+            boolean handled = false;
+            for (StoneMaterial material : getStoneMaterials()) {
+                if (path.equals(material.name + "_bricks")) {
+                    mapping.remap(material.bricks);
+                    handled = true;
+                } else if (path.equals(material.name + "_bricks_stairs")) {
+                    mapping.remap(material.brick_stairs);
+                    handled = true;
+                } else if (path.equals(material.name + "_bricks_slab")) {
+                    mapping.remap(material.brick_slab);
+                    handled = true;
+                } else if (path.equals(material.name + "_bricks_wall")) {
+                    mapping.remap(material.brick_wall);
+                    handled = true;
+                }
+                if (handled) break;
+            }
+            if (handled) continue;
+            for (WoodenMaterial material : getWoodenMaterials()) {
+                if (path.equals(material.name + "_sign_standing")) {
+                    mapping.remap(material.sign_standing);
+                    handled = true;
+                } else if (path.equals(material.name + "_sign_wall")) {
+                    mapping.remap(material.sign_wall);
+                    handled = true;
+                }
+                if (handled) break;
+            }
+            if (handled) continue;
+            if (path.endsWith("_silver")) {
+                String base = path.substring(0, path.length() - "_silver".length());
+                for (ColoredMaterial material : coloredMaterials) {
+                    if (material.name.equals(base)) {
+                        mapping.remap(material.getByColor(EnumDyeColor.SILVER));
+                        break;
+                    }
+                }
             }
         }
     }

@@ -7,12 +7,14 @@ import mod.beethoven92.betterendforge.common.entity.EndFishEntity;
 import mod.beethoven92.betterendforge.common.init.ModAttributes;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.init.ModItems;
+import mod.beethoven92.betterendforge.common.item.CustomElytraItem;
 import net.minecraft.block.Block;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.boss.EntityDragon;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Items;
+import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.CompressedStreamTools;
 import net.minecraft.potion.Potion;
@@ -20,9 +22,11 @@ import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.event.entity.living.LivingDestroyBlockEvent;
+import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.PotionEvent.PotionApplicableEvent;
 import net.minecraftforge.event.entity.player.AdvancementEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent;
 import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.common.Mod;
@@ -105,6 +109,29 @@ public class ForgeEvents {
 			event.getEntityPlayer().setHeldItem(EnumHand.MAIN_HAND, new ItemStack(ModItems.BUCKET_CUBOZOA));
 			event.setCancellationResult(EnumActionResult.SUCCESS);
 			event.setCanceled(true);
+		}
+	}
+
+	@SubscribeEvent
+	public static void onLivingUpdate(LivingUpdateEvent event) {
+		EntityLivingBase entity = event.getEntityLiving();
+		if (entity.isElytraFlying()) {
+			ItemStack chest = entity.getItemStackFromSlot(EntityEquipmentSlot.CHEST);
+			if (chest.getItem() instanceof CustomElytraItem) {
+				float factor = ((CustomElytraItem) chest.getItem()).getMovementFactor();
+				if (factor != 1.0F) {
+					entity.motionX *= factor;
+					entity.motionZ *= factor;
+				}
+			}
+		}
+	}
+
+	@SubscribeEvent
+	public static void onFurnaceFuel(FurnaceFuelBurnTimeEvent event) {
+		ItemStack stack = event.getItemStack();
+		if (!stack.isEmpty() && stack.getItem() == ModBlocks.CHARCOAL_BLOCK_ITEM) {
+			event.setBurnTime(16000);
 		}
 	}
 }

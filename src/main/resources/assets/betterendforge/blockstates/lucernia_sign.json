@@ -1,6 +1,51 @@
 {
   "variants": {
-    "normal": {
+    "rotation=0": {
+      "model": "betterendforge:lucernia_sign"
+    },
+    "rotation=1": {
+      "model": "betterendforge:lucernia_sign"
+    },
+    "rotation=2": {
+      "model": "betterendforge:lucernia_sign"
+    },
+    "rotation=3": {
+      "model": "betterendforge:lucernia_sign"
+    },
+    "rotation=4": {
+      "model": "betterendforge:lucernia_sign"
+    },
+    "rotation=5": {
+      "model": "betterendforge:lucernia_sign"
+    },
+    "rotation=6": {
+      "model": "betterendforge:lucernia_sign"
+    },
+    "rotation=7": {
+      "model": "betterendforge:lucernia_sign"
+    },
+    "rotation=8": {
+      "model": "betterendforge:lucernia_sign"
+    },
+    "rotation=9": {
+      "model": "betterendforge:lucernia_sign"
+    },
+    "rotation=10": {
+      "model": "betterendforge:lucernia_sign"
+    },
+    "rotation=11": {
+      "model": "betterendforge:lucernia_sign"
+    },
+    "rotation=12": {
+      "model": "betterendforge:lucernia_sign"
+    },
+    "rotation=13": {
+      "model": "betterendforge:lucernia_sign"
+    },
+    "rotation=14": {
+      "model": "betterendforge:lucernia_sign"
+    },
+    "rotation=15": {
       "model": "betterendforge:lucernia_sign"
     }
   }

@@ -27,6 +27,8 @@ public class ModSoundEvents
 			registerSoundEvent("betterendforge.music.openspace");
 	public static final SoundEvent MUSIC_CAVES =
 			registerSoundEvent("betterendforge.music.caves");
+	public static final SoundEvent MUSIC_ENDER_HOLLOW =
+			registerSoundEvent("betterendforge.music.ender_hollow");
 
 	
 	// AMBIENT SOUNDS

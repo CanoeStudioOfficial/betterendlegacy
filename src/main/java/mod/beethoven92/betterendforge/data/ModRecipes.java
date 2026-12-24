@@ -193,9 +193,12 @@ public class ModRecipes
 
 	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.AURORA_CRYSTAL).key('#', ModItems.CRYSTAL_SHARDS).patternLine("##").patternLine("##").addCriterion("has_crystal_shard", hasItem(ModItems.CRYSTAL_SHARDS)).build(consumer);
 
-	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_LOTUS.log).key('#', ModBlocks.END_LOTUS_STEM).patternLine("##").patternLine("##").addCriterion("has_end_lotus_stem", hasItem(ModBlocks.END_LOTUS_STEM)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_LOTUS.log).key('#', ModBlocks.END_LOTUS_STEM).patternLine("##").patternLine("##").addCriterion("has_end_lotus_stem", hasItem(ModBlocks.END_LOTUS_STEM)).build(consumer, rl("end_lotus_log_from_stem"));
 
 	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_FURNACE).key('#', Blocks.END_STONE).patternLine("###").patternLine("# #").patternLine("###").setGroup("end_stone_furnaces").addCriterion("has_end_stone", hasItem(Blocks.END_STONE)).build(consumer);
+
+	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.CHARCOAL_BLOCK_ITEM).key('#', new ItemStack(Items.COAL, 1, 1)).patternLine("###").patternLine("###").patternLine("###").addCriterion("has_charcoal", hasItem(Items.COAL)).build(consumer, rl("charcoal_block"));
+	    ShapelessRecipeBuilder.shapelessRecipe(new ItemStack(Items.COAL, 9, 1)).addIngredient(ModBlocks.CHARCOAL_BLOCK_ITEM).addCriterion("has_charcoal_block", hasItem(ModBlocks.CHARCOAL_BLOCK_ITEM)).build(consumer, rl("charcoal_from_block"));
 
 	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.END_STONE_SMELTER).key('#', Blocks.END_BRICKS).key('V', Blocks.FURNACE).key('T', ModBlocks.THALLASIUM.ingot).patternLine("T#T").patternLine("V V").patternLine("T#T").addCriterion("has_end_stone_bricks", hasItem(Blocks.END_BRICKS)).build(consumer);
 
@@ -256,6 +259,7 @@ public class ModRecipes
 
 		// ITEMS
 		ShapedRecipeBuilder.shapedRecipe(Items.PAPER, 3).key('#', ModItems.END_LILY_LEAF_DRIED).patternLine("###").addCriterion("has_end_lily_leaf_dried", hasItem(ModItems.END_LILY_LEAF_DRIED)).build(consumer, rl("paper_from_end_lily_leaf_dried"));
+		ShapedRecipeBuilder.shapedRecipe(Items.SUGAR).key('#', ModItems.AMBER_ROOT_RAW).patternLine("###").addCriterion("has_amber_root_raw", hasItem(ModItems.AMBER_ROOT_RAW)).build(consumer, rl("sugar_from_root"));
 		ShapelessRecipeBuilder.shapelessRecipe(Items.STICK, 2).addIngredient(ModBlocks.NEEDLEGRASS).addCriterion("has_needlegrass", hasItem(ModBlocks.NEEDLEGRASS)).build(consumer, rl("stick_from_needlegrass"));
 		ShapelessRecipeBuilder.shapelessRecipe(ModBlocks.SHADOW_BERRY, 4).addIngredient(ModItems.SHADOW_BERRY_RAW).addCriterion("has_shadow_berry_raw", hasItem(ModItems.SHADOW_BERRY_RAW)).build(consumer, rl("shadow_berry_from_shadow_berry_raw"));
 		ShapelessRecipeBuilder.shapelessRecipe(ModItems.BLOSSOM_BERRY_JELLY).addIngredient(ModItems.GELATINE).addIngredient(Items.POTIONITEM).addIngredient(Items.SUGAR).addIngredient(ModItems.BLOSSOM_BERRY).addCriterion("has_gelatine", hasItem(ModItems.GELATINE)).build(consumer, rl("blossom_berry_jelly"));
@@ -276,7 +280,7 @@ public class ModRecipes
 	    if (tintedGlassBlock != null) {
 	        ShapedRecipeBuilder.shapedRecipe(Item.getItemFromBlock(tintedGlassBlock)).key('#', Item.getItemFromBlock(ModBlocks.SMARAGDANT_CRYSTAL_SHARD)).key('G', Blocks.GLASS).patternLine(" # ").patternLine("#G#").patternLine(" # ").addCriterion("has_smaragdant_crystal_shard", hasItem(ModBlocks.SMARAGDANT_CRYSTAL_SHARD)).build(consumer, rl("tinted_glass_from_smaragdant"));
 	    }
-	    //ShapedRecipeBuilder.shapedRecipe(ModItems.GUIDE_BOOK).key('D', ModItems.ENDER_DUST).key('B', Items.BOOK).key('C', ModItems.CRYSTAL_SHARDS).patternLine("D").patternLine("B").patternLine("C").addCriterion("has_crystal_shards", hasItem(ModItems.CRYSTAL_SHARDS)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(ModItems.GUIDE_BOOK).key('D', ModItems.ENDER_DUST).key('B', Items.BOOK).key('C', ModItems.CRYSTAL_SHARDS).patternLine("D").patternLine("B").patternLine("C").addCriterion("has_crystal_shards", hasItem(ModItems.CRYSTAL_SHARDS)).build(consumer);
 	    ShapelessRecipeBuilder.shapelessRecipe(ModItems.LEATHER_STRIPE, 3).addIngredient(Items.LEATHER).addCriterion("has_leather", hasItem(Items.LEATHER)).build(consumer, rl("leather_to_stripes"));
 	    ShapelessRecipeBuilder.shapelessRecipe(Items.LEATHER).addIngredient(ModItems.LEATHER_STRIPE).addIngredient(ModItems.LEATHER_STRIPE).addIngredient(ModItems.LEATHER_STRIPE).addCriterion("has_leather_stripe", hasItem(ModItems.LEATHER_STRIPE)).build(consumer, rl("stripes_to_leather"));
 	    ShapelessRecipeBuilder.shapelessRecipe(ModItems.LEATHER_WRAPPED_STICK).addIngredient(Items.STICK).addIngredient(ModItems.LEATHER_STRIPE).addCriterion("has_leather_stripe", hasItem(ModItems.LEATHER_STRIPE)).build(consumer);
@@ -288,7 +292,7 @@ public class ModRecipes
 //		ShapelessRecipeBuilder.shapelessRecipe(ModItems.AETERNIUM_CHESTPLATE, 1).addIngredient(ModItems.AETERNIUM_INGOT).addIngredient(ModBlocks.TERMINITE.chestplate).build(consumer, rl("aeternium_chestplate"));
 //		ShapelessRecipeBuilder.shapelessRecipe(ModItems.AETERNIUM_LEGGINGS, 1).addIngredient(ModItems.AETERNIUM_INGOT).addIngredient(ModBlocks.TERMINITE.leggings).build(consumer, rl("aeternium_leggings"));
 //		ShapelessRecipeBuilder.shapelessRecipe(ModItems.AETERNIUM_BOOTS, 1).addIngredient(ModItems.AETERNIUM_INGOT).addIngredient(ModBlocks.TERMINITE.boots).build(consumer, rl("aeternium_boots"));
-//		ShapelessRecipeBuilder.shapelessRecipe(ModItems.ARMORED_ELYTRA, 1).addIngredient(ModItems.AETERNIUM_INGOT).addIngredient(Items.ELYTRA).build(consumer, rl("armored_elytra"));
+//		ShapelessRecipeBuilder.shapelessRecipe(ModItems.ARMORED_ELYTRA, 1).addIngredient(ModItems.AETERNIUM_INGOT).addIngredient(Items.ELYTRA).build(consumer, rl("elytra_armored"));
 
 		// SMITHING TEMPLATES (duplication) and forged plates
 		makeTemplateCopyRecipe("copy_leather_handle_attachment", ModItems.LEATHER_HANDLE_ATTACHMENT_SMITHING_TEMPLATE, Items.LEATHER, Items.DIAMOND);
@@ -302,31 +306,70 @@ public class ModRecipes
 		makeAnvilSmithingRecipe("thallasium_forged_plate", ModBlocks.THALLASIUM.ingot, ModItems.THALLASIUM_FORGED_PLATE, 2, 2, 2);
 		makeAnvilSmithingRecipe("terminite_forged_plate", ModBlocks.TERMINITE.ingot, ModItems.TERMINITE_FORGED_PLATE, 3, 3, 3);
 		makeAnvilSmithingRecipe("aeternium_forged_plate", ModItems.AETERNIUM_INGOT, ModItems.AETERNIUM_FORGED_PLATE, 4, 6, 4);
-		makeAnvilSmithingRecipe("thallasium_hammer_head", ModBlocks.THALLASIUM.ingot, ModItems.THALLASIUM_HAMMER_HEAD, 2, 2, 2);
-		makeAnvilSmithingRecipe("terminite_hammer_head", ModBlocks.TERMINITE.ingot, ModItems.TERMINITE_HAMMER_HEAD, 3, 3, 3);
+		makeAnvilSmithingRecipe("thallasium_hammer_head", ModBlocks.THALLASIUM.ingot, ModItems.THALLASIUM_HAMMER_HEAD, 3, 2, 2, 2);
+		makeAnvilSmithingRecipe("terminite_hammer_head", ModBlocks.TERMINITE.ingot, ModItems.TERMINITE_HAMMER_HEAD, 3, 3, 3, 3);
+		makeAnvilSmithingRecipe("aeternium_hammer_head", ModItems.AETERNIUM_INGOT, ModItems.AETERNIUM_HAMMER_HEAD, 1, 4, 6, 4);
+		// Tool heads
+		makeAnvilSmithingRecipe("thallasium_axe_head", ModBlocks.THALLASIUM.ingot, ModBlocks.THALLASIUM.axeHead, 3, 2, 2, 2);
+		makeAnvilSmithingRecipe("thallasium_hoe_head", ModBlocks.THALLASIUM.ingot, ModBlocks.THALLASIUM.hoeHead, 1, 2, 2, 2);
+		makeAnvilSmithingRecipe("thallasium_pickaxe_head", ModBlocks.THALLASIUM.ingot, ModBlocks.THALLASIUM.pickaxeHead, 3, 2, 2, 2);
+		makeAnvilSmithingRecipe("thallasium_shovel_head", ModBlocks.THALLASIUM.ingot, ModBlocks.THALLASIUM.shovelHead, 1, 2, 2, 2);
+		makeAnvilSmithingRecipe("thallasium_sword_blade", ModBlocks.THALLASIUM.ingot, ModBlocks.THALLASIUM.swordBlade, 2, 2, 2, 2);
+		makeAnvilSmithingRecipe("terminite_axe_head", ModBlocks.TERMINITE.ingot, ModBlocks.TERMINITE.axeHead, 3, 3, 3, 3);
+		makeAnvilSmithingRecipe("terminite_hoe_head", ModBlocks.TERMINITE.ingot, ModBlocks.TERMINITE.hoeHead, 1, 3, 3, 3);
+		makeAnvilSmithingRecipe("terminite_pickaxe_head", ModBlocks.TERMINITE.ingot, ModBlocks.TERMINITE.pickaxeHead, 3, 3, 3, 3);
+		makeAnvilSmithingRecipe("terminite_shovel_head", ModBlocks.TERMINITE.ingot, ModBlocks.TERMINITE.shovelHead, 1, 3, 3, 3);
+		makeAnvilSmithingRecipe("terminite_sword_blade", ModBlocks.TERMINITE.ingot, ModBlocks.TERMINITE.swordBlade, 2, 3, 3, 3);
+		makeAnvilSmithingRecipe("aeternium_axe_head", ModItems.AETERNIUM_INGOT, ModItems.AETERNIUM_AXE_HEAD, 1, 4, 6, 4);
+		makeAnvilSmithingRecipe("aeternium_hoe_head", ModItems.AETERNIUM_INGOT, ModItems.AETERNIUM_HOE_HEAD, 1, 4, 6, 4);
+		makeAnvilSmithingRecipe("aeternium_pickaxe_head", ModItems.AETERNIUM_INGOT, ModItems.AETERNIUM_PICKAXE_HEAD, 1, 4, 6, 4);
+		makeAnvilSmithingRecipe("aeternium_shovel_head", ModItems.AETERNIUM_INGOT, ModItems.AETERNIUM_SHOVEL_HEAD, 1, 4, 6, 4);
+		makeAnvilSmithingRecipe("aeternium_sword_blade", ModItems.AETERNIUM_INGOT, ModItems.AETERNIUM_SWORD_BLADE, 1, 3, 6, 4);
 		// Spear tips follow the 1.21 head recipes: 2 ingots for thallasium/terminite, 1 for aeternium.
 		makeAnvilSmithingRecipe("thallasium_spear_tip", ModBlocks.THALLASIUM.ingot, ModItems.THALLASIUM_SPEAR_TIP, 2, 2, 2, 2);
 		makeAnvilSmithingRecipe("terminite_spear_tip", ModBlocks.TERMINITE.ingot, ModItems.TERMINITE_SPEAR_TIP, 2, 3, 3, 3);
-		makeAnvilSmithingRecipe("aeternium_spear_tip", ModItems.AETERNIUM_INGOT, ModItems.AETERNIUM_SPEAR_TIP, 1, 4, 6, 5);
+		makeAnvilSmithingRecipe("aeternium_spear_tip", ModItems.AETERNIUM_INGOT, ModItems.AETERNIUM_SPEAR_TIP, 1, 3, 6, 4);
+		makeAnvilSmithingRecipe("ender_pearl_to_dust", Items.ENDER_PEARL, ModItems.ENDER_DUST, 1, 2, 5, 2);
+		makeAnvilSmithingRecipe("ender_shard_to_dust", ModItems.ENDER_SHARD, ModItems.ENDER_DUST, 1, 2, 3, 2);
 		// LANTERNS
-//	    registerLantern(ModBlocks.ANDESITE_LANTERN, Blocks.ANDESITE_SLAB, "andesite");
-//	    registerLantern(ModBlocks.DIORITE_LANTERN, Blocks.DIORITE_SLAB, "diorite");
-//	    registerLantern(ModBlocks.GRANITE_LANTERN, Blocks.GRANITE_SLAB, "granite");
-//	    registerLantern(ModBlocks.QUARTZ_LANTERN, Blocks.STONE_SLAB, "quartz");
-	    registerLantern(ModBlocks.PURPUR_LANTERN, Blocks.PURPUR_SLAB, "purpur");
-	    Block retroBlackstoneSlab = BackportCompat.block("blackstone_slab");
-	    if (retroBlackstoneSlab != null) {
-	        registerLantern(ModBlocks.BLACKSTONE_LANTERN, retroBlackstoneSlab, "blackstone");
-	    }
-//	    registerLantern(ModBlocks.END_STONE_LANTERN, Blocks.END_STONE_BRICK_SLAB, "end_stone");
-//	    registerLantern(ModBlocks.BLACKSTONE_LANTERN, Blocks.BLACKSTONE_SLAB, "blackstone");
+		Block retroAndesiteSlab = BackportCompat.block("andesite_slab");
+		if (retroAndesiteSlab != null) {
+			registerLantern(ModBlocks.ANDESITE_LANTERN, retroAndesiteSlab, "andesite");
+		}
+		Block retroDioriteSlab = BackportCompat.block("diorite_slab");
+		if (retroDioriteSlab != null) {
+			registerLantern(ModBlocks.DIORITE_LANTERN, retroDioriteSlab, "diorite");
+		}
+		Block retroGraniteSlab = BackportCompat.block("granite_slab");
+		if (retroGraniteSlab != null) {
+			registerLantern(ModBlocks.GRANITE_LANTERN, retroGraniteSlab, "granite");
+		}
+		registerLantern(ModBlocks.QUARTZ_LANTERN, new ItemStack(Blocks.STONE_SLAB, 1, 7), "quartz");
+		registerLantern(ModBlocks.PURPUR_LANTERN, Blocks.PURPUR_SLAB, "purple");
+		Block retroBlackstoneSlab = BackportCompat.block("blackstone_slab");
+		if (retroBlackstoneSlab != null) {
+			registerLantern(ModBlocks.BLACKSTONE_LANTERN, retroBlackstoneSlab, "blackstone");
+		}
+		Block retroEndStoneBrickSlab = BackportCompat.block("end_stone_brick_slab");
+		if (retroEndStoneBrickSlab != null) {
+			registerLantern(ModBlocks.END_STONE_LANTERN, retroEndStoneBrickSlab, "end_stone");
+		}
 
-//	    // PEDESTALS
-//		registerPedestal(ModBlocks.QUARTZ_PEDESTAL, Blocks.QUARTZ_SLAB, Blocks.QUARTZ_PILLAR, "quartz");
-//		registerPedestal(ModBlocks.PURPUR_PEDESTAL, Blocks.PURPUR_SLAB, Blocks.PURPUR_PILLAR, "purpur");
-//		registerPedestal(ModBlocks.ANDESITE_PEDESTAL, Blocks.POLISHED_ANDESITE_SLAB, Blocks.POLISHED_ANDESITE, "andesite");
-//		registerPedestal(ModBlocks.DIORITE_PEDESTAL, Blocks.POLISHED_DIORITE_SLAB, Blocks.POLISHED_DIORITE, "diorite");
-//		registerPedestal(ModBlocks.GRANITE_PEDESTAL, Blocks.POLISHED_GRANITE_SLAB, Blocks.POLISHED_GRANITE, "granite");
+		// PEDESTALS
+		registerPedestal(ModBlocks.QUARTZ_PEDESTAL, new ItemStack(Blocks.STONE_SLAB, 1, 7), new ItemStack(Blocks.QUARTZ_BLOCK, 1, 2), "quartz");
+		registerPedestal(ModBlocks.PURPUR_PEDESTAL, Blocks.PURPUR_SLAB, Blocks.PURPUR_PILLAR, "purple");
+		Block retroPolishedAndesiteSlab = BackportCompat.block("polished_andesite_slab");
+		if (retroPolishedAndesiteSlab != null) {
+			registerPedestal(ModBlocks.ANDESITE_PEDESTAL, retroPolishedAndesiteSlab, new ItemStack(Blocks.STONE, 1, 6), "andesite");
+		}
+		Block retroPolishedDioriteSlab = BackportCompat.block("polished_diorite_slab");
+		if (retroPolishedDioriteSlab != null) {
+			registerPedestal(ModBlocks.DIORITE_PEDESTAL, retroPolishedDioriteSlab, new ItemStack(Blocks.STONE, 1, 4), "diorite");
+		}
+		Block retroPolishedGraniteSlab = BackportCompat.block("polished_granite_slab");
+		if (retroPolishedGraniteSlab != null) {
+			registerPedestal(ModBlocks.GRANITE_PEDESTAL, retroPolishedGraniteSlab, new ItemStack(Blocks.STONE, 1, 2), "granite");
+		}
 
 		ShapedRecipeBuilder.shapedRecipe(ModBlocks.INFUSION_PEDESTAL).key('O', Items.ENDER_PEARL).key('Y', Items.ENDER_EYE).key('#', Blocks.OBSIDIAN).patternLine(" Y ").patternLine("O#O").patternLine(" # ").addCriterion("has_ender_pearl", hasItem(Items.ENDER_PEARL)).addCriterion("has_ender_eye", hasItem(Items.ENDER_EYE)).addCriterion("has_obsidian", hasItem(Blocks.OBSIDIAN)).build(consumer);
 
@@ -340,7 +383,6 @@ public class ModRecipes
 		GameRegistry.addSmelting(ModBlocks.ENDSTONE_DUST, new ItemStack(Blocks.GLASS, 1, 0), 0.35F);
 		GameRegistry.addSmelting(ModBlocks.JELLYSHROOM_CAP_PURPLE, new ItemStack(Items.SLIME_BALL, 1, 0), 0.35F);
 		GameRegistry.addSmelting(ModBlocks.MENGER_SPONGE_WET, new ItemStack(ModBlocks.MENGER_SPONGE, 1, 0), 0.35F);
-		GameRegistry.addSmelting(ModItems.ENDER_SHARD, new ItemStack(ModItems.ENDER_DUST, 1, 0), 0.35F);
 
 		// ARMORS AND TOOLS
 		makeIngotAndBlockRecipes(ModBlocks.AETERNIUM_BLOCK, ModItems.AETERNIUM_INGOT, "aeternium");
@@ -370,7 +412,7 @@ public class ModRecipes
 
 		// NEON CACTUS
 	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.NEON_CACTUS_BLOCK).key('#', ModBlocks.NEON_CACTUS).patternLine("##").patternLine("##").addCriterion("has_neon_cactus", hasItem(ModBlocks.NEON_CACTUS)).build(consumer);
-	    //ShapedRecipeBuilder.shapedRecipe(ModBlocks.NEON_CACTUS_BLOCK_SLAB, 6).key('#', ModBlocks.NEON_CACTUS_BLOCK).patternLine("###").addCriterion("has_neon_cactus_block", hasItem(ModBlocks.NEON_CACTUS_BLOCK)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.NEON_CACTUS_BLOCK_SLAB, 6).key('#', ModBlocks.NEON_CACTUS_BLOCK).patternLine("###").addCriterion("has_neon_cactus_block", hasItem(ModBlocks.NEON_CACTUS_BLOCK)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(ModBlocks.NEON_CACTUS_BLOCK_STAIRS, 4).key('#', ModBlocks.NEON_CACTUS_BLOCK).patternLine("#  ").patternLine("## ").patternLine("###").addCriterion("has_neon_cactus_block", hasItem(ModBlocks.NEON_CACTUS_BLOCK)).build(consumer);
 
 		// WOODEN MATERIALS
@@ -436,6 +478,8 @@ public class ModRecipes
 	    ShapedRecipeBuilder.shapedRecipe(material.pressurePlate).key('#', material.planks).patternLine("##").setGroup("end_planks_plates").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.trapdoor, 2).key('#', material.planks).patternLine("###").patternLine("###").setGroup("end_trapdoors").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.door, 3).key('#', material.planks).patternLine("##").patternLine("##").patternLine("##").setGroup("end_doors").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(material.log, 3).key('#', material.bark).patternLine("##").patternLine("##").setGroup("log").addCriterion("has_bark", hasItem(material.bark)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(material.log_stripped, 3).key('#', material.bark_stripped).patternLine("##").patternLine("##").setGroup("log").addCriterion("has_bark_stripped", hasItem(material.bark_stripped)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.bark, 3).key('#', material.log).patternLine("##").patternLine("##").addCriterion("has_log", hasItem(material.log)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.bark_stripped, 3).key('#', material.log_stripped).patternLine("##").patternLine("##").addCriterion("has_log_stripped", hasItem(material.log_stripped)).build(consumer);
 
@@ -512,12 +556,19 @@ public class ModRecipes
 		// Base
 	    makeIngotAndBlockRecipes(material.block, material.ingot, material.name);
 	    ShapedRecipeBuilder.shapedRecipe(material.ingot).key('#', material.nugget).patternLine("###").patternLine("###").patternLine("###").addCriterion("has_" + material.name + "_nugget", hasItem(material.nugget)).build(consumer, rl(material.name + "_ingot_from_" + material.name + "_nuggets"));
+	    ShapelessRecipeBuilder.shapelessRecipe(material.nugget, 9).addIngredient(material.ingot).setGroup("end_metal_ingot").addCriterion("has_" + material.name + "_ingot", hasItem(material.ingot)).build(consumer, rl(material.name + "_nuggets_from_ingot"));
+	    Item spear = "thallasium".equals(material.name) ? ModItems.THALLASIUM_SPEAR : ModItems.TERMINITE_SPEAR;
+	    Item[] recyclable = new Item[] { material.axe, material.boots, material.chestplate, material.hammer, material.helmet,
+	            material.hoe, material.leggings, material.pickaxe, spear, material.sword };
+	    for (Item gear : recyclable) {
+	        GameRegistry.addSmelting(gear, new ItemStack(material.nugget), 0.0F);
+	    }
 
 	    // Blocks
 	    ShapedRecipeBuilder.shapedRecipe(material.tile, 4).key('#', material.block).patternLine("##").patternLine("##").setGroup("end_metal_tile").addCriterion("has_" + material.name + "_block", hasItem(material.block)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.stairs, 4).key('#', material.block).patternLine("#  ").patternLine("## ").patternLine("###").setGroup("end_metal_stairs").addCriterion("has_" + material.name + "_block", hasItem(material.block)).build(consumer);
-//ShapedRecipeBuilder.shapedRecipe(material.slab, 6).key('#', material.block).patternLine("###").setGroup("end_metal_slabs").addCriterion("has_" + material.block + "_block", hasItem(material.block)).build(consumer);
-	    //ShapedRecipeBuilder.shapedRecipe(material.door, 3).key('#', material.ingot).patternLine("##").patternLine("##").patternLine("##").setGroup("end_metal_doors").addCriterion("has_" + material.name + "_ingot", hasItem(material.ingot)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(material.slab, 6).key('#', material.block).patternLine("###").setGroup("end_metal_slabs").addCriterion("has_" + material.name + "_block", hasItem(material.block)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(material.door, 3).key('#', material.ingot).patternLine("##").patternLine("##").patternLine("##").setGroup("end_metal_doors").addCriterion("has_" + material.name + "_ingot", hasItem(material.ingot)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.trapdoor).key('#', material.ingot).patternLine("##").patternLine("##").setGroup("end_metal_trapdoors").addCriterion("has_" + material.name + "_ingot", hasItem(material.ingot)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.pressure_plate).key('#', material.ingot).patternLine("##").setGroup("end_metal_plates").addCriterion("has_" + material.name + "_ingot", hasItem(material.ingot)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.bars, 16).key('#', material.ingot).patternLine("###").patternLine("###").setGroup("end_metal_bars").addCriterion("has_" + material.name + "_ingot", hasItem(material.ingot)).build(consumer);
@@ -662,13 +713,15 @@ public class ModRecipes
 		ShapedRecipeBuilder.shapedRecipe(hammer).key('#', Items.STICK).key('X', ingredient).patternLine("X X").patternLine("X#X").patternLine(" # ").addCriterion("has_" + material + "_ingot", hasItem(ingredient)).build(null);
 	}
 
-	private static void registerPedestal(Block pedestal, Block slab, Block pillar, String material)
+	private static void registerPedestal(Block pedestal, Object slab, Object pillar, String material)
 	{
+		if (slab == null || pillar == null) return;
 		ShapedRecipeBuilder.shapedRecipe(pedestal, 2).key('S', slab).key('#', pillar).patternLine("S").patternLine("#").patternLine("S").addCriterion("has_" + material + "_slab", hasItem(slab)).addCriterion("has_" + material + "_pillar", hasItem(pillar)).build(null);
 	}
 
-	private static void registerLantern(Block lantern, Block slab, String material)
+	private static void registerLantern(Block lantern, Object slab, String material)
 	{
+		if (slab == null) return;
 		ShapedRecipeBuilder.shapedRecipe(lantern).key('S', slab).key('#', ModItems.CRYSTAL_SHARDS).patternLine("S").patternLine("#").patternLine("S").addCriterion("has_" + material + "_slab", hasItem(slab)).addCriterion("has_crystal_shard", hasItem(ModItems.CRYSTAL_SHARDS)).build(null);
 	}
 }

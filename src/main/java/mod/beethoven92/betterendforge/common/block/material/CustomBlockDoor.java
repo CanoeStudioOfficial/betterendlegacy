@@ -1,6 +1,8 @@
 package mod.beethoven92.betterendforge.common.block.material;
 
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockDoor;
+import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Items;
@@ -20,6 +22,11 @@ public class CustomBlockDoor extends BlockDoor {
 
     public void setDoorItem(ItemDoor doorItem){
         this.doorItem = doorItem;
+    }
+
+    @Override
+    public Block setSoundType(SoundType sound) {
+        return super.setSoundType(sound);
     }
 
     public Item getItemDropped(IBlockState state, Random rand, int fortune)

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=top": {
+      "model": "betterendforge:virid_jadestone_brick_slab_top"
+    },
+    "half=bottom": {
+      "model": "betterendforge:virid_jadestone_brick_slab"
+    }
+  }
+}

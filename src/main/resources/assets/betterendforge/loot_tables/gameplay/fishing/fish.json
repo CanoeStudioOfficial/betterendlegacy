@@ -1,0 +1,18 @@
+{
+  "pools": [
+    {
+      "name": "gameplay/fishing/fish_pool_1",
+      "rolls": {
+        "min": 1,
+        "max": 2
+      },
+      "entries": [
+        {
+          "type": "item",
+          "entryName": "gameplay/fishing/fish_p1_e1",
+          "name": "betterendforge:end_fish_raw"
+        }
+      ]
+    }
+  ]
+}

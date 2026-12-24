@@ -151,7 +151,7 @@
 //		lanternBlock(ModBlocks.QUARTZ_LANTERN, "quartz");
 //		makeBlockItemFromExistingModel(ModBlocks.QUARTZ_LANTERN, "quartz_lantern_ceil");
 //		lanternBlock(ModBlocks.PURPUR_LANTERN, "purpur");
-//		makeBlockItemFromExistingModel(ModBlocks.PURPUR_LANTERN, "purpur_lantern_ceil");
+//		makeBlockItemFromExistingModel(ModBlocks.PURPUR_LANTERN, "purple_lantern_ceil");
 //		lanternBlock(ModBlocks.END_STONE_LANTERN, "end_stone");
 //		makeBlockItemFromExistingModel(ModBlocks.END_STONE_LANTERN, "end_stone_lantern_ceil");
 //		lanternBlock(ModBlocks.BLACKSTONE_LANTERN, "blackstone");
@@ -167,7 +167,7 @@
 //		pedestalBlock(ModBlocks.GRANITE_PEDESTAL, "granite", mcLoc("block/polished_granite"), mcLoc("block/granite_pillar"));
 //		makeBlockItemFromExistingModel(ModBlocks.GRANITE_PEDESTAL, "granite_pedestal_default");
 //		pedestalBlock(ModBlocks.PURPUR_PEDESTAL, "purpur", mcLoc("block/purpur_block"), mcLoc("block/purpur_pillar"));
-//		makeBlockItemFromExistingModel(ModBlocks.PURPUR_PEDESTAL, "purpur_pedestal_default");
+//		makeBlockItemFromExistingModel(ModBlocks.PURPUR_PEDESTAL, "purple_pedestal_default");
 //		pedestalBlock(ModBlocks.QUARTZ_PEDESTAL, "quartz", mcLoc("block/quartz_block_side"), mcLoc("block/quartz_pillar"));
 //		makeBlockItemFromExistingModel(ModBlocks.QUARTZ_PEDESTAL, "quartz_pedestal_default");
 //	}

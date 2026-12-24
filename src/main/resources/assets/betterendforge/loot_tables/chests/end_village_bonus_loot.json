@@ -1,0 +1,180 @@
+{
+  "pools": [
+    {
+      "name": "chests/end_village_bonus_loot_pool_1",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "entryName": "chests/end_village_bonus_loot_p1_e1",
+          "name": "betterendforge:leather_handle_attachment_smithing_template",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 1
+            }
+          ],
+          "conditions": [
+            {
+              "condition": "random_chance",
+              "chance": 0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chests/end_village_bonus_loot_pool_2",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "entryName": "chests/end_village_bonus_loot_p2_e1",
+          "name": "betterendforge:plate_upgrade_smithing_template",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "condition": "random_chance",
+              "chance": 0.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chests/end_village_bonus_loot_pool_3",
+      "rolls": {
+        "min": 1,
+        "max": 2
+      },
+      "entries": [
+        {
+          "type": "item",
+          "entryName": "chests/end_village_bonus_loot_p3_e1",
+          "name": "betterendforge:aeternium_ingot",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_village_bonus_loot_p3_e2",
+          "name": "betterendforge:flavolite_runed",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_village_bonus_loot_p3_e3",
+          "name": "betterendforge:eternal_crystal",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_village_bonus_loot_p3_e4",
+          "name": "minecraft:shulker_shell",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chests/end_village_bonus_loot_pool_4",
+      "rolls": {
+        "min": 1,
+        "max": 3
+      },
+      "entries": [
+        {
+          "type": "item",
+          "entryName": "chests/end_village_bonus_loot_p4_e1",
+          "name": "minecraft:elytra",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_village_bonus_loot_p4_e2",
+          "name": "minecraft:firework_rocket",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 4,
+                "max": 8
+              }
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "random_chance",
+          "chance": 0.2
+        }
+      ]
+    },
+    {
+      "name": "chests/end_village_bonus_loot_pool_5",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "entryName": "chests/end_village_bonus_loot_p5_e1",
+          "name": "minecraft:book",
+          "functions": [
+            {
+              "function": "enchant_randomly",
+              "enchantments": [
+                "betterendforge:resonance"
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "random_chance",
+          "chance": 0.15
+        }
+      ]
+    }
+  ]
+}

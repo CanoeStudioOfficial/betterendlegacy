@@ -1,6 +1,7 @@
 package mod.beethoven92.betterendforge.common.tileentity;
 
 import mod.beethoven92.betterendforge.common.block.HydrothermalVentBlock;
+import mod.beethoven92.betterendforge.common.item.CustomElytraItem;
 import mod.beethoven92.betterendforge.common.particles.EndParticles;
 
 import net.minecraft.block.state.IBlockState;
@@ -8,6 +9,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.init.Items;
+import net.minecraft.item.Item;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ITickable;
 import net.minecraft.util.math.AxisAlignedBB;
@@ -105,7 +107,8 @@ public class HydrothermalVentTileEntity extends TileEntity implements ITickable
 	{
 		if (entity instanceof EntityPlayer && ((EntityPlayer) entity).isElytraFlying())
 		{
-			return entity.getItemStackFromSlot(EntityEquipmentSlot.CHEST).getItem() == Items.ELYTRA;
+			Item item = entity.getItemStackFromSlot(EntityEquipmentSlot.CHEST).getItem();
+			return item == Items.ELYTRA || item instanceof CustomElytraItem;
 		}
 		return false;
 	}

@@ -1,7 +1,9 @@
 package mod.beethoven92.betterendforge.common.entity;
 
 import mod.beethoven92.betterendforge.common.init.ModItems;
+import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.EntityAgeable;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.passive.EntityFlying;
@@ -73,6 +75,15 @@ public class EndFishEntity extends EntityAnimal implements EntityFlying {
 //		tag.setByte("scale", dataManager.get(SCALE));
 //		return bucket;
 //	} TODO FISH BUCKET
+
+	@Override
+	protected void dropLoot(boolean wasRecentlyHit, int lootingModifier, DamageSource source) {
+		boolean cooked = source.isFireDamage();
+		if (!cooked && source.getTrueSource() instanceof EntityLivingBase) {
+			cooked = EnchantmentHelper.getFireAspectModifier((EntityLivingBase) source.getTrueSource()) > 0;
+		}
+		this.entityDropItem(new ItemStack(cooked ? ModItems.END_FISH_COOKED : ModItems.END_FISH_RAW), 0.0F);
+	}
 
 	@Override
 	protected SoundEvent getDeathSound() {

@@ -89,6 +89,7 @@ public class EndBarrelTileEntity extends TileEntityLockableLoot {
 
 	@Override
 	public Container createContainer(InventoryPlayer playerInventory, EntityPlayer playerIn) {
+		this.fillWithLoot(playerIn);
 		return new ContainerChest(playerInventory, this, playerIn);
 	}
 

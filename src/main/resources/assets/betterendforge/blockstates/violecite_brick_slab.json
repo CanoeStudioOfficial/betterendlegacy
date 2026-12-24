@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=top": {
+      "model": "betterendforge:violecite_brick_slab_top"
+    },
+    "half=bottom": {
+      "model": "betterendforge:violecite_brick_slab"
+    }
+  }
+}

@@ -7,6 +7,7 @@ import mod.beethoven92.betterendforge.common.init.ModCreativeTabs;
 import mod.beethoven92.betterendforge.common.init.ModItems;
 import mod.beethoven92.betterendforge.common.item.EndAnvilItem;
 import mod.beethoven92.betterendforge.common.item.HammerItem;
+import mod.beethoven92.betterendforge.common.item.ModArmorMaterial;
 import net.minecraft.block.*;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.material.MapColor;
@@ -23,12 +24,12 @@ public class MetalMaterial
 	public final Block tile;
 	public final Block bars;
 	public final Block pressure_plate;
-	//public final Block door;
+	public final Block door;
 	public final Block trapdoor;
 	public final Block anvil;
 	public final Block chain;
 	public final Block stairs;
-	//public final Block slab;
+	public final Block slab;
 
 	public final Block chandelier;
 	public final Block bulb_lantern;
@@ -95,10 +96,10 @@ public class MetalMaterial
 		block = new CustomBlock(blockMaterial).setSoundType(SoundType.METAL).setHardness(5.0F).setResistance(10.0F);
 		tile = new CustomBlock(blockMaterial).setSoundType(SoundType.METAL).setHardness(5.0F).setResistance(10.0F);
 		stairs = new CustomBlockStairs(block.getDefaultState()).setSoundType(SoundType.METAL).setHardness(3.0F);
-//		slab = new BlockSlab(blockMaterial);
-//		door = new BlockDoor(blockMaterial);
+		slab = new CustomBlockSlab(blockMaterial).setSoundType(SoundType.METAL).setHardness(3.0F).setResistance(6.0F);
+		door = new CustomBlockDoor(blockMaterial).setSoundType(SoundType.METAL).setResistance(6.0F);
 		trapdoor = new CustomBlockTrapDoor(blockMaterial).setSoundType(SoundType.METAL).setHardness(3.0F);
-		anvil = new EndAnvilBlock(0).setHardness(3.0F);
+		anvil = new EndAnvilBlock(material.getHarvestLevel()).setHardness(3.0F);
 		bars = new MetalPaneBlock(blockMaterial, true).setHardness(3.0F);
 		chain = new ChainBlock().setHardness(5.0F).setResistance(10.0F);
 		pressure_plate = new CustomPressurePlate(Material.IRON, BlockPressurePlate.Sensitivity.EVERYTHING).setSoundType(SoundType.METAL).setHardness(0.5F).setResistance(0.5F).setLightOpacity(0);
@@ -122,12 +123,13 @@ public class MetalMaterial
 		pickaxe = new ItemPickaxe(material){};
 		axe = new ItemAxe(material, material.getAttackDamage(), -3){};
 		hoe = new ItemHoe(material);
-		hammer = new HammerItem(material,  material.getAttackDamage(), -3.2F, 0.2D);
+		hammer = new HammerItem(material, material.getHarvestLevel() == 2 ? 5.0F : 5.5F, -3.2F, 0.2D);
 
-		helmet = new ItemArmor(armor, 0, EntityEquipmentSlot.HEAD);
-		chestplate = new ItemArmor(armor, 0, EntityEquipmentSlot.CHEST);
-		leggings = new ItemArmor(armor, 0, EntityEquipmentSlot.LEGS);
-		boots = new ItemArmor(armor, 0, EntityEquipmentSlot.FEET);
+		float knockbackResistance = ModArmorMaterial.getKnockbackResistance(armor);
+		helmet = new ModArmorMaterial.ArmorItem(armor, 0, EntityEquipmentSlot.HEAD, knockbackResistance);
+		chestplate = new ModArmorMaterial.ArmorItem(armor, 0, EntityEquipmentSlot.CHEST, knockbackResistance);
+		leggings = new ModArmorMaterial.ArmorItem(armor, 0, EntityEquipmentSlot.LEGS, knockbackResistance);
+		boots = new ModArmorMaterial.ArmorItem(armor, 0, EntityEquipmentSlot.FEET, knockbackResistance);
 
 		if(ore!=null){
 			ModBlocks.registerBlockWithDefaultItem (ore, name + "_ore");
@@ -135,8 +137,8 @@ public class MetalMaterial
 		ModBlocks.registerBlockWithDefaultItem(block, name + "_block");
 		ModBlocks.registerBlockWithDefaultItem(tile, name + "_tile");
 		ModBlocks.registerBlockWithDefaultItem(stairs, name + "_stairs");
-		//ModBlocks.registerBlockWithDefaultItem(slab, name + "_slab");
-//		ModBlocks.registerBlockWithDefaultItem(door, name + "_door");
+		ModBlocks.registerBlockWithDefaultItem(slab, name + "_slab");
+		ModBlocks.registerBlockWithDoorItem(name + "_door", () -> (CustomBlockDoor) door);
 		ModBlocks.registerBlockWithDefaultItem(trapdoor, name + "_trapdoor");
 		ModBlocks.registerBlockWithItem(name + "_anvil", () -> anvil, EndAnvilItem::new);
 		ModBlocks.registerBlockWithDefaultItem(bars, name + "_bars");

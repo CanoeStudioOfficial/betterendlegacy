@@ -1,0 +1,235 @@
+{
+  "pools": [
+    {
+      "name": "chests/end_village_template_loot_pool_1",
+      "rolls": {
+        "min": 1,
+        "max": 3
+      },
+      "entries": [
+        {
+          "type": "item",
+          "entryName": "chests/end_village_template_loot_p1_e1",
+          "name": "betterendforge:leather_wrapped_stick",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_village_template_loot_p1_e2",
+          "name": "minecraft:ender_pearl",
+          "weight": 9,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_village_template_loot_p1_e3",
+          "name": "betterendforge:shadow_berry_cooked",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_village_template_loot_p1_e4",
+          "name": "betterendforge:blossom_berry_jelly",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_village_template_loot_p1_e5",
+          "name": "betterendforge:thallasium_shovel_head",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_village_template_loot_p1_e6",
+          "name": "minecraft:ender_chest",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chests/end_village_template_loot_pool_2",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "entryName": "chests/end_village_template_loot_p2_e1",
+          "name": "betterendforge:handle_attachment_smithing_template",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_village_template_loot_p2_e2",
+          "name": "betterendforge:tool_assembly_smithing_template",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chests/end_village_template_loot_pool_3",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "entryName": "chests/end_village_template_loot_p3_e1",
+          "name": "betterendforge:leather_handle_attachment_smithing_template",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 1
+            }
+          ],
+          "conditions": [
+            {
+              "condition": "random_chance",
+              "chance": 0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chests/end_village_template_loot_pool_4",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "entryName": "chests/end_village_template_loot_p4_e1",
+          "name": "betterendforge:plate_upgrade_smithing_template",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 2
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "condition": "random_chance",
+              "chance": 0.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chests/end_village_template_loot_pool_5",
+      "rolls": {
+        "min": 1,
+        "max": 2
+      },
+      "entries": [
+        {
+          "type": "item",
+          "entryName": "chests/end_village_template_loot_p5_e1",
+          "name": "betterendforge:thallasium_upgrade_smithing_template",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_village_template_loot_p5_e2",
+          "name": "betterendforge:terminite_upgrade_smithing_template",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_village_template_loot_p5_e3",
+          "name": "betterendforge:aeternium_upgrade_smithing_template",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "entryName": "chests/end_village_template_loot_p5_e4",
+          "name": "betterendforge:netherite_upgrade_smithing_template",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

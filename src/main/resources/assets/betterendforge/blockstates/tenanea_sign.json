@@ -1,6 +1,51 @@
 {
   "variants": {
-    "normal": {
+    "rotation=0": {
+      "model": "betterendforge:tenanea_sign"
+    },
+    "rotation=1": {
+      "model": "betterendforge:tenanea_sign"
+    },
+    "rotation=2": {
+      "model": "betterendforge:tenanea_sign"
+    },
+    "rotation=3": {
+      "model": "betterendforge:tenanea_sign"
+    },
+    "rotation=4": {
+      "model": "betterendforge:tenanea_sign"
+    },
+    "rotation=5": {
+      "model": "betterendforge:tenanea_sign"
+    },
+    "rotation=6": {
+      "model": "betterendforge:tenanea_sign"
+    },
+    "rotation=7": {
+      "model": "betterendforge:tenanea_sign"
+    },
+    "rotation=8": {
+      "model": "betterendforge:tenanea_sign"
+    },
+    "rotation=9": {
+      "model": "betterendforge:tenanea_sign"
+    },
+    "rotation=10": {
+      "model": "betterendforge:tenanea_sign"
+    },
+    "rotation=11": {
+      "model": "betterendforge:tenanea_sign"
+    },
+    "rotation=12": {
+      "model": "betterendforge:tenanea_sign"
+    },
+    "rotation=13": {
+      "model": "betterendforge:tenanea_sign"
+    },
+    "rotation=14": {
+      "model": "betterendforge:tenanea_sign"
+    },
+    "rotation=15": {
       "model": "betterendforge:tenanea_sign"
     }
   }

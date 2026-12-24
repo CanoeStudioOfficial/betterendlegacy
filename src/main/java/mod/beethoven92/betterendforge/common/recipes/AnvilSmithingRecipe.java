@@ -36,20 +36,41 @@ public class AnvilSmithingRecipe implements IRecipe {
 
 	@Override
 	public boolean matches(InventoryCrafting inv, World worldIn) {
-		ItemStack hammer = inv.getStackInSlot(0);
-		if (hammer.isEmpty() || !ModTags.HAMMERS.contains(hammer.getItem())) {
+		// Anvil smithing recipes are only valid in the 2-slot anvil grid, not the crafting table.
+		if (inv.getSizeInventory() != 2) {
 			return false;
 		}
-		ItemStack material = inv.getStackInSlot(1);
+		int hammerSlot = getHammerSlot(inv);
+		if (hammerSlot < 0) {
+			return false;
+		}
+		ItemStack hammer = inv.getStackInSlot(hammerSlot);
+		ItemStack material = inv.getStackInSlot(1 - hammerSlot);
 		int materialCount = material.getCount();
 
 		int level = ((HammerItem) hammer.getItem()).getHarvestLevel();
-		return level >= this.level && this.input.apply(inv.getStackInSlot(1)) && materialCount >= this.inputCount;
+		return level >= this.level && this.input.apply(material) && materialCount >= this.inputCount;
+	}
+
+	public boolean matchesAnvil(InventoryCrafting inv, World worldIn, int anvilLevel) {
+		return anvilLevel >= this.anvilLevel && matches(inv, worldIn);
+	}
+
+	public int getHammerSlot(InventoryCrafting inv) {
+		for (int i = 0; i < 2; i++) {
+			ItemStack stack = inv.getStackInSlot(i);
+			if (!stack.isEmpty() && ModTags.HAMMERS.contains(stack.getItem())) {
+				return i;
+			}
+		}
+		return -1;
 	}
 
 	public boolean checkHammerDurability(InventoryCrafting craftingInventory, EntityPlayer player) {
 		if (player.capabilities.isCreativeMode) return true;
-		ItemStack hammer = craftingInventory.getStackInSlot(0);
+		int hammerSlot = getHammerSlot(craftingInventory);
+		if (hammerSlot < 0) return false;
+		ItemStack hammer = craftingInventory.getStackInSlot(hammerSlot);
 		int damage = hammer.getItemDamage() + this.damage;
 		return damage < hammer.getMaxDamage();
 	}
@@ -77,8 +98,9 @@ public class AnvilSmithingRecipe implements IRecipe {
 	@Override
 	public NonNullList<ItemStack> getRemainingItems(InventoryCrafting inv) {
 		NonNullList<ItemStack> remaining = NonNullList.withSize(inv.getSizeInventory(), ItemStack.EMPTY);
-		ItemStack hammer = inv.getStackInSlot(0);
-		if (!hammer.isEmpty()) {
+		int hammerSlot = getHammerSlot(inv);
+		if (hammerSlot >= 0) {
+			ItemStack hammer = inv.getStackInSlot(hammerSlot);
 			ItemStack kept = hammer.copy();
 			if (kept.isItemStackDamageable()) {
 				int damage = kept.getItemDamage() + this.damage;
@@ -88,7 +110,7 @@ public class AnvilSmithingRecipe implements IRecipe {
 					kept.setItemDamage(damage);
 				}
 			}
-			remaining.set(0, kept);
+			remaining.set(hammerSlot, kept);
 		}
 		return remaining;
 	}
@@ -97,7 +119,8 @@ public class AnvilSmithingRecipe implements IRecipe {
 		if (!player.capabilities.isCreativeMode) {
 			if (!checkHammerDurability(craftingInventory, player)) return ItemStack.EMPTY;
 
-			ItemStack hammer = craftingInventory.getStackInSlot(0);
+			int hammerSlot = getHammerSlot(craftingInventory);
+			ItemStack hammer = craftingInventory.getStackInSlot(hammerSlot);
 			hammer.damageItem(this.damage, player);
 		}
 		return this.getCraftingResult(craftingInventory);

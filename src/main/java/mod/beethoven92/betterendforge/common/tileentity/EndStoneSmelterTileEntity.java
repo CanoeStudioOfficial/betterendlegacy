@@ -5,7 +5,9 @@ import com.google.common.collect.Maps;
 import it.unimi.dsi.fastutil.objects.Object2IntMap.Entry;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectIterator;
+import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.init.ModTileEntityTypes;
+import mod.beethoven92.betterendforge.common.integration.BackportCompat;
 import mod.beethoven92.betterendforge.common.block.EndStoneSmelter;
 import mod.beethoven92.betterendforge.common.inventory.EndStoneSmelterContainer;
 import mod.beethoven92.betterendforge.common.recipes.AlloyingRecipe;
@@ -95,9 +97,15 @@ public class EndStoneSmelterTileEntity extends TileEntityLockable implements ITi
 
 	private void registerFuels()
 	{
-		registerFuel(Items.LAVA_BUCKET, 16000);
-		registerFuel(Item.getItemFromBlock(Blocks.COAL_BLOCK), 12000);
-		registerFuel(Items.BLAZE_ROD, 2000);
+		registerFuel(Items.LAVA_BUCKET, 20000);
+		registerFuel(Item.getItemFromBlock(Blocks.COAL_BLOCK), 16000);
+		registerFuel(Items.BLAZE_ROD, 2400);
+		registerFuel(ModBlocks.CHARCOAL_BLOCK_ITEM, 16000);
+		Item driedKelpBlock = BackportCompat.blockItem("dried_kelp_block");
+		if (driedKelpBlock != null)
+		{
+			registerFuel(driedKelpBlock, 4001);
+		}
 	}
 
 	private boolean isBurning()

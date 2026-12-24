@@ -6,7 +6,7 @@
                                      "conditions":  {
                                                         "items":  [
                                                                       {
-                                                                          "item":  "betterendforge:armored_elytra"
+                                                                          "item":  "betterendforge:elytra_armored"
                                                                       }
                                                                   ]
                                                     }
@@ -16,7 +16,7 @@
                                         "conditions":  {
                                                            "items":  [
                                                                          {
-                                                                             "item":  "betterendforge:crystal_elytra"
+                                                                             "item":  "betterendforge:elytra_crystalite"
                                                                          }
                                                                      ]
                                                        }
@@ -38,7 +38,7 @@
                                     },
                     "frame":  "goal",
                     "icon":  {
-                                 "item":  "betterendforge:crystal_elytra"
+                                 "item":  "betterendforge:elytra_crystalite"
                              },
                     "title":  {
                                   "translate":  "advancements.betterend.all_elytras.title"

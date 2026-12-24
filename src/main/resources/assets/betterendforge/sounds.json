@@ -287,6 +287,21 @@
 			}
 		]
 	},
+	"betterendforge.music.ender_hollow": {
+		"category": "music",
+		"sounds": [
+			{
+				"name": "betterendforge:music/ender_hollow",
+				"volume": 0.4,
+				"stream": true
+			},
+			{
+				"name": "betterendforge:music/moonlit_undercurrents",
+				"volume": 0.3,
+				"stream": true
+			}
+		]
+	},
 	
 	"betterendforge.record.strange_and_alien": {
 		"category": "record",
@@ -328,7 +343,7 @@
 		"category": "record",
 		"sounds": [
 			{
-				"name": "betterendforge:music/dan_henig-eternal_garden",
+				"name": "betterendforge:music/ender_hollow",
 				"stream": true
 			}
 		]
@@ -337,7 +352,7 @@
 		"category": "record",
 		"sounds": [
 			{
-				"name": "betterendforge:music/the_tides-somnolent",
+				"name": "betterendforge:music/moonlit_undercurrents",
 				"stream": true
 			}
 		]

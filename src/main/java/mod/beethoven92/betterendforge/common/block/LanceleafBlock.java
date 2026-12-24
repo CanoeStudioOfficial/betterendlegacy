@@ -85,6 +85,6 @@ public class LanceleafBlock extends PlantBlock {
 
 	@Override
 	public ItemStack getPickBlock(IBlockState state, net.minecraft.util.math.RayTraceResult target, World world, BlockPos pos, net.minecraft.entity.player.EntityPlayer player) {
-		return new ItemStack(ModBlocks.LANCELEAF_SEED);
+		return new ItemStack(ModBlocks.LANCELEAF);
 	}
 }

@@ -52,6 +52,7 @@ public class BetterEnd {
 	@Mod.EventHandler
 	public static void preInit(FMLPreInitializationEvent event) {
 		ModStructurePieces.registerAllPieces();
+		ModLootTables.init();
 
 		ModEntityTypes.registryEntities();
 		JsonConfigWriter.MOD_CONFIG_DIR = new File(event.getModConfigurationDirectory(), BetterEnd.MOD_ID);
@@ -81,6 +82,7 @@ public class BetterEnd {
 		ModEntityTypes.registerEntitySpawns();
 		BiomeNBTStructures.loadStructures();
 		ModTags.initTags();
+		ModEffects.registerBrewing();
 		OreDictRegistry.registerOres();
 		ModSmithing.registerTransforms();
 		RetroFutureArmorCompat.register();
